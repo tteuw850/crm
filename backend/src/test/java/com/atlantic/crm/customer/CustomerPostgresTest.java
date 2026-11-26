@@ -205,7 +205,7 @@ class CustomerPostgresTest {
         create(s,"rollback@example.test","rollback");
         assertThat(count("select count(*) from customers")).isEqualTo(1);
     }
-    @Test void concurrentVersionAndIdempotency(){
+    @Test void concurrentVersionAndIdempotency() throws Exception {
         Session s=signIn(seller);var input=data("parallel@example.test");
         try(var pool=Executors.newFixedThreadPool(2)){
             var go=new CountDownLatch(1);
