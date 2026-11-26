@@ -1,0 +1,155 @@
+{
+  "fixtureVersion": 1,
+  "contractVersion": "A200-v0.1",
+  "synthetic": true,
+  "mode": "FAKE",
+  "clock": {
+    "epoch": "2026-01-15T12:00:00Z",
+    "unit": "seconds",
+    "timezone": "UTC"
+  },
+  "policy": {
+    "routingOfferTimeoutSeconds": 120,
+    "aiAbandonmentSeconds": 600,
+    "humanWaitAlertSeconds": 3600,
+    "staleActivitySeconds": 86400,
+    "autoCloseEnabled": false,
+    "autoCloseAfterSeconds": 7200,
+    "autoCloseBatchLimit": 25,
+    "protectOpenProposal": true,
+    "maxOffers": 3,
+    "maxSendAttempts": 5,
+    "externalNetworkAllowed": false
+  },
+  "seed": {
+    "teams": [
+      {
+        "ref": "team-a",
+        "id": "00000000-0000-4000-8000-000000000001"
+      },
+      {
+        "ref": "team-b",
+        "id": "00000000-0000-4000-8000-000000000002"
+      }
+    ],
+    "actors": [
+      {
+        "ref": "agent-a",
+        "id": "00000000-0000-4000-8000-000000000011",
+        "teamRef": "team-a",
+        "eligible": true
+      },
+      {
+        "ref": "agent-a2",
+        "id": "00000000-0000-4000-8000-000000000012",
+        "teamRef": "team-a",
+        "eligible": true
+      },
+      {
+        "ref": "agent-a3",
+        "id": "00000000-0000-4000-8000-000000000013",
+        "teamRef": "team-a",
+        "eligible": true
+      },
+      {
+        "ref": "agent-b",
+        "id": "00000000-0000-4000-8000-000000000014",
+        "teamRef": "team-b",
+        "eligible": true
+      },
+      {
+        "ref": "manager-a",
+        "id": "00000000-0000-4000-8000-000000000015",
+        "teamRef": "team-a",
+        "eligible": false
+      }
+    ],
+    "channels": [
+      {
+        "ref": "official",
+        "id": "00000000-0000-4000-8000-000000000021",
+        "kind": "WHATSAPP_OFFICIAL",
+        "teamRef": "team-a",
+        "mode": "FAKE",
+        "state": "ENABLED"
+      },
+      {
+        "ref": "personal",
+        "id": "00000000-0000-4000-8000-000000000022",
+        "kind": "WHATSAPP_PERSONAL",
+        "teamRef": "team-a",
+        "mode": "FAKE",
+        "state": "ENABLED",
+        "ownerRef": "agent-a"
+      },
+      {
+        "ref": "instagram",
+        "id": "00000000-0000-4000-8000-000000000023",
+        "kind": "INSTAGRAM",
+        "teamRef": "team-b",
+        "mode": "FAKE",
+        "state": "ENABLED"
+      }
+    ],
+    "identities": [
+      {
+        "ref": "contact-a",
+        "id": "00000000-0000-4000-8000-000000000031",
+        "channelRef": "official",
+        "externalIdentityRef": "fake-contact-a",
+        "normalizedPhone": null
+      },
+      {
+        "ref": "contact-p",
+        "id": "00000000-0000-4000-8000-000000000032",
+        "channelRef": "personal",
+        "externalIdentityRef": "fake-contact-p",
+        "normalizedPhone": null
+      },
+      {
+        "ref": "contact-b",
+        "id": "00000000-0000-4000-8000-000000000033",
+        "channelRef": "instagram",
+        "externalIdentityRef": "fake-contact-b",
+        "normalizedPhone": null
+      }
+    ],
+    "conversations": [
+      {
+        "ref": "conv-a",
+        "id": "00000000-0000-4000-8000-000000000041",
+        "channelRef": "official",
+        "identityRef": "contact-a",
+        "teamRef": "team-a"
+      },
+      {
+        "ref": "conv-b",
+        "id": "00000000-0000-4000-8000-000000000042",
+        "channelRef": "instagram",
+        "identityRef": "contact-b",
+        "teamRef": "team-b"
+      }
+    ]
+  },
+  "cases": [
+    {"id":"F01","qa":["T01"],"tasks":["a203"],"initial":{},"steps":[{"id":"s1","at":0,"op":"listChannels","actorRef":"manager-a"},{"id":"s2","at":0,"op":"listChannels","actorRef":"agent-b"}],"expect":[{"after":"s1","visibleChannelRefs":["official","personal"],"networkCalls":0},{"after":"s2","visibleChannelRefs":["instagram"],"identityRef":"contact-b","normalizedPhone":null,"networkCalls":0}]},
+    {"id":"F02","qa":["T11"],"tasks":["a209"],"initial":{"conversationRef":"conv-a","exists":false},"steps":[{"id":"s1","at":0,"op":"inbound","channelRef":"official","identityRef":"contact-a","sourceEventId":"fake-event-1","providerMessageId":"fake-msg-1","occurredAtOffset":0,"type":"TEXT","text":"fixture: inbound","parallelCopies":20}],"expect":[{"after":"s1","activeConversations":1,"inboundMessages":1,"messageReceivedEvents":1,"unreadCount":1,"waitingSinceOffset":0,"duplicates":19,"networkCalls":0}]},
+    {"id":"F03","qa":["T12"],"tasks":["a209"],"initial":{"conversationRef":"conv-a","exists":false},"steps":[{"id":"s1","at":0,"op":"inbound","channelRef":"official","identityRef":"contact-a","sourceEventId":"fake-e1","providerMessageId":"fake-m1","occurredAtOffset":0,"type":"TEXT","text":"fixture: equal"},{"id":"s2","at":1,"op":"inbound","channelRef":"official","identityRef":"contact-a","sourceEventId":"fake-e2","providerMessageId":"fake-m2","occurredAtOffset":1,"type":"TEXT","text":"fixture: equal"},{"id":"s3","at":2,"op":"inbound","channelRef":"official","identityRef":"contact-a","sourceEventId":"fake-e3","providerMessageId":"fake-m1","occurredAtOffset":0,"type":"TEXT","text":"fixture: conflict"}],"expect":[{"after":"s2","inboundMessages":2,"waitingSinceOffset":0},{"after":"s3","inboundMessages":2,"quarantined":1,"originalText":"fixture: equal"}]},
+    {"id":"F04","qa":["T13"],"tasks":["a209","a210"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a"},"steps":[{"id":"s1","at":2,"op":"receipt","channelRef":"official","providerMessageId":"fake-out-1","providerStatus":"READ","occurredAtOffset":2},{"id":"s2","at":3,"op":"restoreOutbound","conversationRef":"conv-a","providerMessageId":"fake-out-1","status":"SENT","acceptedAtOffset":1},{"id":"s3","at":4,"op":"reconcilePending","channelRef":"official"},{"id":"s4","at":5,"op":"receipt","channelRef":"official","providerMessageId":"fake-out-1","providerStatus":"SENT","occurredAtOffset":1}],"expect":[{"after":"s1","outboundMessages":0,"pendingReceipts":1},{"after":"s3","outboundMessages":1,"pendingReceipts":0,"status":"READ"},{"after":"s4","status":"READ","outboundMessages":1}]},
+    {"id":"F05","qa":["T16"],"tasks":["a210"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a","waitingSinceOffset":0},"steps":[{"id":"s1","at":1,"op":"queueHuman","conversationRef":"conv-a","actorRef":"agent-a","commandId":"fake-command-1","idempotencyKey":"fixture-send-1","type":"TEXT","text":"fixture: reply"},{"id":"s2","at":2,"op":"dispatch","commandId":"fake-command-1","fakeResult":"ACCEPTED_THEN_TIMEOUT","providerMessageId":"fake-out-2","acceptedAtOffset":2},{"id":"s3","at":3,"op":"workerTick"},{"id":"s4","at":4,"op":"reconcileCommand","commandId":"fake-command-1","fakeResult":"ACCEPTED","providerMessageId":"fake-out-2","acceptedAtOffset":2}],"expect":[{"after":"s1","status":"QUEUED","waitingSinceOffset":0},{"after":"s2","status":"UNKNOWN","outboxState":"UNKNOWN","fakeAcceptances":1},{"after":"s3","dispatchCalls":1,"fakeAcceptances":1},{"after":"s4","status":"SENT","outboxState":"DONE","outboundMessages":1,"fakeAcceptances":1,"firstHumanResponseOffset":2,"waitingSinceOffset":null,"networkCalls":0}]},
+    {"id":"F06","qa":["T02","T10"],"tasks":["a203","a204","a206","a108"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a","attachmentId":"00000000-0000-4000-8000-000000000051","attachmentState":"READY"},"steps":[{"id":"s1","at":0,"op":"readConversation","actorRef":null,"conversationRef":"conv-a"},{"id":"s2","at":1,"op":"readConversation","actorRef":"agent-b","conversationRef":"conv-a"},{"id":"s3","at":2,"op":"downloadAttachment","actorRef":"agent-b","conversationRef":"conv-a","attachmentId":"00000000-0000-4000-8000-000000000051"},{"id":"s4","at":3,"op":"claim","actorRef":"agent-b","conversationRef":"conv-a","body":{"expectedVersion":0,"role":"MASTER"}},{"id":"s5","at":4,"op":"readConversation","actorRef":"agent-a","conversationRef":"conv-a"},{"id":"s6","at":5,"op":"claim","actorRef":"agent-a","conversationRef":"conv-a","body":{"expectedVersion":0,"role":"MASTER"}}],"expect":[{"after":"s1","httpStatus":401},{"after":"s2","httpStatus":404},{"after":"s3","httpStatus":404,"bytesReturned":0},{"after":"s4","mutationCount":0,"allowed":false},{"after":"s5","httpStatus":200},{"after":"s6","httpStatus":400,"mutationCount":0}]},
+    {"id":"F07","qa":["T03"],"tasks":["a204"],"initial":{"conversationRef":"conv-a","exists":true,"state":"WAITING","version":2,"assigneeRef":null},"steps":[{"id":"s1","at":0,"op":"parallelClaim","conversationRef":"conv-a","actorRefs":["agent-a","agent-a2"],"expectedVersion":2,"keys":["fixture-claim-a","fixture-claim-b"]}],"expect":[{"after":"s1","httpStatusMultiset":[200,409],"state":"IN_PROGRESS","version":3,"assigneeOneOfRefs":["agent-a","agent-a2"],"claimEvents":1}]},
+    {"id":"F08","qa":["T06","T07","T08"],"tasks":["a205","a210"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a"},"steps":[{"id":"s1","at":0,"op":"inbound","channelRef":"official","identityRef":"contact-a","providerMessageId":"fake-m1","occurredAtOffset":0,"type":"TEXT","text":"fixture: one"},{"id":"s2","at":1,"op":"inbound","channelRef":"official","identityRef":"contact-a","providerMessageId":"fake-m2","occurredAtOffset":1,"type":"TEXT","text":"fixture: two"},{"id":"s3","at":2,"op":"recordNonHuman","conversationRef":"conv-a","actorType":"AI","status":"SENT"},{"id":"s4","at":3,"op":"queueHuman","conversationRef":"conv-a","actorRef":"agent-a","commandId":"fake-command-old","type":"TEXT","text":"fixture: reply"},{"id":"s5","at":4,"op":"dispatch","commandId":"fake-command-old","fakeResult":"ACCEPTED_THEN_TIMEOUT","acceptedAtOffset":4,"providerMessageId":"fake-old"},{"id":"s6","at":5,"op":"inbound","channelRef":"official","identityRef":"contact-a","providerMessageId":"fake-m3","occurredAtOffset":5,"type":"TEXT","text":"fixture: newer"},{"id":"s7","at":6,"op":"reconcileCommand","commandId":"fake-command-old","fakeResult":"ACCEPTED","acceptedAtOffset":4,"providerMessageId":"fake-old"}],"expect":[{"after":"s2","inboundMessages":2,"waitingSinceOffset":0},{"after":"s3","firstHumanResponseOffset":null,"waitingSinceOffset":0},{"after":"s4","firstHumanResponseOffset":null,"waitingSinceOffset":0},{"after":"s7","firstHumanResponseOffset":4,"waitingSinceOffset":5,"inboundMessages":3}]},
+    {"id":"F09","qa":["T20"],"tasks":["a215","a216"],"initial":{"conversationRef":"conv-a","exists":true,"state":"WAITING","eligibleActorRefs":["agent-a","agent-a2","agent-a3"],"waitingSinceOffset":0},"steps":[{"id":"s1","at":0,"op":"routingTick"},{"id":"s2","at":119,"op":"routingTick"},{"id":"s3","at":120,"op":"routingTick"},{"id":"s4","at":240,"op":"routingTick"},{"id":"s5","at":360,"op":"routingTick"},{"id":"s6","at":361,"op":"routingTick"}],"expect":[{"after":"s1","offers":1,"assigneeRef":"agent-a"},{"after":"s2","offers":1},{"after":"s3","offers":2,"assigneeRef":"agent-a2"},{"after":"s4","offers":3,"assigneeRef":"agent-a3"},{"after":"s5","state":"ESCALATED","offers":3,"expiredOffers":3,"escalationAlerts":1},{"after":"s6","offers":3,"escalationAlerts":1,"networkCalls":0}]},
+    {"id":"F10","qa":["T22"],"tasks":["a215","a217"],"initial":{"conversationRef":"conv-a","exists":true,"state":"WAITING","eligibleActorRefs":[],"waitingSinceOffset":0},"steps":[{"id":"s1","at":0,"op":"routingTick"},{"id":"s2","at":120,"op":"routingTick"}],"expect":[{"after":"s1","offers":0,"coverageReason":"NO_ELIGIBLE_ACTOR"},{"after":"s2","offers":0,"expiredOffers":0,"escalationAlerts":0,"networkCalls":0}]},
+    {"id":"F11","qa":["T22"],"tasks":["a215","a217"],"initial":{"conversationRef":"conv-a","exists":true,"state":"WAITING","aiQualificationActive":true,"lastAiQuestionOffset":0,"assigneeRef":null,"previousAssigneeRef":"agent-a2","eligibleActorRefs":["agent-a","agent-a2"]},"steps":[{"id":"s1","at":599,"op":"aiAbandonmentTick"},{"id":"s2","at":600,"op":"aiAbandonmentTick"},{"id":"s3","at":601,"op":"aiAbandonmentTick"}],"expect":[{"after":"s1","offers":0},{"after":"s2","offers":1,"assigneeRef":"agent-a2","outboundMessagesAdded":0},{"after":"s3","offers":1,"outboundMessagesAdded":0,"networkCalls":0}]},
+    {"id":"F12","qa":["T23"],"tasks":["a217"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a","lastActivityOffset":0,"openProposal":true},"steps":[{"id":"s1","at":7200,"op":"autoCloseTick"},{"id":"s2","at":7201,"op":"overrideFixturePolicy","autoCloseEnabled":true},{"id":"s3","at":7202,"op":"autoCloseTick"},{"id":"s4","at":7203,"op":"setFixtureProposal","openProposal":false},{"id":"s5","at":7204,"op":"autoCloseTick"}],"expect":[{"after":"s1","state":"IN_PROGRESS","closedEvents":0},{"after":"s3","state":"IN_PROGRESS","closedEvents":0},{"after":"s5","state":"CLOSED","closedEvents":1,"networkCalls":0}]},
+    {"id":"F13","qa":["T04","T05"],"tasks":["a204","a205"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","version":2,"episodeCount":1,"assigneeRef":"agent-a","seenProviderMessageIds":["fake-old-in"],"inboundMessages":1},"steps":[{"id":"s1","at":1,"op":"transfer","conversationRef":"conv-a","actorRef":"agent-a","targetActorRef":"agent-a2","reason":"fixture: transfer","expectedVersion":2},{"id":"s2","at":2,"op":"claim","conversationRef":"conv-a","actorRef":"agent-a2","expectedVersion":3},{"id":"s3","at":3,"op":"close","conversationRef":"conv-a","actorRef":"agent-a2","reason":"fixture: close","expectedVersion":4},{"id":"s4","at":4,"op":"inbound","channelRef":"official","identityRef":"contact-a","providerMessageId":"fake-old-in","occurredAtOffset":0,"type":"TEXT","text":"fixture: historical"},{"id":"s5","at":5,"op":"inbound","channelRef":"official","identityRef":"contact-a","providerMessageId":"fake-new-in","occurredAtOffset":5,"type":"TEXT","text":"fixture: new"}],"expect":[{"after":"s1","state":"WAITING","assigneeRef":"agent-a2"},{"after":"s3","state":"CLOSED","episodeCount":1},{"after":"s4","state":"CLOSED","episodeCount":1,"inboundMessages":1},{"after":"s5","state":"WAITING","episodeCount":2,"inboundMessages":2,"waitingSinceOffset":5,"assigneeRef":"agent-a2"}]},
+    {"id":"F14","qa":["T14","T15"],"tasks":["a210"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a"},"steps":[{"id":"s1","at":0,"op":"queueHuman","conversationRef":"conv-a","actorRef":"agent-a","idempotencyKey":"fixture-transaction","type":"TEXT","text":"fixture: one","injectRollback":true},{"id":"s2","at":1,"op":"queueHuman","conversationRef":"conv-a","actorRef":"agent-a","idempotencyKey":"fixture-transaction","type":"TEXT","text":"fixture: one"},{"id":"s3","at":2,"op":"queueHuman","conversationRef":"conv-a","actorRef":"agent-a","idempotencyKey":"fixture-transaction","type":"TEXT","text":"fixture: one"},{"id":"s4","at":3,"op":"queueHuman","conversationRef":"conv-a","actorRef":"agent-a","idempotencyKey":"fixture-transaction","type":"TEXT","text":"fixture: different"}],"expect":[{"after":"s1","outboundMessages":0,"outboxRows":0,"idempotencyReceipts":0},{"after":"s2","httpStatus":202,"outboundMessages":1,"outboxRows":1,"idempotencyReceipts":1},{"after":"s3","httpStatus":202,"replaysResponseFrom":"s2","outboundMessages":1,"outboxRows":1},{"after":"s4","httpStatus":409,"outboundMessages":1,"outboxRows":1}]},
+    {"id":"F15","qa":["T19"],"tasks":["a212"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a","inboundSequences":[1,3,4],"outboundSequences":[2],"readerOffsets":{"agent-a":0,"manager-a":0}},"steps":[{"id":"s1","at":0,"op":"markRead","conversationRef":"conv-a","actorRef":"agent-a","throughSequence":3},{"id":"s2","at":1,"op":"markRead","conversationRef":"conv-a","actorRef":"agent-a","throughSequence":1},{"id":"s3","at":2,"op":"readMarker","conversationRef":"conv-a","actorRef":"manager-a"},{"id":"s4","at":3,"op":"markRead","conversationRef":"conv-a","actorRef":"agent-b","throughSequence":4}],"expect":[{"after":"s1","throughSequence":3,"unreadCount":1},{"after":"s2","throughSequence":3,"unreadCount":1},{"after":"s3","throughSequence":0,"unreadCount":3},{"after":"s4","httpStatus":404,"foreignMarkersChanged":0}]},
+    {"id":"F16","qa":["T21"],"tasks":["a216","a210"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a","offers":1,"offerDeadlineOffset":120,"waitingSinceOffset":0,"queuedCommandId":"fake-race-command"},"steps":[{"id":"s1","at":120,"op":"acceptBeforeTimer","commandId":"fake-race-command","providerMessageId":"fake-race-out","acceptedAtOffset":120},{"id":"s2","at":120,"op":"routingTick"}],"expect":[{"after":"s1","firstHumanResponseOffset":120,"waitingSinceOffset":null},{"after":"s2","state":"IN_PROGRESS","assigneeRef":"agent-a","offers":1,"expiredOffers":0,"escalationAlerts":0}]},
+    {"id":"F17","qa":["T18"],"tasks":["a212"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a","aggregateVersion":1},"steps":[{"id":"s1","at":0,"op":"subscribe","conversationRef":"conv-a","actorRef":"agent-a"},{"id":"s2","at":1,"op":"realtimeEvent","eventId":"00000000-0000-4000-8000-000000000061","aggregateVersion":2,"copies":2},{"id":"s3","at":2,"op":"realtimeEvent","eventId":"00000000-0000-4000-8000-000000000062","aggregateVersion":4},{"id":"s4","at":3,"op":"resync","conversationRef":"conv-a","actorRef":"agent-a","snapshotVersion":4},{"id":"s5","at":4,"op":"revokeSession","actorRef":"agent-a"}],"expect":[{"after":"s2","appliedEvents":1,"aggregateVersion":2},{"after":"s3","resyncRequired":true},{"after":"s4","aggregateVersion":4,"resyncRequired":false},{"after":"s5","connectionOpen":false}]},
+    {"id":"F18","qa":["T17"],"tasks":["a210"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a","queuedCommandId":"fake-retry-command","retryDelaysSeconds":[1,2,4,8]},"steps":[{"id":"s1","at":0,"op":"parallelDispatch","commandId":"fake-retry-command","workerIds":["fake-worker-a","fake-worker-b"],"fakeResult":"RETRYABLE_REJECTED"},{"id":"s2","at":1,"op":"dispatch","commandId":"fake-retry-command","fakeResult":"RETRYABLE_REJECTED"},{"id":"s3","at":3,"op":"dispatch","commandId":"fake-retry-command","fakeResult":"RETRYABLE_REJECTED"},{"id":"s4","at":7,"op":"dispatch","commandId":"fake-retry-command","fakeResult":"RETRYABLE_REJECTED"},{"id":"s5","at":15,"op":"dispatch","commandId":"fake-retry-command","fakeResult":"RETRYABLE_REJECTED"},{"id":"s6","at":60,"op":"workerTick"}],"expect":[{"after":"s1","dispatchCalls":1,"attempts":1},{"after":"s5","attempts":5,"status":"FAILED_FINAL","outboxState":"DEAD","fakeAcceptances":0,"deadLetters":1},{"after":"s6","dispatchCalls":5,"deadLetters":1}]},
+    {"id":"F19","qa":["T20","T22"],"tasks":["a216","a217"],"initial":{"conversationRef":"conv-a","exists":true,"state":"IN_PROGRESS","assigneeRef":"agent-a","waitingSinceOffset":0,"lastActivityOffset":0},"steps":[{"id":"s1","at":3600,"op":"observeOperationalThresholds"},{"id":"s2","at":3601,"op":"observeOperationalThresholds"},{"id":"s3","at":86400,"op":"observeOperationalThresholds"},{"id":"s4","at":86401,"op":"observeOperationalThresholds"}],"expect":[{"after":"s1","humanWaitAlerts":0,"staleActivity":false},{"after":"s2","humanWaitAlerts":1},{"after":"s3","humanWaitAlerts":1,"staleActivity":false},{"after":"s4","humanWaitAlerts":1,"staleActivity":true,"state":"IN_PROGRESS"}]}
+  ]
+}
