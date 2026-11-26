@@ -1,0 +1,113 @@
+﻿// Browser-only synthetic /me responses. No fixture route exists in the application.
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium, expect: baseExpect } = require(process.env.PLAYWRIGHT_MODULE || '@playwright/test');
+const expect = baseExpect.configure({timeout:30000});
+const origin = 'http://127.0.0.1:3106';
+const path = origin + '/permissions';
+const me = origin + '/api/v1/auth/me';
+const view = { id:'00000000-0000-4000-8000-000000000001',name:'Fixture',email:'fixture@example.test',status:'ACTIVE',roleCode:'MASTER',teamIds:[],capabilities:[] };
+let status=200, grants=[], delay=0, calls=0, malformed=false;
+let browser, count=0;
+const pass = label => console.log('PASS ' + (++count) + ' - ' + label);
+try {
+  browser=await chromium.launch({headless:true,...(process.env.SHELL_BROWSER_PATH ? {executablePath:process.env.SHELL_BROWSER_PATH} : {})});
+  const ctx=await browser.newContext({viewport:{width:1440,height:900},colorScheme:'light'});
+  const page=await ctx.newPage();
+  page.setDefaultTimeout(30000);
+  const errors=[]; page.on('pageerror',error=>errors.push(error.message));
+  const region=page.getByRole('region',{name:'Navegação autorizada'});
+  const nav=region.getByRole('navigation',{name:'Módulos autorizados'});
+  const refresh=region.getByRole('button',{name:'Atualizar permissões'});
+  const busy=region.getByRole('button',{name:'Verificando...'});
+  const alert=region.getByRole('alert');
+  const ready=region.getByText('Permissões atualizadas.',{exact:false});
+  const open=async()=> {const response=await page.goto(path,{waitUntil:'domcontentloaded',timeout:90000}); assert.equal(response.status(),200);};
+  await open();
+  await expect(alert).toContainText('indisponível');
+  await expect(nav).toHaveCount(0);
+  pass('without BFF fails closed');
+  await page.route(me, async route=>{
+    calls++;
+    assert.equal(route.request().method(),'GET');
+    assert.equal(route.request().url(),me);
+    const replyStatus=status, replyGrants=[...grants], bad=malformed, wait=delay;
+    if(wait) await new Promise(resolve=>setTimeout(resolve,wait));
+    await route.fulfill({status:replyStatus,contentType:'application/json',headers:{'Cache-Control':'no-store',...(replyStatus===429?{'Retry-After':'2'}:{})},
+      body:JSON.stringify(replyStatus===200 ? bad?{capabilities:replyGrants}:{...view,capabilities:replyGrants} : {title:'fixture failure'})});
+  });
+  delay=1000; grants=['customer.read','identity.seller.read','session.self.read','conversation.read'];
+  await open();
+  await expect(busy).toBeDisabled();
+  await expect(region.getByText('Verificando sessão e permissões.')).toBeVisible();
+  await expect(nav).toHaveCount(0);
+  await expect(ready).toBeVisible();
+  await expect(nav.getByText('Clientes',{exact:true})).toBeVisible();
+  await expect(nav.getByText('Vendedores',{exact:true})).toBeVisible();
+  await expect(nav.getByText('Atendimento',{exact:true})).toHaveCount(0);
+  await expect(nav.getByText('Configurações',{exact:true})).toHaveCount(0);
+  await expect(region.getByText('Sessões próprias: recurso em desenvolvimento.')).toBeVisible();
+  assert.equal(await nav.getByRole('link').count(),0);
+  assert.equal(await nav.getByText('Em desenvolvimento',{exact:true}).count(),2);
+  pass('loading, actual grants, no role inference or fictional links, visual gate');
+  delay=0; grants=['conversation.read','message.read','customer.read','customer.inactive.read'];
+  await refresh.click();
+  await expect(nav.getByText('Atendimento',{exact:true})).toBeVisible();
+  await expect(nav.getByText('Inativos',{exact:true})).toBeVisible();
+  await expect(nav.getByText('Vendedores',{exact:true})).toHaveCount(0);
+  await expect(region.getByText('Sessões próprias: recurso em desenvolvimento.')).toHaveCount(0);
+  pass('refresh removes revoked grants and requires composite capabilities');
+  grants=['MASTER','customer.*','unknown.capability','broadcast.send','external.real.enable'];
+  await refresh.click();
+  await expect(region.getByText('Nenhum módulo autorizado disponível.')).toBeVisible();
+  await expect(nav).toHaveCount(0);
+  pass('unknown, wildcard, role and disabled grants fail closed');
+  for(const [code,text] of [[401,'expirada ou revogada'],[403,'Acesso negado'],[503,'indisponível'],[429,'Limite de consultas']]){
+    status=code;
+    await refresh.click();
+    await expect(alert).toContainText(text);
+    await expect(nav).toHaveCount(0);
+    if(code===401) await expect(region.getByRole('link',{name:'Entrar novamente'})).toHaveAttribute('href','/login');
+    else await expect(region.getByRole('link',{name:'Entrar novamente'})).toHaveCount(0);
+    if(code===429){await expect(refresh).toBeDisabled(); await expect(refresh).toBeEnabled({timeout:10000});}
+    pass('HTTP '+code+' safe state');
+  }
+  status=200; malformed=true;
+  await refresh.click();
+  await expect(alert).toContainText('indisponível');
+  await expect(nav).toHaveCount(0);
+  pass('malformed /me response rejected');
+  malformed=false; grants=['customer.read'];
+  await refresh.click();
+  await expect(nav.getByText('Clientes',{exact:true})).toBeVisible();
+  status=401;
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await expect(alert).toContainText('revogada');
+  await expect(nav).toHaveCount(0);
+  pass('focus revalidation removes stale permissions on expired or revoked session');
+  status=200; await refresh.click(); await expect(nav).toBeVisible();
+  await page.getByRole('button',{name:'Tema escuro',exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await page.getByRole('button',{name:'Tema claro',exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  pass('DeskComm light/dark theme remains functional');
+  await refresh.focus(); await expect(refresh).toBeFocused();
+  await page.keyboard.press('Enter'); await expect(nav).toBeVisible();
+  assert.ok(await region.getByRole('heading',{name:'Navegação autorizada',level:1}).count()===1);
+  assert.ok(await nav.getByRole('list').count()===1);
+  pass('keyboard operation, heading, named navigation, list and status semantics');
+  for(const width of [768,360]){
+    await page.setViewportSize({width,height:800});
+    await expect(region).toBeVisible();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  pass('mobile and tablet without horizontal overflow');
+  const storage=await page.evaluate(()=>JSON.stringify({local:localStorage,session:sessionStorage}));
+  assert.ok(!storage.includes('customer.read') && !storage.includes('fixture@example.test'));
+  assert.deepEqual(errors,[]);
+  assert.ok(calls>=10);
+  pass('no permission or identity persistence in web storage, no uncaught page errors');
+  await ctx.close();
+  console.log('Browser checks passed: '+count);
+} finally { if(browser) await browser.close(); }
