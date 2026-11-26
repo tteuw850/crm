@@ -126,7 +126,7 @@ public class ResourceSecurityConfig {
                     var a=org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
                     denials.reject(res,403,a!=null&&a.getPrincipal() instanceof IdentityPorts.Principal p?p:null,"API_ROUTE_DENIED");
                 }))
-            .addFilterBefore(new ApiOriginFilter(origin.toASCIIString(),denials),CorsFilter.class)
+            .addFilterBefore(new ApiOriginFilter(cors,denials),CorsFilter.class)
             .addFilterBefore(new ApiSessionFilter(sessions,verifier,denials),AnonymousAuthenticationFilter.class)
             .addFilterAfter(new ApiBodyLimitFilter(denials),ApiSessionFilter.class)
             .authorizeHttpRequests(a->a

@@ -294,4 +294,35 @@ class A108HttpPostgresTest {
         assertThat(count("select count(*) from idempotency_records where idem_key='rollback'")).isZero();
         assertThat(count("select count(*) from audit_events where action='TEST_MUTATION'")).isZero();
     }
+
+    @Test void invalidCorsPreflightMethodAndHeaderReturnProblemDetails() throws Exception {
+        for(String[] pair:List.of(new String[]{"TRACE","Content-Type"},new String[]{"POST","X-User-Id"})) {
+            var request=HttpRequest.newBuilder(URI.create("http://127.0.0.1:"+port+"/api/v1/users"))
+                .header("Origin",ORIGIN).header("Access-Control-Request-Method",pair[0])
+                .header("Access-Control-Request-Headers",pair[1]).method("OPTIONS",HttpRequest.BodyPublishers.noBody()).build();
+            var denied=HTTP.send(request,HttpResponse.BodyHandlers.ofString());
+            problem(denied,403);
+            assertThat(denied.headers().firstValue("Access-Control-Allow-Origin")).isEmpty();
+        }
+    }
+    @Test void persistentReplayReauthorizesBeforeReturningReceipt() throws Exception {
+        String m=login("master@example.test");
+        var input=new IdentityDtos.CreateUser("Created","replay@example.test",null,List.of());
+        withCookie(m,()->identity.createUser(input,"current-scope"));
+        jdbc.update("update role_permissions set revoked_at=? where role_id=(select id from roles where code='MASTER') and permission_id=(select id from permissions where code='identity.user.manage')",ts());
+        var denied=assertThrows(IdentityException.class,()->withCookie(m,()->identity.createUser(input,"current-scope")));
+        assertThat(denied.status()).isEqualTo(403);
+        assertThat(count("select count(*) from users where email_normalized='replay@example.test'")).isEqualTo(1);
+        assertThat(count("select count(*) from idempotency_records where idem_key='current-scope'")).isEqualTo(1);
+        assertThat(count("select count(*) from audit_events where outcome='DENIED' and reason_code='FORBIDDEN'")).isEqualTo(1);
+    }
+    @Test void chunkedRequestBodyLimitIsEnforced() throws Exception {
+        Pre p=pre();
+        var request=HttpRequest.newBuilder(URI.create("http://127.0.0.1:"+port+"/api/v1/auth/login"))
+            .header("Origin",ORIGIN).header("Cookie",p.cookie()).header("X-CSRF-Token",p.csrf())
+            .header("Content-Type","application/json")
+            .POST(HttpRequest.BodyPublishers.ofInputStream(()->new java.io.ByteArrayInputStream(new byte[65537]))).build();
+        problem(HTTP.send(request,HttpResponse.BodyHandlers.ofString()),413);
+        assertThat(count("select count(*) from sessions")).isZero();
+    }
 }
