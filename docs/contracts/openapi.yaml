@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: CRM Atlantic Drones
+  version: 0.1.0
+  description: Baseline de contrato. Endpoints de negocio pendentes de revisao.
+servers:
+  - url: http://localhost:8081
+paths: {}
+components:
+  schemas:
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}
+        instance: {type: string}
+        requestId: {type: string}

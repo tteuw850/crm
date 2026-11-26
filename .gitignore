@@ -6,3 +6,6 @@ node_modules/
 *.tsbuildinfo
 .next-env.d.ts
 coverage/
+/.local-dev/
+/backend/target/
+/docs/references/

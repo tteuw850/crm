@@ -1,0 +1,2 @@
+# Camadas por domínio
+controller: HTTP/DTO/validação; service: regras, autorização por recurso, transações; repository: persistência; entity: JPA; dto/mapper: contrato externo separado. shared somente transversal. Segurança deny-by-default. UTC, UUID quando adequado, BigDecimal para dinheiro, Problem Details. Testes JUnit/Mockito/Testcontainers; migrations reservadas exclusivamente pelo orquestrador, nunca executar no principal por iniciativa do agente.

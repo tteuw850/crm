@@ -1,0 +1,2 @@
+# Arquitetura inicial
+Monólito modular por domínio, Next.js/React/TS/Tailwind -> REST /api/v1 e realtime autorizado -> Spring Boot Java 21 -> PostgreSQL 17 local. Sem Supabase. Adaptadores isolam WhatsApp/Instagram/Bling/IA/armazenamento. Outbox transacional para efeitos externos, retries limitados e idempotência; sem transação SQL durante I/O externo. Dados sintéticos apenas nos testes. Base Git 921311e9bbff1dc076c68373515648dfab1a2d8e. Contratos antes de implementação; SQLite CodeBridge + Git são fonte de estado das tarefas.

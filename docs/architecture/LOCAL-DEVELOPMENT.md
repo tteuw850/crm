@@ -1,0 +1,2 @@
+# Ambiente local
+Frontend 3000, backend 8081 provisório, DB 5434. Porta 8080 reservada ao túnel; não encerrar. Processo de integração no checkout principal, agentes em worktrees. Supervisor e watch-backend pendentes de validação integrada. Não executar vários builds pesados. C: ~11.6 GB livres, D: ~305.7 GB; preferir caches D:. Não iniciar com credenciais desconhecidas. DevTools requer compilação automática, Fast Refresh exige instalação independente. Gate: frontend/backend/DB, atualização visual e Java, reinício controlado, logs, persistência e independência do terminal.

@@ -1,0 +1,2 @@
+# Frontend
+Inventário docs/frontend-inventory.json; classificar reutilizar/adaptar/recriar/descontinuar. reference fora do build até desacoplamento. Next.js/React/TS/Tailwind, temas, acessibilidade, estados vazio/erro/loading. Layout inbox três colunas. Cliente HTTP central; mocks explícitos derivados de contrato. Sem Supabase, login fictício ou botões sem função. Lockfile próprio, pnpm via corepack e store em D:.
