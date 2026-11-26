@@ -1,0 +1,22 @@
+﻿# A304 - Login Atlantic: evidencias e limites
+
+## Base e escopo
+- Worktree CodeBridge a304-e65db0c9 base 8f8e52b989681b2da93a276663641ed9965efcfd; review D:/CRM-Atlantic-A304-review base c318cd893cd69b1eecca3e21537923a7eebae2ff; main observada e2b7663fb371065f6cfc7a03c9eeb5a375424748. Eventos 208/211/243; contrato CodeBridge 1.
+- Diff c318cd8..e2b7663 para frontend, IDENTITY.md e auth.md vazio. SHA256 IDENTITY 23CDC8C615DD98C0A589B66090B7160134451C1D9C8C2CDA32FB7B9A37F8D975, auth AD884AFE9DB14A5C8927398129B1388E783832790643C74F8E4D09570F6A7425 iguais na review e main. RAG oficial aguarda aprovacao.
+- Somente frontend/features/login e frontend/app/(crm)/login. Componentes compartilhados, favicon, sidebar, temas, health e configuracoes globais intocados.
+
+## Implementacao
+- Tela /login centralizada na casca existente, usando Button/Input/Label/Card e icones originais, tokens Sage e temas A303. Email, senha sem trim (limite de 1024 bytes), labels, foco de validacao, mostrar/ocultar, loading, trava de duplicacao e mensagens 400/401/403/429/503. Retry-After em segundos/data quando informado. Sem registro, Google, MFA ou reset inventado.
+- GET /api/v1/auth/me na abertura/reload para restaurar somente sessao confirmada; GET /csrf, POST /login, GET /me para confirmar cookie. POST /renew e POST /logout com CSRF novo, renew seguido de /me. Sem retries automaticos. Cliente same-origin, no-store, timeout por requisicao 10s, redirect error. HTTP inesperado, HTML, formato invalido e falha de rede tratados como indisponibilidade. Sem token de sessao no JS/storage, sem cookie manipulado em JS, sem envio de credenciais direto ao Spring.
+- Sucesso mantem confirmacao de sessao e opcao de sair/verificar; nao redireciona para dashboard protegido ainda inexistente. Falha no logout nao afirma revogacao remota. Renovacao disponivel como consumidor testado, sem agendamento automatico, sem polling de atividade.
+
+## Testes executados
+- Review: pnpm frozen offline preparado anteriormente, typecheck exit 0, build Next 16.4.6 exit 0, /login estatica, / dinamica, /icon.svg preservado. Nenhuma dependencia nova.
+- node --experimental-transform-types --test features/login/auth-client.test.mjs: 12/12, zero falha/skip, mock fetch apenas teste. Aviso experimental do Node e tipo de modulo, sem alteracao package.
+- Chrome headless/Playwright externo existente: 13/13, exit0, Next start porta 3104 e fixture HTTP somente teste porta 3105 loopback. Sem BFF, UI fail-closed. Validacao/foco, toggle, 401/403/429/503, CSRF pre-sessao, Origin, corpo exato (senha com espacos), GET me, dois Set-Cookie HTTP, cookies HttpOnly invisiveis ao JS, reload, logout, tema claro/escuro, tablet 768/mobile 360, desktop 1440, sem overflow, sem segredo em storage, zero pageerror. O fixture usa identificadores sinteticos, nao Spring nem PostgreSQL; nao integra bundle e nao habilita rotas na app.
+- Primeira tentativa browser: seletor alert ambiguo com announcer do Next; segunda: timeout de networkidle no proxy de teste. Ajustados seletor do formulario e espera domcontentloaded/assercoes explicitas; suite completa repetida, 13/13.
+- Repetir na review: corepack pnpm typecheck; corepack pnpm build; node --experimental-transform-types --test features/login/auth-client.test.mjs; iniciar next start em 127.0.0.1:3104 e executar node features/login/browser-smoke.mjs com PLAYWRIGHT_MODULE resolvendo @playwright/test existente e SHELL_BROWSER_PATH opcional. Fixture ocupa 3105 e encerra no finally; encerrar somente o servidor Next de teste.
+
+## Blocker 215 preservado
+BFF real fora do escopo. Coordenar rota same-origin dos caminhos contratuais /api/v1/auth/{csrf,login,me,renew,logout}, encaminhar somente cookies relevantes ao backend fixo, preservar todos Set-Cookie (sem concatenar), Origin unico, X-CSRF-Token, Content-Type, no-store, status/Problem Details/Retry-After; rejeitar identidade/arbitrary upstream/redirect, timeout 503; HTTPS e cookies __Host-* seguros em producao, HTTP loopback apenas por config explicita. A104/A108 ainda opt-in desativadas no principal; sem DDL, Master provisionado ou BFF, nao ha login operacional homologado.
+Layout raiz envolve /login no AtlanticShell, sem alterar globais. Separar layout publico e protegido, guard server-side, menu/redirect por capacidades, revogacao e protecao de paginas sao trabalho coordenado posterior. Nao iniciar A306 antes de revisao. Testes desta etapa nao homologam BFF, Spring/DB real, HTTPS, seguranca ou acessibilidade integral. Sem push/merge/deploy.
