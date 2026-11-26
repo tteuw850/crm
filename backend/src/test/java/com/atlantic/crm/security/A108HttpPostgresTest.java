@@ -3,7 +3,6 @@ package com.atlantic.crm.security;
 import com.atlantic.crm.CrmApplication;
 import com.atlantic.crm.auth.Argon2idPasswords;
 import com.atlantic.crm.identity.*;
-import com.atlantic.crm.security.filter.SessionMutationVerifier;
 import com.atlantic.crm.shared.JdbcIdempotency;
 import java.net.URI;
 import java.net.http.*;
@@ -26,7 +25,6 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.transaction.support.TransactionTemplate;
-import org.springframework.web.context.request.*;
 import org.testcontainers.junit.jupiter.*;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import tools.jackson.databind.json.JsonMapper;
@@ -69,13 +67,11 @@ class A108HttpPostgresTest {
             A108TestSchema.create(ds); return ds;
         }
         @Bean @Primary MutableClock testClock() { return new MutableClock(); }
-        // Dependency outage fixture only: never authorizes a business mutation.
-        // Remove when the orchestrator supplies the real A104 CSRF facade.
-        @Bean SessionMutationVerifier unavailableVerifier() { return request->{throw new IllegalStateException("Synthetic unavailable dependency");}; }
     }
     @Autowired JdbcTemplate jdbc;
     @Autowired Argon2idPasswords passwords;
-    @Autowired IdentityService identity;
+    @Autowired com.atlantic.crm.auth.AuthIdentitySessions sessions;
+    @Autowired com.atlantic.crm.security.filter.ApiDenials denials;
     @Autowired JdbcIdempotency idempotency;
     @Autowired IdentityPorts.Audit audit;
     @Autowired JpaTransactionManager manager;
@@ -240,30 +236,37 @@ class A108HttpPostgresTest {
     }
     @Test void unavailableMutationVerifierAndAuditFailClosed() throws Exception {
         String s=login("master@example.test");
-        var r=req("POST","/api/v1/users",s,csrf(s),ORIGIN,"{\"name\":\"Synthetic\",\"email\":\"blocked@example.test\",\"teamIds\":[]}", "blocked");
-        problem(r,503);
-        assertThat(count("select count(*) from users where email_normalized='blocked@example.test'")).isZero();
+        // Isolated filter failure injection, using a real persisted session. Normal HTTP uses the real facade.
+        var filter=new com.atlantic.crm.security.filter.ApiSessionFilter(sessions,request->{throw new IllegalStateException("Synthetic unavailable dependency");},denials);
+        var request=new MockHttpServletRequest("POST","/api/v1/users");
+        request.setCookies(new Cookie("crm_dev_session",s.split("=",2)[1]));
+        request.addHeader("Origin",ORIGIN); request.addHeader("X-CSRF-Token",csrf(s));
+        var response=new org.springframework.mock.web.MockHttpServletResponse();
+        filter.doFilter(request,response,(req,res)->{throw new AssertionError("Unavailable verifier must not reach controller");});
+        assertThat(response.getStatus()).isEqualTo(503);
+        assertThat(JSON.readTree(response.getContentAsString()).get("status").asInt()).isEqualTo(503);
+        assertThat(count("select count(*) from users")).isEqualTo(3);
+        assertThat(count("select count(*) from idempotency_records")).isZero();
+        assertThat(count("select count(*) from audit_events where action='API_SECURITY_UNAVAILABLE' and outcome='FAILURE' and actor_user_id=?",master)).isEqualTo(1);
         jdbc.execute("alter table audit_events rename to audit_unavailable_test");
         try { problem(req("GET","/api/v1/users",null,null,null,null,null),503); }
         finally { jdbc.execute("alter table audit_unavailable_test rename to audit_events"); }
     }
-    private <T> T withCookie(String cookie,java.util.function.Supplier<T> work) {
-        var r=new MockHttpServletRequest(); r.setCookies(new Cookie("crm_dev_session",cookie.split("=",2)[1]));
-        var attrs=new ServletRequestAttributes(r); RequestContextHolder.setRequestAttributes(attrs);
-        try { return work.get(); } finally { RequestContextHolder.resetRequestAttributes();attrs.requestCompleted(); }
-    }
     @Test void realIdentityServicePersistentReceiptAndAdminRevocation() throws Exception {
         String m=login("master@example.test"),s=login("seller@example.test");
-        withCookie(m,()->{
-            var input=new IdentityDtos.CreateUser("Created","created@example.test",null,List.of());
-            var first=identity.createUser(input,"create"); assertThat(identity.createUser(input,"create")).isEqualTo(first);
-            UUID id=UUID.fromString(JSON.readTree(first.json()).get("id").asText());
-            var patch=new IdentityDtos.PatchUser(0,"Renamed",null);
-            var changed=identity.patchUser(id,patch,"patch"); assertThat(identity.patchUser(id,patch,"patch")).isEqualTo(changed);
-            assertThat(assertThrows(IdentityException.class,()->identity.patchUser(id,patch,"new-key")).status()).isEqualTo(409);
-            identity.revokeSessions(seller,new IdentityDtos.RevokeSessions("Synthetic reason"),"revoke");
-            return null;
-        });
+        String c=csrf(m), body=createBody("created@example.test");
+        var first=req("POST","/api/v1/users",m,c,ORIGIN,body,"create");
+        assertThat(first.statusCode()).isEqualTo(201);
+        var replay=req("POST","/api/v1/users",m,c,ORIGIN,body,"create");
+        assertThat(replay.statusCode()).isEqualTo(201); assertThat(replay.body()).isEqualTo(first.body());
+        UUID id=UUID.fromString(JSON.readTree(first.body()).get("id").asText());
+        String patch="{\"expectedVersion\":0,\"name\":\"Renamed\"}";
+        var changed=req("PATCH","/api/v1/users/"+id,m,c,ORIGIN,patch,"patch");
+        assertThat(changed.statusCode()).isEqualTo(200);
+        assertThat(req("PATCH","/api/v1/users/"+id,m,c,ORIGIN,patch,"patch").body()).isEqualTo(changed.body());
+        problem(req("PATCH","/api/v1/users/"+id,m,c,ORIGIN,patch,"new-key"),409);
+        problem(req("POST","/api/v1/users",m,c,ORIGIN,createBody("conflicting@example.test"),"create"),409);
+        assertThat(req("POST","/api/v1/users/"+seller+"/sessions/revoke",m,c,ORIGIN,"{\"reason\":\"Synthetic reason\"}","revoke").statusCode()).isEqualTo(204);
         assertThat(count("select count(*) from idempotency_records")).isEqualTo(3);
         assertThat(count("select count(*) from users where email_normalized='created@example.test' and version=1")).isEqualTo(1);
         assertThat(count("select count(*) from audit_events where outcome='DENIED' and reason_code='VERSION_CONFLICT'")).isEqualTo(1);
@@ -307,11 +310,10 @@ class A108HttpPostgresTest {
     }
     @Test void persistentReplayReauthorizesBeforeReturningReceipt() throws Exception {
         String m=login("master@example.test");
-        var input=new IdentityDtos.CreateUser("Created","replay@example.test",null,List.of());
-        withCookie(m,()->identity.createUser(input,"current-scope"));
+        String c=csrf(m),body=createBody("replay@example.test");
+        assertThat(req("POST","/api/v1/users",m,c,ORIGIN,body,"current-scope").statusCode()).isEqualTo(201);
         jdbc.update("update role_permissions set revoked_at=? where role_id=(select id from roles where code='MASTER') and permission_id=(select id from permissions where code='identity.user.manage')",ts());
-        var denied=assertThrows(IdentityException.class,()->withCookie(m,()->identity.createUser(input,"current-scope")));
-        assertThat(denied.status()).isEqualTo(403);
+        problem(req("POST","/api/v1/users",m,c,ORIGIN,body,"current-scope"),403);
         assertThat(count("select count(*) from users where email_normalized='replay@example.test'")).isEqualTo(1);
         assertThat(count("select count(*) from idempotency_records where idem_key='current-scope'")).isEqualTo(1);
         assertThat(count("select count(*) from audit_events where outcome='DENIED' and reason_code='FORBIDDEN'")).isEqualTo(1);
@@ -324,5 +326,75 @@ class A108HttpPostgresTest {
             .POST(HttpRequest.BodyPublishers.ofInputStream(()->new java.io.ByteArrayInputStream(new byte[65537]))).build();
         problem(HTTP.send(request,HttpResponse.BodyHandlers.ofString()),413);
         assertThat(count("select count(*) from sessions")).isZero();
+    }
+
+    private static String createBody(String email) {
+        return JSON.writeValueAsString(Map.of("name","Synthetic","email",email,"teamIds",List.of()));
+    }
+    @Test void businessCsrfFailuresNeverPersistEffectOrReceipt() throws Exception {
+        String m=login("master@example.test"),o=login("other@example.test");
+        String c=csrf(m),foreign=csrf(o),body=createBody("csrf-denied@example.test");
+        problem(req("POST","/api/v1/users",m,null,ORIGIN,body,"missing"),403);
+        problem(req("POST","/api/v1/users",m,"invalid",ORIGIN,body,"invalid"),403);
+        problem(req("POST","/api/v1/users",m,foreign,ORIGIN,body,"foreign"),403);
+        problem(req("POST","/api/v1/users",m,c,"https://other.example.test",body,"origin"),403);
+        problem(req("POST","/api/v1/users",m,c,null,body,"no-origin"),403);
+        problem(req("POST","/api/v1/users",null,c,ORIGIN,body,"anonymous"),401);
+        clock.advance(Duration.ofMinutes(10));
+        problem(req("POST","/api/v1/users",m,c,ORIGIN,body,"expired"),403);
+        assertThat(count("select count(*) from users")).isEqualTo(3);
+        assertThat(count("select count(*) from idempotency_records")).isZero();
+        assertThat(count("select count(*) from audit_events where outcome='DENIED' and target_type='API'")).isEqualTo(7);
+        assertThat(count("select count(*) from audit_events where outcome='SUCCESS' and target_type='USER'")).isZero();
+        assertThat(req("POST","/api/v1/users",m,csrf(m),ORIGIN,body,"fresh").statusCode()).isEqualTo(201);
+        assertThat(count("select count(*) from users where email_normalized='csrf-denied@example.test'")).isEqualTo(1);
+    }
+    @Test void rotationInvalidatesOldCsrfForBusinessMutations() throws Exception {
+        String m=login("master@example.test"),c=csrf(m),body=createBody("rotated@example.test");
+        var renewed=req("POST","/api/v1/auth/renew",m,c,ORIGIN,null,null);
+        assertThat(renewed.statusCode()).isEqualTo(204);
+        String next=cookie(renewed,"crm_dev_session");
+        problem(req("POST","/api/v1/users",m,c,ORIGIN,body,"old-session"),401);
+        problem(req("POST","/api/v1/users",next,c,ORIGIN,body,"old-csrf"),403);
+        assertThat(count("select count(*) from users")).isEqualTo(3);
+        assertThat(count("select count(*) from idempotency_records")).isZero();
+        assertThat(req("POST","/api/v1/users",next,csrf(next),ORIGIN,body,"fresh").statusCode()).isEqualTo(201);
+    }
+    @Test void validCsrfDoesNotBypassResourceOrCapabilityAuthorization() throws Exception {
+        String s=login("seller@example.test"),c=csrf(s);
+        String patch="{\"expectedVersion\":0,\"name\":\"Forbidden\"}";
+        problem(req("PATCH","/api/v1/users/"+master,s,c,ORIGIN,patch,"foreign"),404);
+        problem(req("PATCH","/api/v1/users/"+UUID.randomUUID(),s,c,ORIGIN,patch,"missing"),404);
+        problem(req("POST","/api/v1/users",s,c,ORIGIN,createBody("forbidden@example.test"),"create"),403);
+        assertThat(count("select count(*) from users where version<>0 or name='Forbidden'")).isZero();
+        assertThat(count("select count(*) from users")).isEqualTo(3);
+        assertThat(count("select count(*) from idempotency_records")).isZero();
+        assertThat(count("select count(*) from audit_events where outcome='DENIED' and target_id is not null")).isZero();
+    }
+    @Test void concurrentHttpReplayPersistsExactlyOnce() throws Exception {
+        String m=login("master@example.test"),c=csrf(m),body=createBody("concurrent@example.test");
+        try(var pool=Executors.newFixedThreadPool(2)) {
+            var start=new CountDownLatch(1);
+            Callable<HttpResponse<String>> work=()->{start.await();return req("POST","/api/v1/users",m,c,ORIGIN,body,"parallel-http");};
+            var a=pool.submit(work); var b=pool.submit(work);start.countDown();
+            var ra=a.get(25,TimeUnit.SECONDS);var rb=b.get(25,TimeUnit.SECONDS);
+            assertThat(ra.statusCode()).isEqualTo(201); assertThat(rb.statusCode()).isEqualTo(201);
+            assertThat(ra.body()).isEqualTo(rb.body());
+        }
+        assertThat(count("select count(*) from users where email_normalized='concurrent@example.test'")).isEqualTo(1);
+        assertThat(count("select count(*) from idempotency_records where idem_key='parallel-http'")).isEqualTo(1);
+        assertThat(count("select count(*) from audit_events where action='POST /api/v1/users' and outcome='SUCCESS'")).isEqualTo(1);
+    }
+    @Test void persistentAuditFailureRollsBackHttpMutationAndReceipt() throws Exception {
+        String m=login("master@example.test"),c=csrf(m),body=createBody("rollback-http@example.test");
+        jdbc.execute("alter table audit_events add constraint reject_success_test check(outcome<>'SUCCESS') not valid");
+        try {
+            problem(req("POST","/api/v1/users",m,c,ORIGIN,body,"rollback-http"),503);
+            assertThat(count("select count(*) from users where email_normalized='rollback-http@example.test'")).isZero();
+            assertThat(count("select count(*) from idempotency_records where idem_key='rollback-http'")).isZero();
+            assertThat(count("select count(*) from audit_events where action='POST /api/v1/users' and outcome='FAILURE'")).isEqualTo(1);
+        } finally { jdbc.execute("alter table audit_events drop constraint reject_success_test"); }
+        assertThat(req("POST","/api/v1/users",m,c,ORIGIN,body,"rollback-http").statusCode()).isEqualTo(201);
+        assertThat(count("select count(*) from users where email_normalized='rollback-http@example.test'")).isEqualTo(1);
     }
 }

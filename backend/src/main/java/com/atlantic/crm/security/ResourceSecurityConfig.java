@@ -80,6 +80,8 @@ public class ResourceSecurityConfig {
         return new AuthTransactions(tm,audit,clock);
     }
     @Bean AuthHttpSecurity authHttpSecurity(Clock clock) { return new AuthHttpSecurity(origin,dev,csrfKey,clock); }
+    // Requires the orchestrator-approved A104 facade (67560c1); no alternate CSRF implementation.
+    @Bean SessionMutationVerifier sessionMutationVerifier(AuthHttpSecurity http) { return http::validateSessionMutation; }
     @Bean AuthRateLimiter authRateLimiter(Clock clock) { return new AuthRateLimiter(clock,rateKey); }
     @Bean Argon2idPasswords argon2idPasswords() { return new Argon2idPasswords(); }
     @Bean AuthSessionService authSessionService(JdbcAuthRepository repo,AuthTransactions tx,Clock clock) {
