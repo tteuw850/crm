@@ -9,3 +9,4 @@ coverage/
 /.local-dev/
 /backend/target/
 /docs/references/
+/frontend/next-env.d.ts

@@ -43,5 +43,4 @@ function Assert-Ready {
   if($modules.LinkType -eq 'Junction'){throw 'Frontend still uses reference junction'}
   if(Test-Port $FrontPort){throw "Frontend port $FrontPort occupied"}
   if(Test-Port $BackPort){throw "Backend port $BackPort occupied"}
-  if(!(Test-Path 'D:\CRM-Atlantic-Drones\.env.atlantic-db')){throw 'Authorized local DB credential file missing'}
 }
