@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -99,7 +99,7 @@ export function AtlanticShell({ children }: { children: ReactNode }) {
       <aside data-testid='desktop-sidebar' className={cn('fixed inset-y-0 left-0 z-20 hidden flex-col border-r border-border bg-surface lg:flex', compact ? 'w-20' : 'w-64')}>
         <div className='flex h-16 shrink-0 items-center border-b border-border px-4'><Brand compact={compact} /></div>
         <Navigation compact={compact} />
-        <div className='border-t border-border p-3'>
+        <div className='border-t border-border p-3 pb-16'>
           {!compact && <p className='mb-2 text-xs text-text-muted'>Ambiente de desenvolvimento</p>}
           <Button variant='ghost' className='w-full' size={compact ? 'icon' : 'default'}
             aria-label={compact ? 'Expandir menu' : 'Recolher menu'} aria-expanded={!compact} onClick={() => setCompact(v => !v)}>
