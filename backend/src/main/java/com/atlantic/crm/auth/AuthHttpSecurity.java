@@ -40,6 +40,14 @@ public final class AuthHttpSecurity {
     String peer(HttpServletRequest req) {
         String peer=req.getRemoteAddr(); return peer==null?"unknown":peer;
     }
+    /** Transport validation only: caller must independently authenticate and authorize the request. */
+    public void validateSessionMutation(HttpServletRequest req) {
+        checkCsrf(req,"session",session(req));
+    }
+    /** Validates the configured browser origin without exposing credentials. */
+    public void validateOrigin(HttpServletRequest req) {
+        checkOrigin(req);
+    }
     void checkOrigin(HttpServletRequest req) {
         List<String> values=Collections.list(req.getHeaders("Origin"));
         if(values.size()!=1||!origin.toASCIIString().equals(values.getFirst())) throw AuthException.forbidden();
