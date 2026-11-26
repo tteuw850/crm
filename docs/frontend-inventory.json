@@ -1,0 +1,4513 @@
+{
+  "upstreamCommit": "d9b1cbe6caeff751e8e6fb3c3a3f5be17a9bf9b2",
+  "activeFiles": 273,
+  "referenceFiles": 478,
+  "sourceUiFiles": 825,
+  "entries": [
+    {
+      "path": "app/(public)/error.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/(public)/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/(public)/login/continuar/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/(public)/login/forgot/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/(public)/login/mfa/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/(public)/login/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/(public)/login/recovery/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/(public)/login/reset/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/(public)/signup/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/403/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/500/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/503/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/account-suspended/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/acesso-revogado/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/audit/[entryId]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/audit/[entryId]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/audit/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/audit/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/cadastro/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/cadastro/_pedidos.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/cadastro/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/cobranca/_abas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/cobranca/_conexao.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/cobranca/_planos.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/cobranca/_regua.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/cobranca/_visao-geral.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/cobranca/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/configuracao/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/configuracao/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/dashboard/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/dashboard/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/destinos-internos/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/destinos-internos/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/email/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/email/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/extensoes/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/google/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/google/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/inbox/[conversationId]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/inbox/_components/AdminSidePanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/inbox/_components/AdminThread.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/inbox/_components/InboxList.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/inbox/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/inbox/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/incidents/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/incidents/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/incidents/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/incidents/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/lgpd/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/lgpd/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/lgpd/requests/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/lgpd/requests/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/marca/_css-personalizado.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/marca/_estado.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/marca/_form.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/marca/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/meta/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/meta/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/modulos/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/platform-admins/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/platform-admins/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/sistema/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/sistema/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/[id]/_tab-nav.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/[id]/agent/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/[id]/agent/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/[id]/health/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/[id]/health/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/[id]/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/new/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/new/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/tenants/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/usage/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/usage/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/users/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/users/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/(protected)/users/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/admin/(protected)/users/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/forbidden/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/admin/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/_components/AppShell.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/_components/EstiloDaMarcaDaOrganizacao.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/_components/EstiloDoTemaDaExtensao.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/activities/_components/ActivityReportClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/activities/_components/Relatorios.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/activities/_components/TagReportClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/activities/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ads/meta/_components/MetaAdsClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ads/meta/_components/TabelaDeCampanhas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ads/meta/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/agenda/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/agenda/_components/AvisoDaConexaoGoogle.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/agenda/_components/CartaoDaConexaoGoogle.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/agenda/avisos/_components/AvisoDeAgendamento.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/agenda/avisos/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/agenda/error.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/agenda/loading.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/agenda/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/AgentForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/AgentOperation.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/AgentTabs.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/AjustesDeEstilo.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/BasesDoAgente.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/ComandosDoCelular.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/CredentialPicker.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/FollowupFlowPicker.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/FollowupWindowEditor.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/FunisDoAgente.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/HandoffKeywordsInput.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/LegacyRecovery.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/LimiarDeSentimento.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/ModelPicker.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/PainelDeSeguranca.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/PainelDoOperador.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/ProposalsPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/PublishConfirmDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/RunDetailDrawer.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/RunTrace.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/RunsTable.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/ServidorExternoNoAtendimento.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/TestPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/ToolPicker.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/TriggerEditor.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/UsoDasCapacidades.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/VersionDiff.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/_components/VersionHistory.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/agents/_components/AgentCard.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/_components/AgentRowMenu.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/_components/AgentStatusBadge.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/_components/AgentsList.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/_components/AgentsListFilters.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/_components/RenameAgentDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/agents/new/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/agents/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/atendimento/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/atendimento/_components/ComoUsar.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/atendimento/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/atendimento/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/cases/_components/CaseChatPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/cases/_components/CaseDetail.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/cases/_components/CaseList.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/cases/_components/CaseReplyPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/cases/avisos/_components/AlertasDoAviso.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/cases/avisos/_components/AvisoNoWhatsApp.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/cases/avisos/_components/EntregasDoAviso.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/cases/avisos/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/cases/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/credentials/_components/AddCredentialDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/credentials/_components/CredentialCard.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/credentials/_components/CredentialsList.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/credentials/_components/PainelDeLoginCodex.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/credentials/_components/RotateCredentialDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/credentials/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/evolution/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/evolution/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/EdgeConfigPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/EtapasDoFluxo.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/FlowBuilder.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/FlowCanvas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/NodeConfigPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/NodePalette.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/PublishBar.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/TriggerConfigControl.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/ActionForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/ClassifyForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/CollectForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/ConditionForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/EditLeadTagForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/EndForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/InternalTaskForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/MatchReplyForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/MoveLeadForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/RepeatForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/SkillForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/forms/WaitForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/ActionNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/ClassifyNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/CollectNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/ConditionNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/EditLeadTagNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/EndNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/InternalTaskNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/MatchReplyNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/MoveLeadNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/NodeCard.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/RepeatNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/SkillNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/TriggerNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/_components/nodes/WaitNode.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/followups/_components/DeleteFollowupFlowButton.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/DuplicateFollowupFlowButton.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/ExportFollowupFlowButton.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/FlowStatusBadge.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/followups/_components/FlowsList.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/ImportFlowDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/ModelosDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/NewFlowDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/QueueTab.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/RenameFollowupFlowButton.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/_components/RenameFollowupFlowDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/enrollments/[id]/_components/DossieDoFollowup.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/enrollments/[id]/_components/PlanoDeTempo.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/followups/enrollments/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/followups/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/inbox/_components/AgentInboxList.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/inbox/_components/LembreteDeCasoParado.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/inbox/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/knowledge/sources/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/knowledge/sources/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/knowledge/sources/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/memory/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/memory/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/proposals/_components/ProposalsList.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/proposals/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/providers/_components/CartaoDeMapas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/providers/_components/CartaoDoJev.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/providers/_components/PainelDeProvedores.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/providers/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/routers/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/routers/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/routers/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/routers/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/runs/_components/ExecucoesDeIa.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/runs/_components/RoteamentoResultados.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/runs/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/skills/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/skills/_components/EditorDeSkill.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/skills/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/ai/usage/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/ai/usage/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/analise/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/audit/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/audit/loading.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/audit/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/calls/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/calls/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/campaigns/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/campaigns/[id]/edit/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/campaigns/[id]/edit/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/campaigns/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/campaigns/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/campaigns/_components/ModeloDaCampanha.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/campaigns/_components/ModeloDaCampanhaNoDetalhe.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/campaigns/_components/VelocidadeDaCampanha.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/campaigns/new/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/campaigns/new/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/campaigns/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/campaigns/settings/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/campaigns/settings/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/comandas/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/comandas/_pendentes.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/comandas/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/comandas/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/companies/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/companies/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/companies/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/companies/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/companies/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/connections/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/contacts/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/contacts/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/contacts/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/contacts/loading.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/contacts/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/crm/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/error.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/extensions/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/extensions/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/faturamento/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/faturamento/_lancamentos.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/faturamento/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/honorarios/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/honorarios/_parcelas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/honorarios/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/imports/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/imports/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/imports/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/imports/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/imports/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/inbox/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/inbox/loading.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/inbox/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/integracao-dados/[id]/_components/ExploradorDeDados.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integracao-dados/[id]/_components/PainelDeFontes.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integracao-dados/[id]/_components/ReceitasProntas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integracao-dados/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/integracao-dados/_components/AvisoDoTeste.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integracao-dados/_components/ComoCriarAcesso.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integracao-dados/_components/FormularioDeConexao.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integracao-dados/_components/ListaDeConexoes.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integracao-dados/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/integracao-dados/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/integrations/nuvemshop/_components/ConnectButton.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integrations/nuvemshop/_components/StatusToast.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/integrations/nuvemshop/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/kanban/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/kanban/_components/ImportarLeads.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/kanban/loading.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/kanban/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/leads/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/lgpd/requests/RequestsTable.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/lgpd/requests/SlaBanner.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/lgpd/requests/[id]/ApproveButton.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/lgpd/requests/[id]/AuditTrail.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/lgpd/requests/[id]/PreviewPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/lgpd/requests/[id]/SlaTimeline.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/lgpd/requests/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/lgpd/requests/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/lgpd/requests/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/loading.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/metrics/_components/AtritoPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/metrics/_components/CanaisPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/metrics/_components/MetaDoMesPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/metrics/_components/MetricsClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/metrics/_components/PerdasPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/metrics/_components/PrevisaoPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/metrics/_components/SeriePanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/metrics/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/people/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/people/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/people/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/people/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/people/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/pipelines/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/pipelines/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/products/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/products/_edicao.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/products/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/proposals/[id]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/proposals/[id]/_components/AssistantPanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/proposals/[id]/_components/DocumentoCanvas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/proposals/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/proposals/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/proposals/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/proposals/novo/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/proposals/novo/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/proposals/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/prospecting/_agent-preview.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/prospecting/_agent-summary.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/prospecting/_auditoria-site.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/prospecting/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/prospecting/_create-agent.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/prospecting/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/radar/_components/RiskRadarList.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/radar/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/api-tokens/_components/ApiTokensClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/api-tokens/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/aplicativo/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/aplicativo/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/atendimento/_assinatura-form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/atendimento/_channels-form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/atendimento/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/atendimento/_telefoneDeFichaVazia.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/atendimento/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/atualizacao/_components/UpdatePanel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/atualizacao/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/automacoes/_interruptor.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/automacoes/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/billing/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/canal-oficial/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/conversoes/_criarAcaoGoogle.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_diagnostico.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/conversoes/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_formCapturaDeUtm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_formGoogle.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_historico.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/conversoes/_historicoCliques.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/conversoes/_identidadeDaMeta.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_leadSubmittedCausal.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_linkDoNegocio.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/conversoes/_linksRastreaveis.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_regrasGoogle.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_regrasMeta.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_reprocessar.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_reprocessarClique.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_scriptDoSite.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/_vendaPeloCanal.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/conversoes/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/marca/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/marca/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/meta-ads/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/meta-ads/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/metas/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/metas/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/notifications/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/notifications/_push-neste-endereco.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/notifications/_sons.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/notifications/_tarefas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/notifications/_tela-bloqueada-escolha.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/notifications/_tela-bloqueada.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/notifications/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/profile/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/profile/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/recursos/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/security/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/security/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/servidor-mcp-externo/_components/CadastroDoServidorMcpExterno.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/servidor-mcp-externo/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tags/_painel.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tags/_tags-internas-form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tags/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/templates/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/_art15.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/_danger-zone.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/_inbox.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/_interface.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/agenda/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/agenda/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/financeiro/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/financeiro/_comissao.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/financeiro/_recorrencias.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/financeiro/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/pipelines/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/pipelines/_mapping.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/pipelines/_stages.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/pipelines/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/proposals/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/proposals/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/proposals/modelos/[slug]/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/proposals/modelos/[slug]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/proposals/modelos/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/tenant/proposals/modelos/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/proposals/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/tenant/whatsapp/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/settings/voip-trunk/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/settings/voip-trunk/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/tasks/_components/CalendarioDeTarefas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/tasks/_components/FormularioDeTarefa.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/tasks/_components/ListaDeTarefas.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/tasks/_components/TarefasClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/tasks/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/tasks/planos/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/tasks/planos/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/team/_components/AttendantsClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/team/_components/TeamInvitesClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/team/_components/TeamMembersClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/team/invite/_components/InviteForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/team/invite/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/team/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/templates/_components/TemplateFormDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/templates/_components/TemplatesClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/templates/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/webhooks/_components/ActionConfigForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/ActivityTab.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/CadastrarCampo.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/CapturaDetail.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/CapturasTab.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/CreateSourceDialog.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/EtapaDeQualquerFunil.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/RuleEditor.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/RulesTab.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/SourceDetail.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/webhooks/_components/SourcesTab.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/WebhookFormFieldsEditor.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/_components/WebhooksClient.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/automacoes/[id]/_components/CaixaDaAutomacao.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/automacoes/[id]/_components/CanvasDaAutomacao.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/automacoes/[id]/_components/DesignerDeAutomacao.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/automacoes/[id]/_components/PainelDaCaixa.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/automacoes/[id]/_components/PaletaDaAutomacao.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/app/webhooks/automacoes/[id]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/app/webhooks/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/design/components/Switcher.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/design/lib/variant-context.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/page.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/sections/SectionComponents.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/sections/SectionDensity.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/sections/SectionIcons.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/sections/SectionMotion.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/sections/SectionPalettes.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/sections/SectionPatterns.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/sections/SectionTokens.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/design/sections/SectionTypography.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/error.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/get-started/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/global-error.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/icon.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/legal/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/legal/privacy/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/legal/terms/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/not-found.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/_components/JaEstaPronto.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/_components/OutrasOrganizacoes.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/_components/SkipToEnd.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/_components/Stepper.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/connect-nuvemshop/_client.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/connect-nuvemshop/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/connect-whatsapp/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/connect-whatsapp/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/done/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/done/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/funil/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/funil/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/invite-team/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/invite-team/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/layout.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/setup-ai/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/setup-ai/_inteligencia.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/setup-ai/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/testar/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/testar/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/onboarding/welcome/_form.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/onboarding/welcome/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/providers.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/public-env-script.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/support-ended/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/team/accept-invite/[token]/AcceptInviteForm.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/team/accept-invite/[token]/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "app/vitrine-agenda/_client.tsx",
+      "status": "client-page-reference"
+    },
+    {
+      "path": "app/vitrine-agenda/page.tsx",
+      "status": "not-copied-mixed-or-server-page"
+    },
+    {
+      "path": "components/admin/AdminShell.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "components/admin/AdminSidebar.tsx: server or environment access",
+        "lib/branding.ts: server or environment access",
+        "lib/branding/contexto.tsx: server or environment access",
+        "lib/instalacao/modulos.ts"
+      ]
+    },
+    {
+      "path": "components/admin/AdminSidebar.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "components/admin/AdminSidebar.tsx: server or environment access",
+        "lib/branding.ts: server or environment access",
+        "lib/branding/contexto.tsx: server or environment access",
+        "lib/instalacao/modulos.ts"
+      ]
+    },
+    {
+      "path": "components/admin/AvisoSemSmtp.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/CampoDaInstalacao.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/admin/salvarConfiguracaoDaInstalacao.ts",
+        "lib/instalacao/catalogo.ts",
+        "lib/instalacao/config.ts"
+      ]
+    },
+    {
+      "path": "components/admin/ImpersonateButton.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/supabase/browser.ts"
+      ]
+    },
+    {
+      "path": "components/admin/PlatformModeBanner.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/audit/AuditFiltersAdmin.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/audit/actions.ts"
+      ]
+    },
+    {
+      "path": "components/admin/audit/AuditTable.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/cobranca/CopiarLinkDePagamento.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/dashboard/AlertItem.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/admin/dashboard/kpis/route.ts"
+      ]
+    },
+    {
+      "path": "components/admin/dashboard/AlertsBanner.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/admin/dashboard/kpis/route.ts"
+      ]
+    },
+    {
+      "path": "components/admin/dashboard/KPICards.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/admin/dashboard/kpis/route.ts"
+      ]
+    },
+    {
+      "path": "components/admin/inbox/TenantBadge.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/incidents/IncidentsTable.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/incidents/ResolveIncidentDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/lgpd/LgpdRequestsTable.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/lgpd/LgpdRiskBanner.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/platform-admins/DBAOnlyNotice.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/platform-admins/PlatformAdminsTable.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/tenants/CardDeCobranca.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs"
+      ]
+    },
+    {
+      "path": "components/admin/tenants/DeleteTenantDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/organizacao/operante.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/admin/tenants/EditTenantDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/app/settings/tenant/_form.tsx",
+        "lib/organizacao/operante.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/admin/tenants/HealthCard.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/admin/tenants/[id]/health/route.ts"
+      ]
+    },
+    {
+      "path": "components/admin/tenants/HealthGrid.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/admin/tenants/[id]/health/route.ts"
+      ]
+    },
+    {
+      "path": "components/admin/tenants/ReactivateDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/tenants/SuspendDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/tenants/SuspendedBanner.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/tenants/TenantActions.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/organizacao/operante.ts: external @supabase/supabase-js",
+        "app/app/settings/tenant/_form.tsx",
+        "lib/supabase/browser.ts"
+      ]
+    },
+    {
+      "path": "components/admin/tenants/TenantMembers.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/admin/tenants/TenantOverview.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/organizacao/operante.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/admin/tenants/TenantRowActions.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/tenants/TenantsFilters.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/tenants/TenantsTable.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/admin/usage/UsageCharts.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/admin/usage/route.ts"
+      ]
+    },
+    {
+      "path": "components/admin/usage/UsageTable.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/admin/usage/route.ts"
+      ]
+    },
+    {
+      "path": "components/admin/users/UsersTableAdmin.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/AgendaDosColegas.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/settings/definirAgendaDosColegas.ts"
+      ]
+    },
+    {
+      "path": "components/agenda/AgendaInterativa.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/agenda/AgendasConectadas.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/AvatarDaPessoa.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/ClientePelaAgenda.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/settings/definirClientePelaAgenda.ts"
+      ]
+    },
+    {
+      "path": "components/agenda/ConfiguracaoDoServico.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/agenda/DetalheDoCompromisso.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/agenda/google/sync-model.ts: external node:crypto",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts"
+      ]
+    },
+    {
+      "path": "components/agenda/DiasBloqueados.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/EnderecoDaMarcacao.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/EntradaDaAgenda.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/agenda/FiltroDePessoas.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/GradeDaAgenda.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/agenda/HistoricoDaAgenda.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/agenda/MeetComAcessoAberto.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/settings/definirMeetAberto.ts"
+      ]
+    },
+    {
+      "path": "components/agenda/MeetDoCompromisso.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/PainelDeMarcacao.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/agenda/PrazosDePresenca.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/ReservarServicoNaConversa.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/agenda/ReservasColetivas.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/agenda/SincronizacaoDoCompromisso.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/agenda/google/sync-model.ts: external node:crypto",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts"
+      ]
+    },
+    {
+      "path": "components/agenda/TituloDaAgenda.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/agenda/VinculoDaMarcacao.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/agenda/estados.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/ai/AgentEditor.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/BudgetCard.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/agent-engine/edge/llm/orcamento.ts: external pg",
+        "lib/agent-engine/edge/llm/credentials.ts: server or environment access, external pg",
+        "lib/ai/credenciais/login-codex.ts: server or environment access",
+        "lib/crypto/aes_gcm.ts",
+        "lib/ai/credenciais/guardar.ts: server or environment access",
+        "lib/audit/index.ts",
+        "lib/env.ts",
+        "lib/automation/destinos-internos-autorizados.ts: server or environment access, external node:dns/promises, external node:net"
+      ]
+    },
+    {
+      "path": "components/ai/ChaveDeConhecimento.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/ai/embeddings/chave.ts: server or environment access",
+        "lib/crypto/aes_gcm.ts",
+        "lib/ai/gateway.ts: server or environment access, external @ai-sdk/anthropic, external @ai-sdk/openai, external ai",
+        "lib/env.ts",
+        "lib/logger.ts: server or environment access",
+        "lib/supabase/admin.ts",
+        "lib/ai/embeddings/estado.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/ai/CitationButton.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/CitationsPanel.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/EditarFaqDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/EvolutionGaps.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/agent-engine/queue/queue.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/ai/EvolutionTimeline.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/agent-engine/queue/queue.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/ai/GuardrailsEditor.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/KnowledgeSourceCard.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/ai/embeddings/chave.ts: server or environment access",
+        "lib/crypto/aes_gcm.ts",
+        "lib/ai/gateway.ts: server or environment access, external @ai-sdk/anthropic, external @ai-sdk/openai, external ai",
+        "lib/env.ts",
+        "lib/logger.ts: server or environment access",
+        "lib/supabase/admin.ts",
+        "lib/ai/embeddings/estado.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/ai/NovoMaterialDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/SourceStatusBadge.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/ai/embeddings/chave.ts: server or environment access",
+        "lib/crypto/aes_gcm.ts",
+        "lib/ai/gateway.ts: server or environment access, external @ai-sdk/anthropic, external @ai-sdk/openai, external ai",
+        "lib/env.ts",
+        "lib/logger.ts: server or environment access",
+        "lib/supabase/admin.ts",
+        "lib/ai/embeddings/estado.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/ai/StatusDaBase.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/ai/embeddings/chave.ts: server or environment access",
+        "lib/crypto/aes_gcm.ts",
+        "lib/ai/gateway.ts: server or environment access, external @ai-sdk/anthropic, external @ai-sdk/openai, external ai",
+        "lib/env.ts",
+        "lib/logger.ts: server or environment access",
+        "lib/supabase/admin.ts",
+        "lib/ai/embeddings/estado.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/ai/SystemPromptEditor.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/TrechosDoMaterialDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/UsageChart.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ai/UsageFilters.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/app/ConexaoCaidaBanner.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/app/ImpersonateBanner.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/supabase/browser.ts"
+      ]
+    },
+    {
+      "path": "components/auth/EntrarComGoogle.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/auth/signInWithGoogle.ts"
+      ]
+    },
+    {
+      "path": "components/auth/ForgotPasswordForm.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/auth/requestPasswordReset.ts"
+      ]
+    },
+    {
+      "path": "components/auth/LoginForm.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/auth/signInWithPassword.ts"
+      ]
+    },
+    {
+      "path": "components/auth/MfaEnrollGate.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/branding/contexto.tsx: server or environment access",
+        "lib/branding.ts: server or environment access",
+        "app/actions/auth/enrollMfa.ts",
+        "app/actions/auth/confirmMfaEnroll.ts"
+      ]
+    },
+    {
+      "path": "components/auth/MfaEnrollModal.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/branding/contexto.tsx: server or environment access",
+        "lib/branding.ts: server or environment access",
+        "app/actions/auth/enrollMfa.ts",
+        "app/actions/auth/confirmMfaEnroll.ts"
+      ]
+    },
+    {
+      "path": "components/auth/MfaForm.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/auth/verifyMfa.ts"
+      ]
+    },
+    {
+      "path": "components/auth/PasswordStrength.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/auth/RecoverOrganizationForm.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/auth/recoverOrganization.ts",
+        "lib/cobranca/cadastro.ts: external @supabase/supabase-js",
+        "lib/instalacao/modulos.ts"
+      ]
+    },
+    {
+      "path": "components/auth/RecoveryCodesPanel.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/branding/contexto.tsx: server or environment access",
+        "lib/branding.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/auth/RecoveryForm.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/auth/useRecoveryCode.ts"
+      ]
+    },
+    {
+      "path": "components/auth/ResetPasswordForm.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/auth/updatePassword.ts"
+      ]
+    },
+    {
+      "path": "components/auth/SignupForm.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/auth/signUp.ts",
+        "lib/cobranca/cadastro.ts: external @supabase/supabase-js",
+        "lib/instalacao/modulos.ts"
+      ]
+    },
+    {
+      "path": "components/auth/TOTPInput.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/auth/teto-da-espera.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/branding/CampoDeLogo.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/branding/logo.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/branding/CampoDoIconeDaAba.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/branding/icone.ts: server or environment access",
+        "lib/branding/logo.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/branding/MarcaDoProduto.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/branding/TiraDeTons.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/campanhas/EstadoDaCampanha.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/channels/AbrirConversaAposSalvar.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts"
+      ]
+    },
+    {
+      "path": "components/channels/PreviaDoModelo.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/channels/SeletorDeCanalParaConversa.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts"
+      ]
+    },
+    {
+      "path": "components/cobranca/AcoesDaAssinatura.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/cobranca/painel.ts: external @supabase/supabase-js",
+        "lib/instalacao/config.ts",
+        "lib/cobranca/uso.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/cobranca/FaixaDaCobranca.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/cobranca/FaixaDoTesteGratis.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/cobranca/PainelDaAssinatura.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/cobranca/painel.ts: external @supabase/supabase-js",
+        "lib/instalacao/config.ts",
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/cobranca/uso.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/connections/AgendaDePausa.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/connections/AntiBanSheet.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/agent-engine/queue/queue.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/connections/CanalGraphParceiroClient.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/connections/CanalOficialClient.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/connections/CanalParceiroClient.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/connections/CanalVozClient.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/ChannelAcervo.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/ChannelAiAccess.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/connections/ChannelHistorico.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/ConexoesShell.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/channels/desativado.ts: external @supabase/supabase-js",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/connections/ConnectionHealthDot.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/ConnectionsClient.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/routing/channel-policies.ts: external @supabase/supabase-js",
+        "lib/users/nome-do-atendente.ts: server or environment access",
+        "lib/audit/index.ts",
+        "lib/logger.ts: server or environment access",
+        "lib/supabase/admin.ts",
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/connections/GruposSheet.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/PairingOptions.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/connections/ParaIntegrar.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/PreviaDaDefinicao.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/RedesSociaisClient.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/channels/desativado.ts: external @supabase/supabase-js",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/connections/RenomearConexao.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/TelefoniaClient.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/connections/TemplatesClient.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/connections/TemplatesParceiroClient.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/contacts/AnonymizeDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs"
+      ]
+    },
+    {
+      "path": "components/contacts/BarraDeContatosEmLote.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/contacts/CartaoDaCarteira.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/contacts/ContactsTable.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/contacts/CustomFieldsEditor.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/contacts/EditContactDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/contacts/EtiquetasDoContato.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/contacts/ImportContactsDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/contacts/MergeDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs"
+      ]
+    },
+    {
+      "path": "components/contacts/NewContactDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/contacts/PropostasDeDado.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/contacts/RoteirosDoContato.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/contacts/SyncPhoneContactsDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts"
+      ]
+    },
+    {
+      "path": "components/contacts/TimelineView.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs"
+      ]
+    },
+    {
+      "path": "components/contacts/UltimasCompras.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/empty/EmptyState.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/empty/variants.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/extensions/ExtensionCatalog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/extensions/strict-json.ts: external jsonc-parser, external jsonc-parser"
+      ]
+    },
+    {
+      "path": "components/extensions/ExtensionGuide.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/extensions/strict-json.ts: external jsonc-parser, external jsonc-parser"
+      ]
+    },
+    {
+      "path": "components/extensions/ExtensionOperations.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/extensions/strict-json.ts: external jsonc-parser, external jsonc-parser"
+      ]
+    },
+    {
+      "path": "components/extensions/ExtensionsManager.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/extensions/strict-json.ts: external jsonc-parser, external jsonc-parser"
+      ]
+    },
+    {
+      "path": "components/extensions/InstalledExtensionCard.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/extensions/strict-json.ts: external jsonc-parser, external jsonc-parser"
+      ]
+    },
+    {
+      "path": "components/feedback/ApiErrorToast.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/feedback/SegmentError.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "components/feedback/SegmentError.tsx: external @sentry/nextjs"
+      ]
+    },
+    {
+      "path": "components/inbox/AcervoSearch.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/AnuncioCard.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/AnuncioDoContato.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/BarraDeAcoesEmLote.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/CRMSidePanel.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/inbox/ChannelLogo.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts"
+      ]
+    },
+    {
+      "path": "components/inbox/ChatThread.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/leads/atribuicao-de-anuncio.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/escalacao/chamados.ts: external @supabase/supabase-js",
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts",
+        "app/providers.tsx",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/inbox/Composer.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/ContactTagsEditor.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/ConversationHeader.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts"
+      ]
+    },
+    {
+      "path": "components/inbox/ConversationList.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/ConversationListItem.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts",
+        "app/providers.tsx",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/inbox/ConversationTagsEditor.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/EmptyPorFiltro.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/EncaminharDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts"
+      ]
+    },
+    {
+      "path": "components/inbox/FaixaDaCarteira.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/FollowupDoContato.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/InboxFilters.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/InboxKeyboardShortcuts.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/InboxLayout.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/JanelaFechadaAviso.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts"
+      ]
+    },
+    {
+      "path": "components/inbox/JanelaSelo.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts"
+      ]
+    },
+    {
+      "path": "components/inbox/LeadEnrichment.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/MessageBubble.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/leads/atribuicao-de-anuncio.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/NoteCard.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/NumeroForaDoAr.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/PainelIniciarConversa.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts"
+      ]
+    },
+    {
+      "path": "components/inbox/ParticipantesDaConversa.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts",
+        "app/providers.tsx",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/inbox/PassagemCard.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/escalacao/chamados.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/inbox/ReassignDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/RetentionNotice.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/SeletorDeAtendente.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/ShortcutsHelpDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/SnoozeButton.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/TarefasDaDemanda.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/app/tasks/_components/FormularioDeTarefa.tsx",
+        "app/app/tasks/_components/ListaDeTarefas.tsx",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/inbox/VideoCallButton.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts"
+      ]
+    },
+    {
+      "path": "components/inbox/composer/AttachMenu.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/composer/AttachmentPreviewDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/composer/AudioRecorder.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/composer/BarraDeRecursos.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/branding/logo.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/composer/ContactPickerDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/composer/DraftReplyButton.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/composer/EmojiButton.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/composer/MentionMenu.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/composer/ReplyReviewPanel.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/composer/TemplateMenu.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/inbox/media/AudioPlayer.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/media/ContactCard.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/media/DocumentCard.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/media/ImageMedia.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/media/LocationCard.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/media/MediaRenderer.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/media/MediaUnavailable.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/media/StickerMedia.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/inbox/media/VideoMedia.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/AbrirConversaDoLead.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/BulkActionBar.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/CalendarioDoFunil.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/CamposObrigatoriosDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/ContatoDoNegocio.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs",
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts",
+        "app/api/v1/leads/[id]/contatos-relacionados/route.ts"
+      ]
+    },
+    {
+      "path": "components/kanban/ContatoNoCard.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/ConversaNoDossie.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs"
+      ]
+    },
+    {
+      "path": "components/kanban/ConversaSlot.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/EcoDoValor.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/EditLeadDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/EtapaNoDossie.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/FileUploadCustomField.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/leads/[id]/attachments/route.ts"
+      ]
+    },
+    {
+      "path": "components/kanban/FilterBar.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/KanbanBoard.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts",
+        "app/providers.tsx",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/kanban/KanbanCard.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/ai/agents/assignable/route.ts",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/kanban/KanbanCardActions.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/ai/agents/assignable/route.ts",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/kanban/LeadDossier.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/LeadFieldsForm.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/LeadTimeline.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/legal/perfil-do-pais.ts: external @supabase/supabase-js, external @sentry/nextjs"
+      ]
+    },
+    {
+      "path": "components/kanban/ListaDoFunil.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts",
+        "app/providers.tsx",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/kanban/LoseLeadDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "hooks/realtime/useRealtimeChannel.ts: external @supabase/supabase-js",
+        "lib/supabase/browser.ts"
+      ]
+    },
+    {
+      "path": "components/kanban/MoveToOtherPipelineDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/NewLeadDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/NextActionSlot.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/OwnerBadge.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/PropostasDoNegocio.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/ReactivationSlot.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/RetomarComoNovoNegocioDialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/RevisaoDoDocumento.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/ScoreSlot.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/SecaoDoDossie.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/kanban/SeletorDeContato.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/kanban/StageColumn.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/api/v1/ai/agents/assignable/route.ts",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg"
+      ]
+    },
+    {
+      "path": "components/kanban/TarefasDoNegocio.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/app/tasks/_components/FormularioDeTarefa.tsx",
+        "app/app/tasks/_components/ListaDeTarefas.tsx",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/kanban/TarefasNoCard.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/modulos/FichasDoModulo.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/modulos/ModulosManager.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/operacao/SeloDeAutoria.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/prospecting/guard.ts: external @supabase/supabase-js",
+        "lib/agent-engine/guardrails/lgpd/legal-basis.ts: external pg",
+        "lib/ai/agents/operation.ts: external @supabase/supabase-js",
+        "lib/agent-engine/queue/queue.ts: external pg",
+        "lib/ai/replies/delivery.ts: external @supabase/supabase-js",
+        "lib/agenda/meet-delivery.ts: server or environment access, external @supabase/supabase-js",
+        "lib/organizacao/operante.ts: external @supabase/supabase-js",
+        "lib/contacts/tags-internas.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/prospecting/AuditoriaDoSite.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/recursos-opcionais/LinhaDoRecurso.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/shell/AlertsBell.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/AvisoDePropostaEmDestaque.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/BarraDeProgressoNavegacao.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/shell/BarraInferior.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/CommandPalette.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/ContadorDaFila.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/ContadorDeCasos.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/escalacao/chamados.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/shell/FaixasDeCima.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/shell/MobileSidebar.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "components/shell/Sidebar.tsx: server or environment access",
+        "app/actions/shell/toggleSidebar.ts",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/shell/NavHub.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto",
+        "lib/auth/server.ts",
+        "lib/supabase/admin.ts"
+      ]
+    },
+    {
+      "path": "components/shell/OrganizationTransitionProvider.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/supabase/browser.ts"
+      ]
+    },
+    {
+      "path": "components/shell/SearchTrigger.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/SeletorDeIdioma.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/actions/settings/trocarIdioma.ts"
+      ]
+    },
+    {
+      "path": "components/shell/Sidebar.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "components/shell/Sidebar.tsx: server or environment access",
+        "app/actions/shell/toggleSidebar.ts",
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js"
+      ]
+    },
+    {
+      "path": "components/shell/TenantSwitcher.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/supabase/browser.ts",
+        "app/providers.tsx",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/TopBar.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/UserMenu.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/shell/VersionFooter.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/tags/ChipDeEtiqueta.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/tags/CoresDasEtiquetas.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/tags/DialogoDeNovaEtiqueta.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/tags/PontoDaEtiqueta.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/tags/SeletorDeCorDaEtiqueta.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/team/InterfaceEditor.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/team/MemberInterfaceDialog.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access",
+        "lib/supabase/server.ts",
+        "lib/api/wrappers.ts: external next/server, external node:crypto"
+      ]
+    },
+    {
+      "path": "components/theme/theme-toggle.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/alert-dialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/avatar.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/badge.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/button.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/card.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/dialog.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/dropdown-menu.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/input.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/label.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/popover.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/scroll-area.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/select.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/separator.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/sheet.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/skeleton.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/sonner.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/switch.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/table.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/tabs.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/textarea.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/ui/tooltip.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/voice/ActiveCallPanel.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/voice/DialButton.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/voice/IncomingCallBanner.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    },
+    {
+      "path": "components/voice/PainelDeChamadaDeVoz.tsx",
+      "status": "independent-source"
+    },
+    {
+      "path": "components/voice/VoiceCallContext.tsx",
+      "status": "requires-adaptation",
+      "blockers": [
+        "app/providers.tsx",
+        "lib/supabase/browser.ts",
+        "lib/instalacao/modulos.ts",
+        "lib/organizacao/capacidades.ts: external @supabase/supabase-js",
+        "lib/logger.ts: server or environment access",
+        "lib/ai/inbox-destino.ts: external @supabase/supabase-js",
+        "lib/agent-engine/db/repository.ts: external pg",
+        "lib/impersonate/support.ts: server or environment access"
+      ]
+    }
+  ]
+}
