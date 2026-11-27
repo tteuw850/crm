@@ -1,0 +1,307 @@
+package com.atlantic.crm.message;
+import com.atlantic.crm.channel.*;
+import com.atlantic.crm.channel.CommunicationAdapter.*;
+import com.atlantic.crm.conversation.ConversationModel.Conversation;
+import com.atlantic.crm.conversation.ConversationModel.ChannelRef;
+import com.atlantic.crm.conversation.ConversationModel.Action;
+import com.atlantic.crm.conversation.ConversationPolicy;
+import com.atlantic.crm.identity.*;
+import com.atlantic.crm.identity.IdentityPorts.*;
+import java.nio.file.*;
+import java.time.*;
+import java.sql.Timestamp;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
+import org.junit.jupiter.api.*;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.*;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.testcontainers.junit.jupiter.*;
+import org.testcontainers.postgresql.PostgreSQLContainer;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+import static com.atlantic.crm.message.MessageModel.*;
+import static org.assertj.core.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+@Testcontainers
+class MessagePostgresTest {
+    @Container static final PostgreSQLContainer DB=new PostgreSQLContainer("postgres:17-alpine").withDatabaseName("message_a205_test");
+    static final JsonMapper JSON=JsonMapper.builder().build();
+    static final Instant NOW=Instant.parse("2026-01-15T12:00:00Z");
+    static final Clock CLOCK=Clock.fixed(NOW,ZoneOffset.UTC);
+    static final AtomicInteger SCHEMA=new AtomicInteger();
+    static UUID id(int n){return UUID.fromString(String.format("00000000-0000-4000-8000-%012d",n));}
+    static final UUID A=id(1),B=id(2),OWNER=id(11),AGENT2=id(12),OTHER=id(14),MANAGER=id(15);
+    static final UUID OFFICIAL=id(21),PERSONAL=id(22),INSTAGRAM=id(23),I1=id(31),IP=id(32),I2=id(33),C1=id(41),CP=id(43),C2=id(42),E1=id(91),EP=id(92),E2=id(93);
+    static final UUID MASTER_ROLE=id(81),SELLER_ROLE=id(82),MANAGER_ROLE=id(83);
+    static final List<String> CAPS=List.of("channel.read","channel.personal.access","conversation.read","message.read");
+    static JsonNode fixtures;
+    JdbcTemplate jdbc;DataSourceTransactionManager tm;MessageRepository repo;MessageStore store;MessageHistoryService history;
+    ThreadLocal<Principal> principal=new ThreadLocal<>();
+    volatile boolean personal=true,approve=true,write=true,failAudit=false,failEffects=false;
+    volatile ConversationPolicy.ReadScope read=ConversationPolicy.ReadScope.TEAM;
+    @BeforeAll static void loadFixture()throws Exception{
+        fixtures=JSON.readTree(Files.readString(Path.of("..","docs","qa","ATTENDANCE-FIXTURES.json")));
+        assertThat(fixtures.get("fixtureVersion").asInt()).isEqualTo(1);
+        assertThat(fixtures.get("synthetic").asBoolean()).isTrue();
+        assertThat(fixtures.get("clock").get("epoch").asText()).isEqualTo(NOW.toString());
+    }
+    @BeforeEach void reset(){
+        if(!DB.isRunning()||DB.getMappedPort(5432)==5434||!DB.getJdbcUrl().contains("/message_a205_test"))
+            throw new IllegalStateException("Disposable PostgreSQL required");
+        var admin=new JdbcTemplate(new DriverManagerDataSource(DB.getJdbcUrl(),DB.getUsername(),DB.getPassword()));
+        String schema="a205_case_"+SCHEMA.incrementAndGet();
+        admin.execute("create schema "+schema);
+        var ds=new DriverManagerDataSource(DB.getJdbcUrl()+(DB.getJdbcUrl().contains("?")?"&":"?")+"currentSchema="+schema,DB.getUsername(),DB.getPassword());
+        jdbc=new JdbcTemplate(ds);tm=new DataSourceTransactionManager(ds);repo=new MessageRepository(jdbc);
+        MessageTestSchema.create(jdbc);
+        Map<String,UUID> refs=new HashMap<>();
+        for(JsonNode n:fixtures.get("seed").get("teams")){
+            UUID t=UUID.fromString(n.get("id").asText());refs.put(n.get("ref").asText(),t);jdbc.update("insert into teams values (?,true)",t);
+        }
+        jdbc.update("insert into roles values (?,'MASTER',true),(?,'SELLER_INTERNAL',true),(?,'SUPERVISOR',true)",MASTER_ROLE,SELLER_ROLE,MANAGER_ROLE);
+        for(JsonNode n:fixtures.get("seed").get("actors")){
+            UUID u=UUID.fromString(n.get("id").asText());refs.put(n.get("ref").asText(),u);
+            UUID role=u.equals(MANAGER)?MANAGER_ROLE:SELLER_ROLE;
+            jdbc.update("insert into users values (?,'ACTIVE',0,?)",u,"$argon2id$fixture-only");
+            jdbc.update("insert into user_roles values (?,?,null)",u,role);
+            jdbc.update("insert into team_members values (?,?,null)",refs.get(n.get("teamRef").asText()),u);
+            if(role.equals(SELLER_ROLE))jdbc.update("insert into seller_profiles values (?,true)",u);
+        }
+        for(String cap:CAPS){
+            UUID p=UUID.randomUUID();jdbc.update("insert into permissions values (?,?)",p,cap);
+            for(UUID role:List.of(SELLER_ROLE,MANAGER_ROLE))jdbc.update("insert into role_permissions values (?,?,null)",role,p);
+        }
+        for(JsonNode n:fixtures.get("seed").get("channels")){
+            UUID ch=UUID.fromString(n.get("id").asText());refs.put(n.get("ref").asText(),ch);
+            jdbc.update("insert into channels(id,kind,mode,owner_user_id) values (?,?,?,?)",ch,n.get("kind").asText(),n.get("mode").asText(),
+                n.has("ownerRef")?refs.get(n.get("ownerRef").asText()):null);
+            jdbc.update("insert into channel_teams values (?,?)",ch,refs.get(n.get("teamRef").asText()));
+        }
+        for(JsonNode n:fixtures.get("seed").get("identities"))
+            jdbc.update("insert into channel_identities values (?,?,null,?)",UUID.fromString(n.get("id").asText()),
+                refs.get(n.get("channelRef").asText()),n.get("externalIdentityRef").asText());
+        seed(C1,OFFICIAL,I1,A,OWNER,E1);seed(CP,PERSONAL,IP,A,OWNER,EP);seed(C2,INSTAGRAM,I2,B,OTHER,E2);
+        as(OWNER);
+        ChannelAccess access=new JdbcChannelAccess(jdbc,(p,caps,teams)->{
+            Set<UUID> owners=personal&&(p.userId().equals(OWNER)||p.userId().equals(MANAGER))?Set.of(OWNER):Set.of();
+            return new ChannelAccess.Scope(caps,teams,owners,p.userId().equals(OWNER)?owners:Set.of());
+        });
+        ConversationPolicy conversationPolicy=new ConversationPolicy(){
+            public ReadScope readScope(Principal p,ChannelAccess.Scope scope){return approve?read:ReadScope.NONE;}
+            public boolean approved(Principal p,String cap,Conversation c){return approve;}
+            public boolean personalAction(Principal p,Action a,ChannelRef ch){return p.userId().equals(ch.owner());}
+            public boolean eligible(Principal p,UUID candidate,UUID team,ChannelRef ch){return approve;}
+            public boolean contactVisible(Principal p,UUID contact,UUID team){return approve;}
+        };
+        Sessions sessions=new Sessions(){
+            public Principal current(){return principal.get();}
+            public void revokeAll(UUID user,String reason,Instant now){throw new UnsupportedOperationException();}
+        };
+        Audit audit=new Audit(){
+            public void success(Event e){if(failAudit)throw new IllegalStateException("fixture rollback");record(e);}
+            public void deniedOrFailed(Event e){assertThat(e.targetId()).isNull();assertThat(e.protectedMetadata()).isEmpty();record(e);}
+        };
+        MessageStore.Effects effects=new MessageStore.Effects(){
+            public void inbound(Conversation c,Message m){effect(m,"inbound");}
+            public void queued(Conversation c,Message m){effect(m,"queued");}
+            public void delivery(Conversation c,Message old,Message m){effect(m,"delivery");}
+        };
+        MessageWritePolicy writes=new MessageWritePolicy(){
+            public boolean inbound(Conversation c,ChannelRef ch,Inbound i){return write;}
+            public boolean outbound(Conversation c,ChannelRef ch,Outbound o){return write;}
+            public boolean delivery(Conversation c,ChannelRef ch,Message m,DeliveryUpdate u){return write;}
+        };
+        store=new MessageStore(repo,audit,effects,writes,CLOCK,JSON);
+        history=new MessageHistoryService(repo,access,conversationPolicy,(p,c)->approve,sessions,audit,new IdentityCursor(new byte[32]),CLOCK,tm);
+    }
+    void seed(UUID conv,UUID channel,UUID identity,UUID team,UUID assignee,UUID ep){
+        Timestamp t=Timestamp.from(NOW);
+        jdbc.update("insert into conversations values (?,?,?,null,null,?,?,'IN_PROGRESS',0,?,?,?,?,null,null,null)",conv,channel,identity,team,assignee,ep,t,t,t);
+        jdbc.update("insert into conversation_episodes values (?,?)",ep,conv);
+    }
+    void as(UUID actor){if(actor==null)principal.remove();else principal.set(new Principal(actor,0));}
+    @AfterEach void clear(){principal.remove();}
+    void record(Event e){jdbc.update("insert into message_test_audit values (?,?,?,?,?,?)",e.actorId(),e.action(),e.targetId(),e.outcome(),e.reasonCode(),e.correlationId());}
+    void effect(Message m,String kind){
+        if(failEffects)throw new IllegalStateException("fixture effect failure");
+        jdbc.update("insert into message_test_effects values (?,?)",m.id(),kind);
+    }
+    <T>T inTx(Supplier<T> body){return new TransactionTemplate(tm).execute(t->body.get());}
+    int count(String table){return jdbc.queryForObject("select count(*) from "+table,Integer.class);}
+    void status(int expected,Runnable task){assertThat(assertThrows(IdentityException.class,task::run).status()).isEqualTo(expected);}
+    String external(UUID id){return jdbc.queryForObject("select external_identity_ref from channel_identities where id=?",String.class,id);}
+    Inbound inbound(UUID channel,UUID identity,String provider,String source,Instant at,String text){
+        return new Inbound(channel,provider,source,at,external(identity),MessageType.TEXT,null,text);
+    }
+    AppendResult append(UUID c,UUID ep,Inbound in){return inTx(()->store.appendInbound(c,ep,in,UUID.randomUUID()));}
+    Outbound command(UUID message){return new Outbound(message,C1,E1,ActorType.HUMAN,OWNER,MessageType.TEXT,"fixture: reply");}
+    Message delivery(UUID message,Status state,String provider,Instant accepted,Instant occurred,String code){
+        return inTx(()->store.updateDelivery(C1,message,new DeliveryUpdate(state,provider,accepted,occurred,code),UUID.randomUUID()));
+    }
+    JsonNode fixture(String id){
+        for(JsonNode n:fixtures.get("cases"))if(id.equals(n.get("id").asText()))return n;
+        throw new AssertionError("Missing fixture "+id);
+    }
+    @Test void concurrentDuplicateF02StorageOnly()throws Exception{
+        JsonNode step=fixture("F02").get("steps").get(0);
+        int copies=step.get("parallelCopies").asInt();
+        Inbound input=inbound(OFFICIAL,I1,step.get("providerMessageId").asText(),step.get("sourceEventId").asText(),
+            NOW.plusSeconds(step.get("occurredAtOffset").asLong()),step.get("text").asText());
+        var fake=new FakeCommunicationAdapter(CLOCK,Map.of());
+        Inbound normalized=(Inbound)fake.normalizeInbound(new VerifiedEnvelope(OFFICIAL,1,List.of(input))).getFirst();
+        ExecutorService pool=Executors.newFixedThreadPool(copies);CyclicBarrier gate=new CyclicBarrier(copies);
+        try{
+            List<Future<AppendResult>> results=new ArrayList<>();
+            for(int i=0;i<copies;i++)results.add(pool.submit(()->{gate.await(20,TimeUnit.SECONDS);return append(C1,E1,normalized);}));
+            List<AppendResult> rows=new ArrayList<>();for(var f:results)rows.add(f.get(60,TimeUnit.SECONDS));
+            assertThat(rows.stream().filter(r->!r.duplicate()).count()).isEqualTo(1);
+            assertThat(rows.stream().map(r->r.message().id()).distinct().count()).isEqualTo(1);
+        }finally{pool.shutdown();assertThat(pool.awaitTermination(60,TimeUnit.SECONDS)).isTrue();}
+        assertThat(count("messages")).isEqualTo(1);assertThat(count("message_events")).isEqualTo(1);
+        assertThat(count("message_inbound_keys")).isEqualTo(1);assertThat(count("message_test_effects")).isEqualTo(1);
+        assertThat(fake.dispatchCalls()).isZero();
+    }
+    @Test void equalTextDistinctIdsAndConflictingDuplicateF03StorageOnly(){
+        JsonNode steps=fixture("F03").get("steps");
+        for(int i=0;i<2;i++){
+            JsonNode st=steps.get(i);
+            append(C1,E1,inbound(OFFICIAL,I1,st.get("providerMessageId").asText(),st.get("sourceEventId").asText(),
+                NOW.plusSeconds(st.get("occurredAtOffset").asLong()),st.get("text").asText()));
+        }
+        JsonNode st=steps.get(2);
+        status(409,()->append(C1,E1,inbound(OFFICIAL,I1,st.get("providerMessageId").asText(),st.get("sourceEventId").asText(),
+            NOW.plusSeconds(st.get("occurredAtOffset").asLong()),st.get("text").asText())));
+        assertThat(count("messages")).isEqualTo(2);assertThat(count("message_events")).isEqualTo(2);
+        assertThat(history.list(C1,50,null).items()).extracting(Message::text).containsExactly("fixture: equal","fixture: equal");
+    }
+    @Test void sequenceOrderIsNotProviderTimeAndCursorScoped(){
+        Message a=append(C1,E1,inbound(OFFICIAL,I1,"a","e-a",NOW.plusSeconds(5),"fixture: first")).message();
+        Message b=append(C1,E1,inbound(OFFICIAL,I1,"b","e-b",NOW,"fixture: late")).message();
+        assertThat(a.sequence()).isEqualTo(1);assertThat(b.sequence()).isEqualTo(2);
+        Page page=history.list(C1,1,null);assertThat(page.items()).containsExactly(a);
+        assertThat(history.list(C1,1,page.nextCursor()).items()).containsExactly(b);
+        assertThat(history.list(C1,1,page.nextCursor()).nextCursor()).isNull();
+        status(400,()->history.list(C1,2,page.nextCursor()));
+        status(400,()->history.list(CP,1,page.nextCursor()));
+        as(MANAGER);status(400,()->history.list(C1,1,page.nextCursor()));
+    }
+    @Test void providerAndSourceScopedByChannel(){
+        Inbound a=inbound(OFFICIAL,I1,"same","same-event",NOW,"fixture: a");
+        append(C1,E1,a);
+        assertThat(append(C2,E2,inbound(INSTAGRAM,I2,"same","same-event",NOW,"fixture: b")).duplicate()).isFalse();
+        assertThat(append(C1,E1,inbound(OFFICIAL,I1,"same","different-event",NOW,"fixture: a")).duplicate()).isTrue();
+        status(409,()->append(C1,E1,inbound(OFFICIAL,I1,"new","different-event",NOW,"fixture: a")));
+        assertThat(count("messages")).isEqualTo(2);assertThat(count("message_inbound_keys")).isEqualTo(3);
+    }
+    @Test void invalidConversationChannelAndEpisodeFail(){
+        Inbound a=inbound(OFFICIAL,I1,"a",null,NOW,"fixture: a");
+        status(404,()->append(id(999),E1,a));status(404,()->append(CP,EP,a));
+        status(409,()->append(C1,id(999),a));assertThat(count("messages")).isZero();
+        write=false;status(403,()->append(C1,E1,a));assertThat(count("messages")).isZero();
+    }
+    @Test void noReopenOrMetricMutationForDuplicate(){
+        Inbound a=inbound(OFFICIAL,I1,"a","e",NOW,"fixture: a");
+        Message original=append(C1,E1,a).message();
+        jdbc.update("update conversations set state='CLOSED',closed_at=? where id=?",Timestamp.from(NOW),C1);
+        assertThat(append(C1,E1,a)).isEqualTo(new AppendResult(original,true));
+        status(409,()->append(C1,E1,inbound(OFFICIAL,I1,"b","e2",NOW,"fixture: new")));
+        assertThat(jdbc.queryForObject("select state from conversations where id=?",String.class,C1)).isEqualTo("CLOSED");
+        assertThat(count("message_events")).isEqualTo(1);assertThat(count("message_test_effects")).isEqualTo(1);
+    }
+    @Test void outboundIdempotentAndProofOfAcceptance(){
+        UUID message=id(101);Outbound cmd=command(message);
+        AppendResult first=inTx(()->store.appendOutbound(cmd,id(201)));
+        assertThat(first.message().status()).isEqualTo(Status.QUEUED);
+        assertThat(inTx(()->store.appendOutbound(cmd,id(202))).duplicate()).isTrue();
+        status(409,()->inTx(()->store.appendOutbound(new Outbound(message,C1,E1,ActorType.HUMAN,OWNER,MessageType.TEXT,"different"),id(203))));
+        assertThat(delivery(message,Status.SENDING,null,null,NOW,null).status()).isEqualTo(Status.SENDING);
+        assertThat(delivery(message,Status.UNKNOWN,null,null,NOW.plusSeconds(1),"SIMULATED_TIMEOUT").status()).isEqualTo(Status.UNKNOWN);
+        status(409,()->delivery(message,Status.SENT,null,null,NOW.plusSeconds(2),null));
+        assertThat(delivery(message,Status.READ,"fake-out",NOW.plusSeconds(1),NOW.plusSeconds(3),null).status()).isEqualTo(Status.READ);
+        assertThat(delivery(message,Status.SENT,"fake-out",NOW.plusSeconds(1),NOW.plusSeconds(1),null).status()).isEqualTo(Status.READ);
+        assertThat(delivery(message,Status.FAILED_FINAL,null,null,NOW.plusSeconds(4),"LATE_FAILURE").status()).isEqualTo(Status.READ);
+        assertThat(count("messages")).isEqualTo(1);assertThat(count("message_events")).isEqualTo(4);
+        assertThat(history.list(C1,50,null).items().getFirst().acceptedAt()).isEqualTo(NOW.plusSeconds(1));
+    }
+    @Test void outboundPersonalAndForeignOwnerDenied(){
+        status(403,()->inTx(()->store.appendOutbound(new Outbound(id(101),CP,EP,ActorType.HUMAN,AGENT2,MessageType.TEXT,"fixture: reply"),id(202))));
+        status(403,()->inTx(()->store.appendOutbound(new Outbound(id(102),C1,E1,ActorType.HUMAN,OTHER,MessageType.TEXT,"fixture: reply"),id(202))));
+        assertThat(count("messages")).isZero();
+    }
+    @Test void historyIsolationAndRevocation(){
+        append(C1,E1,inbound(OFFICIAL,I1,"a",null,NOW,"fixture: official"));
+        append(CP,EP,inbound(PERSONAL,IP,"p",null,NOW,"fixture: personal"));
+        append(C2,E2,inbound(INSTAGRAM,I2,"b",null,NOW,"fixture: instagram"));
+        assertThat(history.list(C1,50,null).items()).hasSize(1);
+        assertThat(history.list(CP,50,null).items()).hasSize(1);
+        status(404,()->history.list(C2,50,null));status(404,()->history.list(id(999),50,null));
+        as(OTHER);status(404,()->history.list(C1,50,null));status(404,()->history.list(CP,50,null));
+        assertThat(history.list(C2,50,null).items()).hasSize(1);
+        as(AGENT2);status(404,()->history.list(CP,50,null));
+        read=ConversationPolicy.ReadScope.OWN;status(404,()->history.list(C1,50,null));
+        read=ConversationPolicy.ReadScope.ELIGIBLE_QUEUE;
+        jdbc.update("update conversations set state='WAITING',assignee_id=null where id=?",C1);
+        status(404,()->history.list(C1,50,null));
+        as(OWNER);read=ConversationPolicy.ReadScope.TEAM;personal=false;
+        status(404,()->history.list(CP,50,null));
+        approve=false;status(404,()->history.list(C1,50,null));
+        approve=true;
+        jdbc.update("update users set authz_version=1 where id=?",OWNER);
+        status(401,()->history.list(C1,50,null));as(null);status(401,()->history.list(C1,50,null));
+        assertThat(jdbc.queryForObject("select count(*) from message_test_audit where outcome='DENIED' and target is not null",Integer.class)).isZero();
+    }
+    @Test void rollbackOnEffectOrAuditFailure(){
+        Inbound a=inbound(OFFICIAL,I1,"a","e",NOW,"fixture: a");
+        failEffects=true;assertThrows(IllegalStateException.class,()->append(C1,E1,a));
+        assertThat(count("messages")).isZero();assertThat(count("message_inbound_keys")).isZero();
+        failEffects=false;failAudit=true;assertThrows(IllegalStateException.class,()->append(C1,E1,a));
+        assertThat(count("messages")).isZero();assertThat(count("message_test_effects")).isZero();
+        assertThat(count("message_events")).isZero();assertThat(count("message_inbound_keys")).isZero();
+        failAudit=false;assertThat(append(C1,E1,a).message().sequence()).isEqualTo(1);
+    }
+    @Test void internalIdsNeverExposeProviderOrStorageRef()throws Exception{
+        Inbound image=new Inbound(OFFICIAL,"fake-provider-private","e",NOW,external(I1),MessageType.IMAGE,"fixture-private-ref",null);
+        append(C1,E1,image);
+        var mvc=org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup(new MessageController(history)).build();
+        var request=org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/v1/conversations/"+C1+"/messages");
+        String response=mvc.perform(request).andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk())
+            .andReturn().getResponse().getContentAsString();
+        assertThat(response).doesNotContain("fake-provider-private","fixture-private-ref","providerMessageId","commandHash","contentRef");
+        assertThat(response).contains("IMAGE","RECEIVED");
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/v1/conversations/"+C1+"/messages").param("limit","101"))
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isBadRequest());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/v1/conversations/"+C1+"/messages"))
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isMethodNotAllowed());
+    }
+    @Test void unavailableChannelBlocksQueueButNotLateReceipt(){
+        UUID message=id(101);
+        inTx(()->store.appendOutbound(command(message),id(201)));
+        delivery(message,Status.SENDING,null,null,NOW,null);
+        jdbc.update("update channels set state='UNAVAILABLE' where id=?",OFFICIAL);
+        status(503,()->inTx(()->store.appendOutbound(command(id(102)),id(202))));
+        assertThat(delivery(message,Status.SENT,"fake-out",NOW,NOW.plusSeconds(1),null).status()).isEqualTo(Status.SENT);
+        assertThat(count("messages")).isEqualTo(1);
+    }
+    @Test void oldEpisodeDeliveryDoesNotMutateConversationLifecycle(){
+        UUID message=id(101);
+        inTx(()->store.appendOutbound(command(message),id(201)));
+        delivery(message,Status.SENDING,null,null,NOW,null);
+        UUID reopened=id(95);
+        jdbc.update("insert into conversation_episodes values (?,?)",reopened,C1);
+        jdbc.update("update conversations set episode_id=?,state='WAITING',assignee_id=null,version=version+2,waiting_since=? where id=?",reopened,Timestamp.from(NOW.plusSeconds(3)),C1);
+        Message delivered=delivery(message,Status.READ,"fake-old",NOW.plusSeconds(1),NOW.plusSeconds(4),null);
+        assertThat(delivered.episodeId()).isEqualTo(E1);
+        assertThat(jdbc.queryForObject("select episode_id from conversations where id=?",UUID.class,C1)).isEqualTo(reopened);
+        assertThat(jdbc.queryForObject("select first_human_response_at is null from conversations where id=?",Boolean.class,C1)).isTrue();
+        assertThat(history.list(C1,50,null).items()).extracting(Message::episodeId).containsExactly(E1);
+    }
+    @Test void messageCapabilityRequiredIndependentlyOfConversationRead(){
+        append(C1,E1,inbound(OFFICIAL,I1,"a",null,NOW,"fixture: text"));
+        jdbc.update("update role_permissions set revoked_at=? where role_id=? and permission_id=(select id from permissions where code='message.read')",Timestamp.from(NOW),SELLER_ROLE);
+        status(403,()->history.list(C1,50,null));
+    }
+}
