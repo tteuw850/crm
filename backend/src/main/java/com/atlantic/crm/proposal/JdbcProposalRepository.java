@@ -43,7 +43,7 @@ public final class JdbcProposalRepository {
     }
     private static String scope(Access a,List<Object> args){
         return switch(a.scope()){case GLOBAL->"";case TEAM->{args.add(a.teamId());yield " and p.team_id=?";}
-            case OWN->{args.add(a.teamId());args.add(a.userId());yield " and p.assignee_id=?";}};
+            case OWN->{args.add(a.teamId());args.add(a.userId());yield " and p.team_id=? and p.assignee_id=?";}};
     }
     record Header(UUID id,UUID assigneeId,UUID teamId,UUID customerId,UUID opportunityId,State state,long version,int revision,
         Integer sentRevision,Instant sentAt,Integer acceptedRevision,Instant acceptedAt,UUID acceptedBy,Instant createdAt,Instant updatedAt){}
