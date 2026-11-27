@@ -87,4 +87,27 @@ class EquipmentServiceTest {
         assertThat(page.nextCursor()).isNotBlank();
         assertThat(assertThrows(IdentityException.class,()->service.search(new Filter(customer,"Different",null,1,page.nextCursor()))).status()).isEqualTo(400);
     }
+    @Test void lostSessionAfterLockPreventsReplayAndMutation(){
+        writeAllowed();
+        when(sessions.current()).thenReturn(new IdentityPorts.Principal(user,0),null);
+        assertThat(assertThrows(IdentityException.class,()->service.register(new Register(customer,"Model",null),"r1")).status()).isEqualTo(401);
+        verify(repo).lockIdentity(user);
+        verify(repo,never()).access(any(),anyLong());
+        verifyNoInteractions(receipts);
+    }
+    @Test void persistedCapabilityCannotBeReplacedByCandidatePolicy(){
+        writeAllowed();
+        var readOnly=new JdbcEquipmentRepository.Access(user,0,access.role(),access.scope(),team,Set.of("customer.read"));
+        when(repo.access(user,0)).thenReturn(readOnly);
+        assertThat(assertThrows(IdentityException.class,()->service.register(new Register(customer,"Model",null),"r1")).status()).isEqualTo(403);
+        verifyNoInteractions(receipts);
+    }
+    @Test void conflictFromReceiptDoesNotCreateOrAuditSuccess(){
+        writeAllowed();
+        when(receipts.execute(eq(user),eq("r1"),anyString(),eq(clock.instant()),any())).thenThrow(EquipmentErrors.conflict("IDEMPOTENCY_CONFLICT"));
+        assertThat(assertThrows(IdentityException.class,()->service.register(new Register(customer,"Model",null),"r1")).status()).isEqualTo(409);
+        verify(repo,never()).insert(any(),any());
+        verify(audit,never()).success(any());
+        verify(audit).deniedOrFailed(argThat(e->e.targetId()==null&&"IDEMPOTENCY_CONFLICT".equals(e.reasonCode())));
+    }
 }

@@ -59,4 +59,22 @@ class EquipmentPostgresTest {
             assertThat(assertThrows(IdentityException.class,()->repo.get(own,UUID.randomUUID(),false)).status()).isEqualTo(404);
         });
     }
+    @Test void missingCustomerCannotCreateOrphan(){
+        var repo=new JdbcEquipmentRepository(j);
+        var tx=new org.springframework.transaction.support.TransactionTemplate(manager);
+        assertThatThrownBy(()->tx.execute(st->repo.insert(new Register(UUID.randomUUID(),"Synthetic model",null),CLOCK.instant())))
+            .isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+        assertThat(j.queryForObject("select count(*) from equipment",Integer.class)).isZero();
+    }
+    @Test void auditFailureRollsBackSuccessAndIndependentFailurePersists(){
+        var tx=new org.springframework.transaction.support.TransactionTemplate(manager);
+        var id=UUID.randomUUID();
+        var success=new IdentityPorts.Event(null,"SYNTHETIC","EQUIPMENT",null,"SUCCESS",null,id,CLOCK.instant(),Map.of());
+        audit.fail.set(true);
+        assertThatThrownBy(()->tx.executeWithoutResult(st->audit.success(success))).isInstanceOf(IllegalStateException.class);
+        assertThat(j.queryForObject("select count(*) from audit_events where correlation_id=?",Integer.class,id)).isZero();
+        var failed=new IdentityPorts.Event(null,"SYNTHETIC","EQUIPMENT",null,"FAILURE","TEST_FAILURE",id,CLOCK.instant(),Map.of());
+        tx.executeWithoutResult(st->audit.deniedOrFailed(failed));
+        assertThat(j.queryForObject("select count(*) from audit_events where correlation_id=? and outcome='FAILURE'",Integer.class,id)).isEqualTo(1);
+    }
 }
