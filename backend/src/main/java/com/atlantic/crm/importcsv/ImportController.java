@@ -19,12 +19,18 @@ public final class ImportController {
         if(body==null||!body.keySet().equals(fields)||!(body.get(name) instanceof String s))throw ImportErrors.bad();return s;
     }
     @PostMapping("/preview") public ResponseEntity<Preview> preview(@RequestBody Map<String,Object> body){
-        String csv=parse(()->string(body,"csv",Set.of("csv")));
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.preview(csv));
+        var fields=body!=null&&body.containsKey("ownerId")?Set.of("csv","ownerId"):Set.of("csv");
+        String csv=parse(()->string(body,"csv",fields));UUID owner=parse(()->owner(body));
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(service.preview(csv,owner));
     }
     @PostMapping public ResponseEntity<String> commit(@RequestBody Map<String,Object> body,@RequestHeader(value="Idempotency-Key",required=false) String k){
-        String csv=parse(()->string(body,"csv",Set.of("csv","token")));String token=parse(()->string(body,"token",Set.of("csv","token")));
-        Receipt r=service.commit(csv,token,k);return ResponseEntity.status(r.status()).contentType(MediaType.APPLICATION_JSON).cacheControl(CacheControl.noStore()).body(r.json());
+        var fields=body!=null&&body.containsKey("ownerId")?Set.of("csv","token","ownerId"):Set.of("csv","token");
+        String csv=parse(()->string(body,"csv",fields));String token=parse(()->string(body,"token",fields));UUID owner=parse(()->owner(body));
+        Receipt r=service.commit(csv,token,k,owner);return ResponseEntity.status(r.status()).contentType(MediaType.APPLICATION_JSON).cacheControl(CacheControl.noStore()).body(r.json());
+    }
+    private UUID owner(Map<String,Object> b){
+        if(!b.containsKey("ownerId"))return null;
+        try{if(!(b.get("ownerId") instanceof String s))throw ImportErrors.bad();UUID id=UUID.fromString(s);if(!id.toString().equalsIgnoreCase(s))throw ImportErrors.bad();return id;}catch(IllegalArgumentException e){throw ImportErrors.bad();}
     }
     @ExceptionHandler(IdentityException.class) public ResponseEntity<ProblemDetail> error(IdentityException e){
         ProblemDetail p=ProblemDetail.forStatus(HttpStatusCode.valueOf(e.status()));p.setTitle(e.code());p.setDetail("Importacao nao concluida.");

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.atlantic.crm.customer.CustomerPostgresTest
+-------------------------------------------------------------------------------
+Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.26 s -- in com.atlantic.crm.customer.CustomerPostgresTest

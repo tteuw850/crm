@@ -11,6 +11,8 @@ import static com.atlantic.crm.auth.AuthDtos.*;
  * Construct with the same DataSource used by the identity transaction manager. No global registration. */
 public final class JdbcAuthRepository {
     private final JdbcTemplate jdbc;
+    @FunctionalInterface public interface CandidateProjection { boolean allowed(String role,String capability,int teams); }
+    private final CandidateProjection candidate;
     static final Set<String> ROLE_CODES=Set.of("MASTER","SUPERVISOR","SELLER_INTERNAL","SELLER_EXTERNAL");
     static final Set<String> ADMIN=Set.of("identity.user.read","identity.user.manage","identity.role.read","identity.role.assign",
         "identity.team.read","identity.team.manage","identity.seller.read","identity.seller.manage","session.other.revoke");
@@ -19,7 +21,8 @@ public final class JdbcAuthRepository {
     private static final String ROLE_JOIN=" join user_roles ur on ur.user_id=u.id and ur.revoked_at is null join roles r on r.id=ur.role_id and r.active=true";
     private static final String ONE_ROLE=" (select count(*) from user_roles x where x.user_id=u.id and x.revoked_at is null)=1";
     private static final String SESSION_COLUMNS="s.id as session_id,s.user_id,s.token_hash,s.authz_version,s.created_at,s.last_seen_at,s.idle_expires_at,s.absolute_expires_at,s.revoked_at,s.revoke_reason,s.token_version";
-    public JdbcAuthRepository(JdbcTemplate jdbc) { this.jdbc=Objects.requireNonNull(jdbc); }
+    public JdbcAuthRepository(JdbcTemplate jdbc) { this(jdbc,(role,cap,teams)->false); }
+    public JdbcAuthRepository(JdbcTemplate jdbc,CandidateProjection candidate) {this.jdbc=Objects.requireNonNull(jdbc);this.candidate=Objects.requireNonNull(candidate);}
     record Account(UUID id,String name,String email,String passwordHash,String status,long authzVersion,UUID roleId,String roleCode) {
         boolean active() { return "ACTIVE".equals(status)&&ROLE_CODES.contains(roleCode)&&Argon2idPasswords.accepted(passwordHash); }
         @Override public String toString() { return "Account[redacted]"; }
@@ -62,9 +65,10 @@ public final class JdbcAuthRepository {
         return result!=null&&result.account().active()?result:null;
     }
     List<String> capabilities(Account a) {
+        int teamCount=jdbc.queryForObject("select count(distinct t.id) from team_members m join teams t on t.id=m.team_id where m.user_id=? and m.left_at is null and t.active=true",Integer.class,a.id());
         return jdbc.queryForList("select p.code from permissions p join role_permissions rp on p.id=rp.permission_id"+
             " where rp.role_id=? and rp.revoked_at is null order by p.code",String.class,a.roleId()).stream()
-            .filter(c->OWN.contains(c)||("MASTER".equals(a.roleCode())&&ADMIN.contains(c))).distinct().toList();
+            .filter(c->com.atlantic.crm.security.OperationalCatalog.effective(a.roleCode(),c,Set.of(c),teamCount)||candidate.allowed(a.roleCode(),c,teamCount)).distinct().toList();
     }
     SelfView view(Account a) {
         List<UUID> teams=jdbc.query("select t.id from team_members m join teams t on t.id=m.team_id"+

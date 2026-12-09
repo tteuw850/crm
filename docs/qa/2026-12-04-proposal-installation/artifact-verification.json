@@ -1,0 +1,47 @@
+﻿{
+    "candidateRoot":  "D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-definitive-20261204",
+    "backendSourceFiles":  286,
+    "backendSourceDifferences":  [
+
+                                 ],
+    "frontendSourceFiles":  844,
+    "frontendSourceDifferences":  [
+
+                                  ],
+    "classpathEntriesValid":  true,
+    "compiledClasses":  [
+                            {
+                                "class":  "proposal/ProposalService.class",
+                                "sha256":  "2BD55CC161927378D8345700A8E420CD3D926983EF33808B530C5586B645D3F3"
+                            },
+                            {
+                                "class":  "proposal/ProposalController.class",
+                                "sha256":  "6423FA9B75F45F135573812D95667396F5DC8C23D9CD1C7D58A1B43242AF2AAC"
+                            },
+                            {
+                                "class":  "proposal/ApprovedProposalPolicy.class",
+                                "sha256":  "4548EEEF2007DC4093A3F5FA0ABD588C14F0F3C5075404134A24D52959401AA1"
+                            },
+                            {
+                                "class":  "proposal/ProposalDispatchSupport.class",
+                                "sha256":  "5C370E1AE4AC307DD70DB90D7D52AC34A2DFB88D19DC383E24E617D158F16B04"
+                            },
+                            {
+                                "class":  "attachment/AttachmentService.class",
+                                "sha256":  "A72F7023910E5C354E8115C6563E2FBB826B00B80FFB5FFD86C1A01B001E17E2"
+                            },
+                            {
+                                "class":  "message/FakeMessageOutbox.class",
+                                "sha256":  "2BA19C4EC884CBB72EA07368100F23C48097535BB4749908F3E11C5C023B9DEA"
+                            }
+                        ],
+    "demoLauncherSha256":  "6D66138BE5F37AFEED3ACDB7C97E164C963CE3403B536FC5B873E206E5F61E40",
+    "policyBeanSha256":  "56110964303D30C129446D0EEB7793793008AD64DAFDFE60CF5C6A4AB0C5B77A",
+    "frontendBuildId":  "JfY4cjJKYaslfV4wdcr52",
+    "frontendProposalPageSha256":  "627F9FE0F981CD6DF80FBA37206E0095C2D4DF5F31242A433333B02B4DFF0B9B",
+    "mainBuildId":  "w6eWC-WiP0xqrcoUkO4ri",
+    "mainArtifactRoot":  ".local-demo/runtime",
+    "promoted":  false,
+    "proposalFeatureEnabled":  false,
+    "runtimeDispatchSupport":  "ABSENT_IN_MAIN"
+}

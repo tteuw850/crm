@@ -1,0 +1,5 @@
+﻿"suite","tests","failures","errors","skipped","sha256"
+"com.atlantic.crm.attachment.AttachmentPostgresTest","1","0","0","0","B52F1681697E6751703A00E7747A8697A0D632EE6C3314E98299566D8D6E8276"
+"com.atlantic.crm.conversation.ConversationPostgresTest","3","0","0","0","5A8213E0003B609F0552BC6C30BB1772A7897BB5A46F3CD482073FE1C27031A6"
+"com.atlantic.crm.message.MessagePostgresTest","2","0","0","0","961427F337E3EE52EE5D3E6B52EFCAAEBDF567AC491BB7E14CC5EFAEA4F0D197"
+"com.atlantic.crm.security.InitialGrantMatrixTest","1","0","0","0","EED51EC3093E4A46B492241C864CDE0F7ADD11BEF06F49BC5A38BB452AFBCE3A"

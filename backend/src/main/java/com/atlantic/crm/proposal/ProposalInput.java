@@ -8,7 +8,7 @@ final class ProposalInput {
     private ProposalInput(){}
     private static final BigDecimal MAX=new BigDecimal("9999999999999999.99");
     private static final BigDecimal ZERO=new BigDecimal("0.00");
-    private static final Set<String> TERMS=Set.of("title","validUntil","items","discount");
+    private static final Set<String> TERMS=Set.of("title","validUntil","items","discount","payment");
     static void keys(Map<?,?> m,Set<String> allowed){if(m==null||!allowed.containsAll(m.keySet()))throw bad();}
     static Set<String> plus(String... extra){Set<String> s=new HashSet<>(TERMS);s.addAll(List.of(extra));return s;}
     static String text(Object v,int max,boolean required){
@@ -44,28 +44,53 @@ final class ProposalInput {
         List<LineInput> items=new ArrayList<>();
         for(Object o:lines){if(!(o instanceof Map<?,?> line))throw bad();keys(line,Set.of("description","quantity","unitValue"));
             items.add(new LineInput(text(line.get("description"),240,true),quantity(line.get("quantity")),money(line.get("unitValue"))));}
-        return normalize(new Terms(text(m.get("title"),120,true),date(m.get("validUntil")),items,m.get("discount")==null?ZERO:money(m.get("discount"))));
+        return normalize(new Terms(text(m.get("title"),120,true),date(m.get("validUntil")),items,m.get("discount")==null?ZERO:money(m.get("discount")),payment(m.get("payment"))));
     }
     static Terms normalize(Terms t){
         if(t==null||t.items()==null||t.items().isEmpty()||t.items().size()>100)throw bad();
         List<LineInput> items=new ArrayList<>();
         for(LineInput i:t.items()){if(i==null)throw bad();items.add(new LineInput(text(i.description(),240,true),quantity(i.quantity()),money(i.unitValue())));}
-        return new Terms(text(t.title(),120,true),date(t.validUntil()),items,t.discount()==null?ZERO:money(t.discount()));
+        return new Terms(text(t.title(),120,true),date(t.validUntil()),items,t.discount()==null?ZERO:money(t.discount()),payment(t.payment()));
     }
     static Calculated calculate(Terms input){
         Terms t=normalize(input);List<Item> items=new ArrayList<>();BigDecimal subtotal=ZERO;
         for(LineInput i:t.items()){BigDecimal sub=exact(i.quantity().multiply(i.unitValue()));subtotal=exact(subtotal.add(sub));items.add(new Item(i.description(),i.quantity(),i.unitValue(),sub));}
         if(t.discount().compareTo(subtotal)>0)throw bad();
-        return new Calculated(t.title(),t.validUntil(),items,subtotal,t.discount(),exact(subtotal.subtract(t.discount())));
+        return new Calculated(t.title(),t.validUntil(),items,subtotal,t.discount(),exact(subtotal.subtract(t.discount())),t.payment());
     }
+    static Payment payment(Object value){
+        if(value==null)return null;
+        Payment p;
+        if(value instanceof Payment x)p=x;
+        else if(value instanceof Map<?,?> m){
+            keys(m,Set.of("kind","installments","details"));
+            PaymentKind kind;try{kind=PaymentKind.valueOf(text(m.get("kind"),20,true));}catch(IllegalArgumentException e){throw bad();}
+            Integer count=null;if(m.get("installments")!=null){long n=version(m.get("installments"));if(n<2||n>Integer.MAX_VALUE)throw bad();count=(int)n;}
+            p=new Payment(kind,count,text(m.get("details"),240,false));
+        }else throw bad();
+        if(p.kind()==null)throw bad();String detail=text(p.details(),240,false);
+        switch(p.kind()){
+            case CASH -> {if(p.installments()!=null||detail!=null)throw bad();}
+            case INSTALLMENTS -> {if(p.installments()==null||p.installments()<2||detail!=null)throw bad();}
+            case CUSTOM -> {if(p.installments()!=null||detail==null)throw bad();}
+        }
+        return new Payment(p.kind(),p.installments(),detail);
+    }
+    static Send send(Map<String,?> m){
+        keys(m,Set.of("expectedVersion","expectedRevision","conversationId","episodeId","previousSendId","intentionalResend"));
+        return send(new Send(version(m.get("expectedVersion")),revision(m.get("expectedRevision")),uuid(m.get("conversationId"),true),uuid(m.get("episodeId"),true),uuid(m.get("previousSendId"),false),synthetic(m.get("intentionalResend"))));
+    }
+    static Send send(Send s){if(s==null||s.conversationId()==null||s.episodeId()==null||s.intentionalResend()!=(s.previousSendId()!=null))throw bad();version(s.expectedVersion());revision(s.expectedRevision());return s;}
+    static Simulate simulate(Map<String,?> m){keys(m,Set.of("expectedVersion","expectedRevision"));return new Simulate(version(m.get("expectedVersion")),revision(m.get("expectedRevision")));}
     static Create create(Map<String,?> m){keys(m,plus("assigneeId","customerId","opportunityId"));return new Create(terms(m),uuid(m.get("assigneeId"),false),uuid(m.get("customerId"),false),uuid(m.get("opportunityId"),false));}
     static Create create(Create c){if(c==null)throw bad();return new Create(normalize(c.terms()),c.assigneeId(),c.customerId(),c.opportunityId());}
     static Revise revise(Map<String,?> m){keys(m,plus("expectedVersion","expectedRevision","fromState"));return revise(new Revise(version(m.get("expectedVersion")),revision(m.get("expectedRevision")),state(m.get("fromState")),terms(m)));}
     static Revise revise(Revise r){if(r==null||r.fromState()==null)throw bad();version(r.expectedVersion());revision(r.expectedRevision());if(r.expectedRevision()==Integer.MAX_VALUE)throw bad();return new Revise(r.expectedVersion(),r.expectedRevision(),r.fromState(),normalize(r.terms()));}
-    static ChangeState change(Map<String,?> m){keys(m,Set.of("expectedVersion","expectedRevision","fromState","toState"));return change(new ChangeState(version(m.get("expectedVersion")),revision(m.get("expectedRevision")),state(m.get("fromState")),state(m.get("toState"))));}
-    static ChangeState change(ChangeState c){if(c==null||c.fromState()==null||c.toState()==null||c.fromState()==c.toState()||c.toState()==State.ACCEPTED||c.toState()==State.DRAFT)throw bad();version(c.expectedVersion());revision(c.expectedRevision());return c;}
-    static Accept accept(Map<String,?> m){keys(m,Set.of("expectedVersion","expectedRevision"));return accept(new Accept(version(m.get("expectedVersion")),revision(m.get("expectedRevision"))));}
-    static Accept accept(Accept a){if(a==null)throw bad();version(a.expectedVersion());revision(a.expectedRevision());return a;}
+    static ChangeState change(Map<String,?> m){keys(m,Set.of("expectedVersion","expectedRevision","fromState","toState","evidence","synthetic"));return change(new ChangeState(version(m.get("expectedVersion")),revision(m.get("expectedRevision")),state(m.get("fromState")),state(m.get("toState")),text(m.get("evidence"),500,false),synthetic(m.get("synthetic"))));}
+    static ChangeState change(ChangeState c){if(c==null||c.fromState()==null||c.toState()==null||c.fromState()==c.toState()||c.toState()==State.ACCEPTED||c.toState()==State.DRAFT)throw bad();version(c.expectedVersion());revision(c.expectedRevision());return new ChangeState(c.expectedVersion(),c.expectedRevision(),c.fromState(),c.toState(),text(c.evidence(),500,false),c.synthetic());}
+    static Accept accept(Map<String,?> m){keys(m,Set.of("expectedVersion","expectedRevision","confirmationEvidence","synthetic"));return accept(new Accept(version(m.get("expectedVersion")),revision(m.get("expectedRevision")),text(m.get("confirmationEvidence"),500,false),synthetic(m.get("synthetic"))));}
+    static Accept accept(Accept a){if(a==null)throw bad();version(a.expectedVersion());revision(a.expectedRevision());return new Accept(a.expectedVersion(),a.expectedRevision(),text(a.confirmationEvidence(),500,false),a.synthetic());}
+    static boolean synthetic(Object v){if(v==null)return false;if(v instanceof Boolean b)return b;throw bad();}
     static int limit(String s){if(s==null)return 50;try{if(!s.matches("[0-9]{1,3}"))throw bad();int n=Integer.parseInt(s);page(n,null);return n;}catch(NumberFormatException e){throw bad();}}
     static void page(int limit,String cursor){if(limit<1||limit>100||(cursor!=null&&cursor.length()>128))throw bad();}
     static Filter filter(Map<String,String> m){keys(m,Set.of("q","state","assigneeId","limit","cursor"));return filter(new Filter(m.get("q"),m.containsKey("state")?state(m.get("state")):null,uuid(m.get("assigneeId"),false),limit(m.get("limit")),m.get("cursor")));}

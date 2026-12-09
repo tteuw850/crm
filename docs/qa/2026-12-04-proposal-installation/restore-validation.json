@@ -1,0 +1,21 @@
+﻿{
+    "sessionRows":  0,
+    "allTableFingerprints":  35,
+    "coreCompatibility":  true,
+    "containerId":  "5baf3df5caaff6ca09e8c37e531ba8bf64ba8f09a0d78e3dd34f02845c9dd032",
+    "sha256":  "94B83E15C826B335BFA1F152DFDC547987ABC2FB4B8852F43D4361BA68796BF5",
+    "validatedAt":  "2026-12-04T17:49:14.7539545-03:00",
+    "cleanup":  "PASS",
+    "counts":  {
+                   "customers":  2,
+                   "leads":  1,
+                   "opportunities":  6,
+                   "tasks":  3,
+                   "commercial_visits":  2,
+                   "aftersales_cases":  2,
+                   "commercial_campaigns":  2,
+                   "internal_notices":  2,
+                   "audit_events":  84
+               },
+    "sourceTag":  "dddc4da21986"
+}

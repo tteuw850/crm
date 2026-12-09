@@ -1,0 +1,2 @@
+# Independent Inbox components
+Presentation-only reusable component with controlled list/detail/download callbacks. No route, menu, BFF wiring, external I/O or fixture displayed as actual CRM data. The parent must provide server-authorized projections and invalidate list/detail on session/assignment/grant changes. UI checks are defense in depth, not RBAC. Server search by customer/content, real deadline projection, manual claim and production storage remain dependencies. A209/A313 unchanged. Typecheck and pure model tests run separately from the active demo.

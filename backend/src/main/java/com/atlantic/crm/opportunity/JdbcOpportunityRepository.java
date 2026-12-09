@@ -33,6 +33,9 @@ public final class JdbcOpportunityRepository {
     }
     private List<UUID> teams(UUID user){return jdbc.queryForList("select t.id from teams t join team_members tm on tm.team_id=t.id"+
         " where tm.user_id=? and tm.left_at is null and t.active=true order by t.id",UUID.class,user);}
+    UUID destinationTeam(UUID user){
+        var ts=teams(user);if(ts.size()!=1)throw missing();return ts.getFirst();
+    }
     boolean eligible(UUID user,UUID team){
         tx();if(user==null||team==null)return false;
         var rows=jdbc.queryForList("select r.code from users u join user_roles ur on ur.user_id=u.id and ur.revoked_at is null"+

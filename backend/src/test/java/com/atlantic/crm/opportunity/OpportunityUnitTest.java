@@ -26,7 +26,7 @@ class OpportunityUnitTest {
     }
     @Test void terminalOutcomeAndLossReasonAreStrict(){
         assertThat(OpportunityInput.close(new Close(0,"A",Outcome.LOST,"TEST_LOSS")).lossReason()).isEqualTo("TEST_LOSS");
-        bad(()->OpportunityInput.close(new Close(0,"A",Outcome.LOST,null)));
+        assertThat(OpportunityInput.close(new Close(0,"A",Outcome.LOST,null)).lossReason()).isNull();
         bad(()->OpportunityInput.close(new Close(0,"A",Outcome.WON,"TEST_LOSS")));
         bad(()->OpportunityInput.close(new Close(0,"A",Outcome.OPEN,null)));
         bad(()->OpportunityInput.move(new Move(0,"A","A")));

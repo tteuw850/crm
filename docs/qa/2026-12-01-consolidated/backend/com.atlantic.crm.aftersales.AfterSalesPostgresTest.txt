@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.atlantic.crm.aftersales.AfterSalesPostgresTest
+-------------------------------------------------------------------------------
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.61 s -- in com.atlantic.crm.aftersales.AfterSalesPostgresTest

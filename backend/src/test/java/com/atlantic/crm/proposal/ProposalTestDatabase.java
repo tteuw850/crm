@@ -60,7 +60,7 @@ final class ProposalTestDatabase {
             create table opportunity_stage_history(id uuid primary key,opportunity_id uuid not null references opportunities(id),
                 version bigint not null,from_stage varchar(64),to_stage varchar(64) not null,from_outcome varchar(10),to_outcome varchar(10) not null,
                 loss_reason varchar(64),actor_id uuid not null references users(id),occurred_at timestamptz not null,unique(opportunity_id,version));
-            create table proposals(id uuid primary key,assignee_id uuid not null references users(id),team_id uuid not null references teams(id),
+            create table proposals(id uuid primary key,commercial_number bigint generated always as identity unique not null,acceptance_evidence varchar(500),assignee_id uuid not null references users(id),team_id uuid not null references teams(id),
                 customer_id uuid references customers(id),opportunity_id uuid references opportunities(id),
                 state varchar(16) not null check(state in ('DRAFT','WAITING','COUNTEROFFER','ACCEPTED','REJECTED')),
                 version bigint not null check(version>=0),revision integer not null check(revision>=1),
@@ -75,16 +75,18 @@ final class ProposalTestDatabase {
                 title varchar(120) not null,valid_until date,subtotal numeric(18,2) not null check(subtotal>=0),
                 discount numeric(18,2) not null check(discount>=0 and discount<=subtotal),
                 total numeric(18,2) not null check(total=subtotal-discount),created_at timestamptz not null,
-                created_by uuid not null references users(id),primary key(proposal_id,revision));
+                created_by uuid not null references users(id),document_format text not null default 'LEGACY_V1' check(document_format in ('LEGACY_V1','UNICODE_V2','COMMERCIAL_V3')),payment_kind text,payment_installments integer,payment_details varchar(240),check((payment_kind is null and payment_installments is null and payment_details is null) or (payment_kind='CASH' and payment_installments is null and payment_details is null) or (payment_kind='INSTALLMENTS' and payment_installments>=2 and payment_details is null) or (payment_kind='CUSTOM' and payment_installments is null and payment_details is not null)),check(document_format<>'COMMERCIAL_V3' or (valid_until is not null and payment_kind is not null)),primary key(proposal_id,revision));
             alter table proposals add foreign key(id,revision) references proposal_revisions(proposal_id,revision) deferrable initially deferred;
             create table proposal_items(proposal_id uuid not null,revision integer not null,position integer not null check(position between 1 and 100),
                 description varchar(240) not null,quantity numeric(12,3) not null check(quantity>0),
                 unit_value numeric(18,2) not null check(unit_value>=0),subtotal numeric(18,2) not null check(subtotal=quantity*unit_value),
                 primary key(proposal_id,revision,position),foreign key(proposal_id,revision) references proposal_revisions(proposal_id,revision));
             create table proposal_history(id uuid primary key,proposal_id uuid not null references proposals(id),version bigint not null,
-                revision integer not null,action varchar(12) not null,from_state varchar(16),to_state varchar(16) not null,
+                revision integer not null,action varchar(12) not null,evidence varchar(500),synthetic boolean not null default false,from_state varchar(16),to_state varchar(16) not null,
                 actor_id uuid not null references users(id),occurred_at timestamptz not null,unique(proposal_id,version),
                 foreign key(proposal_id,revision) references proposal_revisions(proposal_id,revision));
+            create table proposal_documents(proposal_id uuid not null,revision integer not null,format text not null check(format in ('LEGACY_V1','UNICODE_V2','COMMERCIAL_V3')),sha256 char(64) not null check(sha256 ~ '^[0-9a-f]{64}$'),pdf_bytes bytea not null check(octet_length(pdf_bytes) between 5 and 4000000),primary key(proposal_id,revision),foreign key(proposal_id,revision) references proposal_revisions(proposal_id,revision));
+            create table proposal_fake_dispatches(id uuid primary key,proposal_id uuid not null references proposals(id),revision integer not null,document_sha256 char(64) not null check(document_sha256 ~ '^[0-9a-f]{64}$'),actor_id uuid not null references users(id),occurred_at timestamptz not null,status text not null check(status='SIMULATED'),foreign key(proposal_id,revision) references proposal_revisions(proposal_id,revision));
             create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
                 outcome text not null,reason_code text,correlation_id uuid not null,created_at timestamptz not null);
             create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
@@ -111,7 +113,7 @@ final class ProposalTestDatabase {
         Receipts(JdbcTemplate j){this.j=j;}
         record Row(String hash,Integer status,String body){}
         public IdentityPorts.Receipt execute(IdentityPorts.Key k,String hash,Instant now,Supplier<IdentityPorts.Receipt> effect){
-            tx(j);if(!k.route().matches("/api/v1/proposals(/[0-9a-f-]{36}/(revisions|state|acceptance))?"))throw new IllegalStateException("test proposal route only");
+            tx(j);if(!k.route().matches("/api/v1/proposals(/[0-9a-f-]{36}/(revisions|state|acceptance|simulations))?"))throw new IllegalStateException("test proposal route only");
             String where=" where principal_id=? and method=? and canonical_route=? and idem_key=?";
             Object[] args={k.principalId(),k.method(),k.route(),k.key()};
             j.update("delete from idempotency_records"+where+" and expires_at<=?",k.principalId(),k.method(),k.route(),k.key(),Timestamp.from(now));

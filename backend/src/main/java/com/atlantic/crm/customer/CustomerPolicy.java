@@ -6,4 +6,5 @@ package com.atlantic.crm.customer;
 public interface CustomerPolicy {
     enum Scope { GLOBAL, TEAM, OWN }
     boolean approved(String role,String capability,Scope scope);
+    default boolean requiresPortfolio(){return false;}
 }

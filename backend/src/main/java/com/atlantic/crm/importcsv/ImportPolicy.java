@@ -7,4 +7,5 @@ public interface ImportPolicy {
     boolean queueEligible(UUID actor,String role,UUID team);
     boolean formatAndDedupApproved(String role,Scope scope,UUID team);
     boolean originApproved(String role,String origin);
+    default boolean requiresPortfolio(){return false;}
 }

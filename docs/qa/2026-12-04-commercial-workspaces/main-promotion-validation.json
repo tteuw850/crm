@@ -1,0 +1,36 @@
+{
+    "timestamp":  "2026-12-04T12:34:54.6365562-03:00",
+    "volume":  "crm-atlantic-demo-data-dddc4da21986",
+    "containerId":  "bd1883988ca03e05b2d66f6485fa786424f60257348d0f5fc6be6954dc18c993",
+    "backupSha":  "CD18036B90C360BD71FC93F64ACA8FAA24A8800544802920A33520F5581D4D46",
+    "dataFingerprints":  {
+                             "customers":  "2:16aea348f022e252c0703b98f2ead8c5",
+                             "leads":  "1:0611b72772c23b1e38bf93f4c79a2c22",
+                             "opportunities":  "6:6247581a557b7633fd4a29642bfc9d57",
+                             "tasks":  "3:cd8d944c090490320eaa7ae785e18509",
+                             "commercial_visits":  "2:7819a977acbe6729dabe2d730f31a07f",
+                             "aftersales_cases":  "2:5a5cfb1c03805ebb50e9373f68a595a8",
+                             "commercial_campaigns":  "2:c76f06b8c7b2ae378c3358a60a52a11c",
+                             "internal_notices":  "2:5542df8486a326872cbf2c7775e859cf"
+                         },
+    "grantStatusUnchanged":  true,
+    "health":  "healthy",
+    "backend":  "UP",
+    "pages":  {
+                  "/login":  200,
+                  "/customers":  200,
+                  "/leads":  200,
+                  "/sellers":  200
+              },
+    "masterHttp":  {
+                       "customers/399b5dc2-3e17-4d47-8a53-fb89340d35dc/equipment":  200,
+                       "leads/queue":  200,
+                       "users":  200,
+                       "sellers":  200,
+                       "teams":  200,
+                       "roles":  200,
+                       "leads":  403
+                   },
+    "previousRuntime":  ".local-demo/runtime-before-workspaces-20261204",
+    "runtime":  "D:\\CRM-Atlantic-Dev-20261130\\.local-demo\\runtime"
+}

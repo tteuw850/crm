@@ -41,6 +41,51 @@ public final class ConversationRepository {
         return jdbc.query("select id,channel_id,contact_id from channel_identities where channel_id=? and id=?",
             (r,n)->new IdentityRef(id(r,"id"),id(r,"channel_id"),id(r,"contact_id")),channel,identity).stream().findFirst();
     }
+    Optional<ConversationService.CustomerSummary> customerSummary(UUID contact,UUID team){
+        requireTx();
+        return jdbc.query("""
+            select c.id,c.name,c.city,c.uf,c.owner_user_id,c.team_id,u.name as owner_name,t.name as team_name
+            from customers c join users u on u.id=c.owner_user_id join teams t on t.id=c.team_id
+            where c.id=? and c.team_id=? and c.active and t.active for share of c
+            """,(r,n)->new ConversationService.CustomerSummary(id(r,"id"),r.getString("name"),
+                r.getString("city"),r.getString("uf"),id(r,"owner_user_id"),r.getString("owner_name"),
+                id(r,"team_id"),r.getString("team_name")),contact,team).stream().findFirst();
+    }
+    record InboxLabels(String channel,String team,String assignee){}
+    InboxLabels inboxLabels(Conversation c){
+        requireTx();
+        var rows=jdbc.query("""
+            select ch.label,t.name,u.name as assignee_name
+            from channels ch join teams t on t.id=? and t.active
+            left join users u on u.id=?
+            where ch.id=?
+            """,(r,n)->new InboxLabels(r.getString("label"),r.getString("name"),r.getString("assignee_name")),
+            c.teamId(),c.assigneeId(),c.channelId());
+        if(rows.size()!=1||rows.getFirst().channel()==null||rows.getFirst().team()==null)
+            throw new IllegalStateException("INBOX_LABEL_DEPENDENCY");
+        return rows.getFirst();
+    }
+    Optional<ConversationService.RoutingSummary> routingSummary(Conversation c){
+        requireTx();
+        var rows=jdbc.query("""
+            select rc.state,rc.expired,rc.next_check_at,ra.deadline,ra.seller_id,al.created_at as escalated_at
+            from routing_cycles rc
+            left join routing_attempts ra on ra.conversation_id=rc.conversation_id and ra.episode_id=rc.episode_id
+                and ra.team_id=rc.team_id and ra.state='OFFERED'
+            left join routing_alerts al on al.conversation_id=rc.conversation_id and al.episode_id=rc.episode_id and al.team_id=rc.team_id
+            where rc.conversation_id=? and rc.episode_id=? and rc.team_id=?
+            """,(r,n)->{
+                var state=com.atlantic.crm.routing.RoutingLifecycle.CycleState.valueOf(r.getString("state"));
+                int expired=r.getInt("expired");Instant deadline=instant(r,"deadline"),next=instant(r,"next_check_at"),escalated=instant(r,"escalated_at");
+                if(expired<0||expired>3||(state==com.atlantic.crm.routing.RoutingLifecycle.CycleState.OFFERED)!= (deadline!=null)
+                    ||deadline!=null&&(!deadline.equals(next)||!Objects.equals(c.assigneeId(),id(r,"seller_id")))
+                    ||state==com.atlantic.crm.routing.RoutingLifecycle.CycleState.ESCALATED&&(expired!=3||escalated==null))
+                    throw new IllegalStateException("ROUTING_PROJECTION_INTEGRITY");
+                return new ConversationService.RoutingSummary(state,expired,deadline,next,escalated);
+            },c.id(),c.episodeId(),c.teamId());
+        if(rows.size()>1)throw new IllegalStateException("ROUTING_PROJECTION_INTEGRITY");
+        return rows.stream().findFirst();
+    }
     boolean contactExists(UUID contact,UUID team){
         requireTx();
         return Boolean.TRUE.equals(jdbc.queryForObject("select exists(select 1 from customers where id=? and team_id=? and active)",Boolean.class,contact,team));

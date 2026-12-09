@@ -1,0 +1,60 @@
+﻿proposal_documents|proposal_id|uuid|NO
+proposal_documents|revision|integer|NO
+proposal_documents|format|text|NO
+proposal_documents|sha256|character|NO
+proposal_documents|pdf_bytes|bytea|NO
+proposal_fake_dispatches|id|uuid|NO
+proposal_fake_dispatches|proposal_id|uuid|NO
+proposal_fake_dispatches|revision|integer|NO
+proposal_fake_dispatches|document_sha256|character|NO
+proposal_fake_dispatches|actor_id|uuid|NO
+proposal_fake_dispatches|occurred_at|timestamp with time zone|NO
+proposal_fake_dispatches|status|text|NO
+proposal_history|id|uuid|NO
+proposal_history|proposal_id|uuid|NO
+proposal_history|version|bigint|NO
+proposal_history|revision|integer|NO
+proposal_history|action|character varying|NO
+proposal_history|evidence|character varying|YES
+proposal_history|synthetic|boolean|NO
+proposal_history|from_state|character varying|YES
+proposal_history|to_state|character varying|NO
+proposal_history|actor_id|uuid|NO
+proposal_history|occurred_at|timestamp with time zone|NO
+proposal_items|proposal_id|uuid|NO
+proposal_items|revision|integer|NO
+proposal_items|position|integer|NO
+proposal_items|description|character varying|NO
+proposal_items|quantity|numeric|NO
+proposal_items|unit_value|numeric|NO
+proposal_items|subtotal|numeric|NO
+proposal_revisions|proposal_id|uuid|NO
+proposal_revisions|revision|integer|NO
+proposal_revisions|title|character varying|NO
+proposal_revisions|valid_until|date|YES
+proposal_revisions|subtotal|numeric|NO
+proposal_revisions|discount|numeric|NO
+proposal_revisions|total|numeric|NO
+proposal_revisions|created_at|timestamp with time zone|NO
+proposal_revisions|created_by|uuid|NO
+proposal_revisions|document_format|text|NO
+proposal_revisions|payment_kind|text|YES
+proposal_revisions|payment_installments|integer|YES
+proposal_revisions|payment_details|character varying|YES
+proposals|id|uuid|NO
+proposals|commercial_number|bigint|NO
+proposals|acceptance_evidence|character varying|YES
+proposals|assignee_id|uuid|NO
+proposals|team_id|uuid|NO
+proposals|customer_id|uuid|YES
+proposals|opportunity_id|uuid|YES
+proposals|state|character varying|NO
+proposals|version|bigint|NO
+proposals|revision|integer|NO
+proposals|sent_revision|integer|YES
+proposals|sent_at|timestamp with time zone|YES
+proposals|accepted_revision|integer|YES
+proposals|accepted_at|timestamp with time zone|YES
+proposals|accepted_by|uuid|YES
+proposals|created_at|timestamp with time zone|NO
+proposals|updated_at|timestamp with time zone|NO

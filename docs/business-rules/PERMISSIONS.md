@@ -34,6 +34,14 @@ G = gestão global proposta sujeita a invariantes; E = equipe autorizada; P = pr
 | conversation.mark_read | C | E* | P* | P* |
 | proposal.create | C | E* | P* | P* |
 | proposal.read | C | E* | P* | P* |
+| proposal.revise | C | E* | P* | P* |
+| proposal.state.change | C | E* | P* | P* |
+| proposal.accept | C | E* | P* | P* |
+| proposal.history.read | C | E* | P* | P* |
+| proposal.document.read | C | E* | P* | P* |
+| proposal.assign | C | E* | — | — |
+| proposal.send.fake | — | E* (atendimento próprio aceito) | P* (atendimento próprio aceito) | P* (atendimento próprio aceito) |
+| proposal.transfer | — | — | — | — |
 | channel.read | C | E* | C | C |
 | channel.manage | C | C | — | — |
 | channel.personal.access | C | C | C | C |
@@ -89,3 +97,9 @@ Primeiro Master apenas operação administrativa local autorizada, única, sem e
 | P30 | Rotação concorrente | um token novo, anterior inválido |
 
 Pendentes: aprovação de cada concessão comercial, perfis reais, Supervisor, multiequipe/filiais, titularidade canais, carteira/fila/transferência/inativos, delegação, dados pessoais/relatórios/exportação, retenção auditoria, MFA/reset e limites. Negar até decisão; A108 integra autorização após revisão, A102 não modifica segurança global. A103 não deve iniciar por conflito de nomes Windows.
+
+## Commercial approval 2026-11-30
+Owner-approved commercial matrix and rules: see docs/contracts/commercial-approved-20261130.md. Earlier conflicting candidate scopes are superseded; no automatic grants or production activation.
+
+### A120/A321 — aprovação explícita 04/12/2026
+Tetos acima não são concessões. proposal.assign permite somente designação inicial de vendedor elegível; nenhuma transferência. Envio FAKE exige própria conversa aceita, revisão atual, cliente/equipe/carteira compatíveis, channel.read, conversation.read, message.read, message.send, attachment.create e attachment.read; canal pessoal requer grant específico. V7 consolidada em docs/qa/2026-12-04-proposal-definitive. Não semear grants, não habilitar gate operacional.

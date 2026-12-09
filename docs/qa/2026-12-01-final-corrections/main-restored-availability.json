@@ -1,0 +1,27 @@
+﻿{
+    "instance":  "main",
+    "tag":  "dddc4da21986",
+    "volume":  "crm-atlantic-demo-data-dddc4da21986",
+    "containerId":  "bd1883988ca03e05b2d66f6485fa786424f60257348d0f5fc6be6954dc18c993",
+    "sourceTag":  "9694b9d2202d",
+    "sourceSha256":  "2C3863E096015D1EF19CE781EE982A4C1DE1F5A79C5DC4DE374EBD4B789DE31D",
+    "loginHttp":  200,
+    "backendHealth":  "UP",
+    "dbHealth":  "healthy",
+    "autoRemove":  false,
+    "counts":  {
+                   "customers":  2,
+                   "leads":  1,
+                   "opportunities":  6,
+                   "tasks":  3,
+                   "commercial_visits":  2,
+                   "aftersales_cases":  2,
+                   "commercial_campaigns":  2,
+                   "internal_notices":  2,
+                   "audit_events":  72
+               },
+    "originalVolume":  "1a2786fa6a5312e81c2768b4734072cc09ead6ef157daccf19c03b3da5907e19",
+    "physicalClone":  "crm-atlantic-recovery-0270377b9ddf",
+    "qaVolume":  "crm-atlantic-demo-data-59935cf24ba9",
+    "verifiedAt":  "2026-12-01T08:18:32.0965396-03:00"
+}

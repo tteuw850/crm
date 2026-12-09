@@ -1,0 +1,21 @@
+﻿{
+    "instance":  "persistence-qa-v2",
+    "tag":  "59935cf24ba9",
+    "containerId":  "7834c4451bca51faed6ae721774118622f5335bbe8276d93c7f08d24bf05b14f",
+    "volume":  "crm-atlantic-demo-data-59935cf24ba9",
+    "taskId":  "f9869c4b-3843-4fab-8610-85ab546df2f0",
+    "opportunityId":  "017ad864-8ed3-4283-9c81-e4dce3192b18",
+    "customerId":  "a1099408-6a9a-491f-bff2-f0d3fddce77a",
+    "ownerId":  "c800247b-9c4e-4064-a698-41e60f0fa9cf",
+    "before":  {
+                   "customers":  2,
+                   "leads":  1,
+                   "opportunities":  7,
+                   "tasks":  4,
+                   "commercial_visits":  2,
+                   "aftersales_cases":  2,
+                   "commercial_campaigns":  2,
+                   "internal_notices":  2
+               },
+    "startedAt":  "2026-12-01T08:15:31.0665690-03:00"
+}

@@ -71,39 +71,48 @@ public final class ImportService {
     private String binding(Access a,String csv){return a.userId()+"|"+a.authzVersion()+"|"+a.role()+"|"+a.scope()+"|"+a.teamId()+"|"+hashBytes(csv.getBytes(java.nio.charset.StandardCharsets.UTF_8));}
     private record Ready(LeadRow row,String hash){}
     private record Plan(List<RowResult> results,List<Ready> ready,int duplicates,int blocked){}
-    private Plan plan(Access a,List<Parsed> parsed){
+    private Plan plan(Access a,List<Parsed> parsed,UUID owner){
         List<RowResult> results=new ArrayList<>();List<Ready> ready=new ArrayList<>();Map<String,String> seen=new HashMap<>();
         int duplicates=0,blocked=0;
         for(var p:parsed){
             if(p.error()!=null){results.add(new RowResult(p.row(),Status.INVALID,p.error()));blocked++;continue;}
             LeadRow row=p.data();if(!policy.originApproved(a.role(),row.origin())){results.add(new RowResult(p.row(),Status.POLICY_DENIED,"ORIGIN_NOT_APPROVED"));blocked++;continue;}
             String hash=hash(row);String old=seen.get(row.phone());
-            if(old==null){old=repo.priorHash(a,row.phone()).orElse(null);seen.put(row.phone(),old==null?hash:old);}
+            if(old==null){old=(owner==null?repo.priorHash(a,row.phone()):repo.portfolioHash(a,owner,row.phone())).orElse(null);
+                if(old==null&&owner!=null&&repo.existingPortfolioPhone(a,owner,row.phone()))old="existing-portfolio-conflict";
+                seen.put(row.phone(),old==null?hash:old);}
             if(old==null){ready.add(new Ready(row,hash));results.add(new RowResult(p.row(),Status.READY,null));}
             else if(old.equals(hash)){duplicates++;results.add(new RowResult(p.row(),Status.DUPLICATE,"EXACT_DUPLICATE"));}
             else{blocked++;results.add(new RowResult(p.row(),Status.CONFLICT,"PHONE_CONFLICT"));}
         }
         return new Plan(List.copyOf(results),List.copyOf(ready),duplicates,blocked);
     }
-    public Preview preview(String csv){
-        return run("POST /api/v1/lead-imports/preview",at->{Access a=access(at);authorize(a,false);var parsed=CsvParser.parse(csv);var p=plan(a,parsed);
-            String token=tokens.issue(binding(a,csv),hash(p.results()),clock.instant());
+    public Preview preview(String csv){return preview(csv,null);}
+    private Access target(Access a,UUID owner,boolean commit){
+        require(a,PREVIEW);require(a,CREATE);require(a,QUEUE);if(commit)require(a,COMMIT);
+        if(policy.requiresPortfolio()&&owner==null)throw bad();
+        Access dest=owner==null?a:repo.portfolio(a,owner);authorize(dest,commit);return dest;
+    }
+    public Preview preview(String csv,UUID owner){
+        return run("POST /api/v1/lead-imports/preview",at->{Access a=target(access(at),owner,false);var parsed=CsvParser.parse(csv);var p=plan(a,parsed,owner);
+            String token=tokens.issue(binding(a,csv)+"|"+owner,hash(p.results()),clock.instant());
             at.success(null);return new Preview(p.results(),p.ready().size(),p.duplicates(),p.blocked(),token);
         });
     }
-    public Receipt commit(String csv,String token,String key){
-        return run("POST /api/v1/lead-imports",at->{Access a=access(at);authorize(a,true);var parsed=CsvParser.parse(csv);String binding=binding(a,csv);
+    public Receipt commit(String csv,String token,String key){return commit(csv,token,key,null);}
+    public Receipt commit(String csv,String token,String key,UUID owner){
+        return run("POST /api/v1/lead-imports",at->{Access a=target(access(at),owner,true);var parsed=CsvParser.parse(csv);String binding=binding(a,csv)+"|"+owner;
             var claim=tokens.verify(binding,token);
             if(key==null||!key.matches("[!-~]{1,128}"))throw bad();
             // Recheck current per-row policy before replay, never return an old receipt after origin approval is withdrawn.
             for(var p:parsed)if(p.data()!=null&&!policy.originApproved(a.role(),p.data().origin()))throw forbidden();
             return receipts.execute(new Key(a.userId(),"POST","/api/v1/lead-imports",key),hash(List.of(binding,token)),clock.instant(),()->{
                 Instant now=clock.instant();if(now.getEpochSecond()>=claim.expires())throw conflict("PREVIEW_EXPIRED");
-                Plan p=plan(a,parsed);if(!hash(p.results()).equals(claim.plan()))throw conflict("PREVIEW_STALE");
+                Plan p=plan(a,parsed,owner);if(!hash(p.results()).equals(claim.plan()))throw conflict("PREVIEW_STALE");
                 if(p.blocked()>0)throw conflict("IMPORT_BLOCKED");
                 UUID batch=UUID.randomUUID();
                 for(Ready ready:p.ready()){
-                    UUID lead=repo.insert(a,ready.row(),ready.hash(),batch,now);
+                    UUID lead=owner==null?repo.insert(a,ready.row(),ready.hash(),batch,now):repo.insertPortfolio(a,owner,ready.row(),ready.hash(),batch,now);
                     audit.success(new Event(a.userId(),"POST /api/v1/lead-imports","LEAD",lead,"SUCCESS",null,at.correlation,now,Map.of()));
                 }
                 at.success(batch);return new Receipt(201,json.writeValueAsString(new Result(batch,p.ready().size(),p.duplicates())));

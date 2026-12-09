@@ -115,8 +115,8 @@ public final class TaskService {
             Actor a=actor(attempt);Scope read=require(a,Operation.READ),write=require(a,Operation.CREATE);
             Draft d=validate(input);String k=TaskModel.key(key);Instant now=now();
             // Do not resolve arbitrary assignee IDs before checking explicit assignment policy.
-            if(a.teamId()==null)throw forbidden();
-            UUID team=a.teamId();checkScope(a,read,d.assigneeId(),team);checkScope(a,write,d.assigneeId(),team);
+            if(a.teamId()==null&&write!=Scope.GLOBAL)throw forbidden();
+            UUID team=write==Scope.GLOBAL?repo.assigneeTeam(d.assigneeId()):a.teamId();checkScope(a,read,d.assigneeId(),team);checkScope(a,write,d.assigneeId(),team);
             checkAssignment(a,d,team);checkLink(a,d,team);
             Receipt r=receipts.execute(new Key(a.id(),"POST","/api/v1/tasks",k),hash(d),now,()->{
                 UUID id=repo.insert(d,team,now);

@@ -14,8 +14,16 @@ public final class JdbcChannelAccess implements ChannelAccess {
     }
     private final JdbcTemplate jdbc;
     private final ApprovedGrants grants;
+    private final boolean attendanceGlobal;
     public JdbcChannelAccess(JdbcTemplate jdbc, ApprovedGrants grants) {
-        this.jdbc=Objects.requireNonNull(jdbc); this.grants=Objects.requireNonNull(grants);
+        this(jdbc,grants,false);
+    }
+    private JdbcChannelAccess(JdbcTemplate jdbc,ApprovedGrants grants,boolean attendanceGlobal){
+        this.jdbc=Objects.requireNonNull(jdbc); this.grants=Objects.requireNonNull(grants); this.attendanceGlobal=attendanceGlobal;
+    }
+    /** Only for the approved attendance read projection; never a generic membership bypass. */
+    public static JdbcChannelAccess forAttendance(JdbcTemplate jdbc,ApprovedGrants grants){
+        return new JdbcChannelAccess(jdbc,grants,true);
     }
     private void requireTransaction() {
         if(!TransactionSynchronizationManager.isActualTransactionActive() ||
@@ -24,8 +32,10 @@ public final class JdbcChannelAccess implements ChannelAccess {
     }
     @Override public Scope lockAndResolve(Principal p) {
         requireTransaction();
+        if(p==null||p.userId()==null||p.authzVersion()<0)throw new IdentityException(401,"SESSION_REQUIRED");
         var masters=jdbc.queryForList("select id from roles where code='MASTER' and active=true for update",UUID.class);
         if(masters.size()!=1) throw new IdentityException(503,"IDENTITY_DEPENDENCY_UNAVAILABLE");
+        if(jdbc.queryForList("select id from users where id=? for update",UUID.class,p.userId()).size()!=1)throw new IdentityException(401,"SESSION_REQUIRED");
         var roles=jdbc.queryForList("""
             select r.id from users u join user_roles ur on ur.user_id=u.id and ur.revoked_at is null
             join roles r on r.id=ur.role_id and r.active
@@ -41,6 +51,10 @@ public final class JdbcChannelAccess implements ChannelAccess {
             select t.id from teams t join team_members m on m.team_id=t.id
             where t.active and m.user_id=? and m.left_at is null
             """,UUID.class,p.userId()));
+        if(attendanceGlobal && roles.getFirst().equals(masters.getFirst()) &&
+            caps.containsAll(Set.of("channel.read","conversation.read"))){
+            teams=Set.copyOf(jdbc.queryForList("select id from teams where active",UUID.class));
+        }
         Scope result=Objects.requireNonNull(grants.forPrincipal(p,caps,teams));
         if(!caps.containsAll(result.capabilities()) || !teams.containsAll(result.teamIds()))
             throw new IdentityException(503,"INVALID_CHANNEL_POLICY");
@@ -62,6 +76,6 @@ public final class JdbcChannelAccess implements ChannelAccess {
             select t.id from teams t join team_members m on m.team_id=t.id
             where t.active and m.user_id=? and m.left_at is null
             """,UUID.class,owner));
-        return active.containsAll(teams);
+        return active.size()==1&&teams.size()==1&&active.containsAll(teams);
     }
 }

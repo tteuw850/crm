@@ -1,4 +1,4 @@
-﻿import { AuthFailure, retryDeadline } from '../login/auth-client';
+import { AuthFailure, retryDeadline } from '../login/auth-client';
 export type Kind = 'PERSON' | 'COMPANY';
 export type Draft = { kind: Kind; name: string; email: string | null; phone: string | null; document: string | null; city: string | null; uf: string | null };
 export type Customer = Draft & { id: string; active: boolean; ownerUserId: string; teamId: string; version: number; createdAt: string; updatedAt: string; favorite: boolean };
@@ -64,7 +64,7 @@ export function createCustomerClient(fetcher:typeof fetch=fetch){
   return {
     list:async(f:Filters,signal?:AbortSignal)=>page(await request(root+query(f),'GET',200,undefined,undefined,signal),customer),
     get:async(id:string,signal?:AbortSignal)=>{const v=customer(await request(path(id),'GET',200,undefined,undefined,signal));if(v.id!==id)return bad();return v;},
-    create:async(d:Draft,key:string,signal?:AbortSignal)=>receipt(await request(root,'POST',201,d,key,signal)),
+    create:async(d:Draft&{ownerId?:string;teamId?:string},key:string,signal?:AbortSignal)=>receipt(await request(root,'POST',201,d,key,signal)),
     update:async(id:string,v:number,changes:Partial<Draft>,key:string,signal?:AbortSignal)=>{const r=receipt(await request(path(id),'PATCH',200,{...changes,expectedVersion:v},key,signal));if(r.id!==id)return bad();return r;},
     favorite:async(id:string,v:number,favorite:boolean,key:string,signal?:AbortSignal)=>{const raw=await request(path(id)+'/favorite','PUT',200,{expectedVersion:v,favorite},key,signal);const r=receipt(raw);if(r.id!==id||!object(raw)||raw.favorite!==favorite||r.version!==v)return bad();return {...r,favorite};},
     history:async(id:string,limit:number,cursor?:string,signal?:AbortSignal)=>page(await request(path(id)+'/history'+query({limit,cursor}),'GET',200,undefined,undefined,signal),history),

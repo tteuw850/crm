@@ -145,6 +145,53 @@ class AttachmentPostgresTest {
     void link(UUID conv,UUID a,UUID msg){
         new TransactionTemplate(tm).executeWithoutResult(t->service.linkToQueuedMessage(conv,a,msg,UUID.randomUUID()));
     }
+    @Test void approvedInboxAttachmentRequiresAcceptedAssignmentAndCurrentSpecificChannel(){
+        var own=create(C1,"approved-own");var privateFile=create(CP,"approved-private");
+        var sessions=new Sessions(){public Principal current(){return principal.get();}public void revokeAll(UUID u,String r,Instant n){throw new UnsupportedOperationException();}};
+        var audit=new Audit(){public void success(Event e){record(e);}public void deniedOrFailed(Event e){record(e);}};
+        var storage=new PrivateStorage(){public void put(UUID i,byte[] b){throw new AssertionError();}public Optional<byte[]> get(UUID i,long max){reads.incrementAndGet();return jdbc.query("select bytes from attachment_test_storage where id=? and octet_length(bytes)<=?",(r,n)->r.getBytes(1),i,max).stream().findFirst();}};
+        var grants=new java.util.concurrent.atomic.AtomicReference<Set<UUID>>(Set.of());
+        var facade=com.atlantic.crm.conversation.AttendanceReadServices.approved(jdbc,p->grants.get(),sessions,audit,new IdentityCursor(new byte[32]),storage,CLOCK,JSON,tm);
+        int before=reads.get();
+        jdbc.update("update conversations set state='WAITING' where id=?",C1);
+        status(403,()->facade.download(C1,own.id()));assertThat(reads.get()).isEqualTo(before);
+        jdbc.update("update conversations set state='IN_PROGRESS' where id=?",C1);
+        assertThat(facade.download(C1,own.id()).bytes()).containsExactly(png);
+        status(404,()->facade.download(CP,privateFile.id()));
+        grants.set(Set.of(PERSONAL));assertThat(facade.download(CP,privateFile.id()).bytes()).containsExactly(png);
+        grants.set(Set.of());status(404,()->facade.download(CP,privateFile.id()));
+        jdbc.update("update conversations set assignee_id=? where id=?",AGENT2,C1);
+        status(404,()->facade.download(C1,own.id()));
+        assertThat(reads.get()).isEqualTo(before+2);
+    }
+
+    @Test void composedReadOnlyDownloadChecksAllScopesAndSharedAudit(){
+        Attachment own=create(C1,"own-read");Attachment privateFile=create(CP,"personal-read");
+        UUID msg=id(100);message(msg,C1,OFFICIAL,E1,OWNER);link(C1,own.id(),msg);
+        Attachment unlinked=create(C1,"unlinked-read");
+        jdbc.execute("create table audit_events(id uuid primary key,actor_user_id uuid,actor_type text not null,action text not null,target_type text not null,target_id uuid,outcome text not null,reason_code text,correlation_id uuid not null,created_at timestamptz not null,metadata jsonb not null)");
+        var approval=new java.util.concurrent.atomic.AtomicReference<com.atlantic.crm.conversation.AttendanceReadAccess.Decision>();
+        var sessions=new Sessions(){public Principal current(){return principal.get();}public void revokeAll(UUID u,String r,Instant n){throw new UnsupportedOperationException();}};
+        var storage=new PrivateStorage(){public void put(UUID i,byte[] bytes){throw new AssertionError("read only");}public Optional<byte[]> get(UUID i,long max){reads.incrementAndGet();return jdbc.query("select bytes from attachment_test_storage where id=? and octet_length(bytes)<=?",(r,n)->r.getBytes(1),i,max).stream().findFirst();}};
+        var composed=new com.atlantic.crm.conversation.AttendanceReadServices(jdbc,p->Optional.ofNullable(approval.get()),sessions,new com.atlantic.crm.shared.JdbcIdentityAudit(jdbc,JSON),new IdentityCursor(new byte[32]),storage,CLOCK,JSON,tm);
+        Set<String> caps=Set.of("channel.read","channel.personal.access","conversation.read","message.read","attachment.read");
+        int before=reads.get();status(404,()->composed.download(C1,own.id()));assertThat(reads.get()).isEqualTo(before);
+        approval.set(new com.atlantic.crm.conversation.AttendanceReadAccess.Decision(new Principal(OWNER,0),A,ConversationPolicy.ReadScope.OWN,caps,Set.of()));
+        assertThat(composed.download(C1,own.id()).bytes()).containsExactly(png);
+        assertThat(composed.download(C1,unlinked.id()).bytes()).containsExactly(png);
+        status(404,()->composed.download(CP,privateFile.id()));status(404,()->composed.download(C1,privateFile.id()));
+        approval.set(new com.atlantic.crm.conversation.AttendanceReadAccess.Decision(new Principal(OWNER,0),A,ConversationPolicy.ReadScope.OWN,caps,Set.of(OWNER)));
+        assertThat(composed.download(CP,privateFile.id()).bytes()).containsExactly(png);
+        as(MANAGER);approval.set(new com.atlantic.crm.conversation.AttendanceReadAccess.Decision(new Principal(MANAGER,0),A,ConversationPolicy.ReadScope.TEAM,caps,Set.of()));
+        assertThat(composed.download(C1,own.id()).bytes()).containsExactly(png);
+        status(404,()->composed.download(C1,unlinked.id()));status(404,()->composed.download(CP,privateFile.id()));
+        as(OTHER);approval.set(new com.atlantic.crm.conversation.AttendanceReadAccess.Decision(new Principal(OTHER,0),B,ConversationPolicy.ReadScope.OWN,caps,Set.of()));
+        status(404,()->composed.download(C1,own.id()));
+        assertThat(reads.get()).isEqualTo(before+4);
+        assertThat(jdbc.queryForObject("select count(*) from audit_events where target_type='ATTACHMENT' and actor_type='HUMAN' and outcome='SUCCESS'",Integer.class)).isEqualTo(4);
+        assertThat(jdbc.queryForObject("select count(*) from audit_events where outcome='DENIED' and target_id is not null",Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("select count(*) from audit_events where metadata<>'{}'::jsonb",Integer.class)).isZero();
+    }
     @Test void uploadDownloadIdempotencyAndSafeMetadata(){
         Receipt first=upload(C1,"one","foto teste.png","image/png",png);
         assertThat(first.status()).isEqualTo(201);

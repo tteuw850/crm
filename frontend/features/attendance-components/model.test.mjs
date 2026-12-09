@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {filterRows,canShowContent,deadlineLabel} from './model.ts';
+const row={id:'c1',version:2,state:'WAITING',channelLabel:'Corporativo',teamLabel:'Equipe A',updatedAt:'2026-11-30T12:00:00Z',metadataOnly:true,customerLabel:'Cliente oculto'};
+const detail={conversationId:'c1',version:2,access:'CONTENT',messages:{status:'ready',data:{items:[],nextCursor:null}},customer:{status:'ready',data:null}};
+test('queue search never uses the customer label',()=>{assert.equal(filterRows([row],'ALL','','oculto').length,0);assert.equal(filterRows([row],'WAITING','Corporativo','equipe a').length,1)});
+test('state and channel filters operate on loaded metadata',()=>{assert.equal(filterRows([row],'CLOSED','','').length,0);assert.equal(filterRows([row],'ALL','Pessoal','').length,0)});
+test('metadata only blocks content despite detail payload',()=>assert.equal(canShowContent(row,detail),false));
+test('changed selection, changed version and revoked detail block stale content',()=>{const accepted={...row,metadataOnly:false};assert.equal(canShowContent(accepted,detail),true);assert.equal(canShowContent({...accepted,id:'c2'},detail),false);assert.equal(canShowContent({...accepted,version:3},detail),false);assert.equal(canShowContent(accepted,{...detail,access:'METADATA_ONLY'}),false)});
+test('missing or invalid deadline is not invented',()=>{assert.equal(deadlineLabel(null),'Prazo indisponível');assert.equal(deadlineLabel('invalid'),'Prazo indisponível');assert.notEqual(deadlineLabel('2026-11-30T12:00:00Z'),'Prazo indisponível')});

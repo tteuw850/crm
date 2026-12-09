@@ -1,0 +1,15 @@
+﻿{
+    "sha256":  "2E5193E778F8BC39C08484C30EEF1D561787C4F54085C6A711C816E6B08E264F",
+    "counts":  {
+                   "customers":  2,
+                   "leads":  1,
+                   "opportunities":  6,
+                   "tasks":  3,
+                   "commercial_visits":  2,
+                   "aftersales_cases":  2,
+                   "commercial_campaigns":  2,
+                   "internal_notices":  2,
+                   "audit_events":  52
+               },
+    "tag":  "6fbe7b9a0630"
+}

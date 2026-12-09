@@ -1,0 +1,7 @@
+✓ Running next.config.ts took 59ms
+PASS 1 anonymous customer gate
+PASS 2 Master real form creates customer for other team
+PASS 3 external destination sees own customer, no create
+PASS 4 internal other portfolio isolated
+PASS 5 supervisor other team isolated
+BROWSER RESOURCES RELEASED

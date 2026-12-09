@@ -105,10 +105,11 @@ public final class AfterSalesService {
             UUID owner=c.ownerId()==null?a.userId():c.ownerId(),responsible=c.responsibleId()==null?owner:c.responsibleId();
             if(a.scope()==Scope.OWN&&!owner.equals(a.userId()))throw forbidden();
             if(!owner.equals(a.userId())||!responsible.equals(a.userId()))require(a,ASSIGN);
-            destination(a,owner,a.teamId());destination(a,responsible,a.teamId());
-            if(!references(a,c.saleId(),c.customerId(),owner,a.teamId(),c.orderReference(),true))throw missing();
+            UUID team=a.scope()==Scope.GLOBAL?repo.destinationTeam(owner):a.teamId();
+            destination(a,owner,team);destination(a,responsible,team);
+            if(!references(a,c.saleId(),c.customerId(),owner,team,c.orderReference(),true))throw missing();
             Create normalized=new Create(c.saleId(),c.customerId(),owner,responsible,c.orderReference(),c.title());if(!policy.creationApproved(a.role(),normalized))throw forbidden();
-            Receipt r=execute(a,"POST","/api/v1/aftersales",key,normalized,()->{Instant now=clock.instant();UUID id=repo.insert(a,normalized,now);return finish(a,at,id,"CREATE",null,201,now);});
+            Receipt r=execute(a,"POST","/api/v1/aftersales",key,normalized,()->{Instant now=clock.instant();UUID id=repo.insert(new Access(a.userId(),a.authzVersion(),a.role(),a.scope(),team,a.capabilities()),normalized,now);return finish(a,at,id,"CREATE",null,201,now);});
             visible(a,UUID.fromString(json.readTree(r.json()).get("id").asText()),true);return r;
         });
     }
@@ -121,7 +122,7 @@ public final class AfterSalesService {
     public Receipt state(UUID id,ChangeState input,String key){
         return run("PUT /api/v1/aftersales/{id}/state",at->{Access a=access(at);View v=visible(a,id,true);require(a,STATE);ChangeState c=AfterSalesInput.change(input);
             if(!policy.transitionApproved(a.role(),v,c.toState()))throw forbidden();
-            return execute(a,"PUT","/api/v1/aftersales/"+id+"/state",key,c,()->{version(v,c.expectedVersion());if(v.state()!=c.fromState())throw conflict("STATE_CONFLICT");Instant now=clock.instant();repo.state(v,c.toState(),now);return finish(a,at,id,"STATE",v.state(),200,now);});
+            return execute(a,"PUT","/api/v1/aftersales/"+id+"/state",key,c,()->{version(v,c.expectedVersion());if(v.state()!=c.fromState()||!policy.transitionEffectApproved(a.role(),v,c.toState()))throw conflict("STATE_CONFLICT");Instant now=clock.instant();repo.state(v,c.toState(),now);return finish(a,at,id,"STATE",v.state(),200,now);});
         });
     }
     public Receipt assign(UUID id,Assign input,String key){

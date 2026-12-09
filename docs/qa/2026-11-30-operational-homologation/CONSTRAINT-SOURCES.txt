@@ -1,0 +1,458 @@
+﻿backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:38 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:39 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:40 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:41 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:42 create table seller_profiles(id uuid primary key,user_id uuid unique not null references users(id),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:44 create table leads(id uuid primary key,name varchar(120) not null,phone varchar(16) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:46 assignee_id uuid references users(id),team_id uuid not null references teams(id),customer_id uuid references customers(id),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:49 create index ix_lead_scope on leads(team_id,assignee_id,state,id);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:50 create table synthetic_sales(id uuid primary key,customer_id uuid not null references customers(id),owner_id uuid not null references users(id),team_id uuid not null references teams(id),order_reference varchar(120),confirmed boolean not null);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:51 create table aftersales_cases(id uuid primary key,sale_id uuid not null,customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:52 owner_id uuid not null references users(id),team_id uuid not null references teams(id),responsible_id uuid not null references users(id),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:56 create index ix_aftersales_scope on aftersales_cases(team_id,owner_id,state,responsible_id,id);
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:57 create table aftersales_history(id uuid primary key,case_id uuid not null references aftersales_cases(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:58 action text not null,from_state text,to_state text not null,responsible_id uuid not null references users(id),tracking_status varchar(64),
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:59 actor_id uuid not null references users(id),occurred_at timestamptz not null,unique(case_id,version));
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:60 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:62 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\aftersales\AfterSalesTestDatabase.java:64 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:7 create table users(id uuid primary key,status text not null,authz_version bigint not null,password_hash text);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:8 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:9 create table user_roles(user_id uuid references users,role_id uuid references roles,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:10 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:11 create table role_permissions(role_id uuid references roles,permission_id uuid references permissions,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:12 create table teams(id uuid primary key,active boolean not null);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:13 create table team_members(team_id uuid references teams,user_id uuid references users,left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:14 create table seller_profiles(user_id uuid references users,active boolean not null);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:15 create table channels(id uuid primary key,kind text not null,mode text not null,owner_user_id uuid references users,state text not null default 'ENABLED');
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:16 create table channel_teams(channel_id uuid references channels,team_id uuid references teams,primary key(channel_id,team_id));
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:17 create table conversations(id uuid primary key,channel_id uuid not null references channels,channel_identity_id uuid not null,
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:18 contact_id uuid,lead_id uuid,team_id uuid not null references teams,assignee_id uuid references users,state text not null,
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:21 unique(id,channel_id));
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:22 create table messages(id uuid primary key,conversation_id uuid not null,channel_id uuid not null,episode_id uuid not null,
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:23 direction text not null,actor_type text not null,actor_id uuid,status text not null,unique(id,conversation_id,channel_id),
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:24 foreign key(conversation_id,channel_id) references conversations(id,channel_id));
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:25 create table attachments(id uuid primary key,conversation_id uuid not null,channel_id uuid not null,message_id uuid,
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:26 creator_id uuid not null references users,mime_type text not null,size_bytes bigint not null check(size_bytes>0),
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:28 created_at timestamptz not null,foreign key(conversation_id,channel_id) references conversations(id,channel_id),
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:29 foreign key(message_id,conversation_id,channel_id) references messages(id,conversation_id,channel_id),
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:31 create table attachment_test_storage(id uuid primary key references attachments,bytes bytea not null);
+backend\src\test\java\com\atlantic\crm\attachment\AttachmentTestSchema.java:33 status integer,body text,primary key(principal_id,method,route,idem_key));
+backend\src\test\java\com\atlantic\crm\auth\AuthPostgresFixture.java:44 create unique index a104_test_one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\auth\AuthPostgresFixture.java:45 alter table sessions add foreign key(user_id) references users(id);
+backend\src\test\java\com\atlantic\crm\auth\AuthPostgresFixture.java:47 create table audit_events(id uuid primary key, actor_id uuid, action text not null, target_id uuid, outcome text not null,
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:38 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:39 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:40 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:41 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:42 create table seller_profiles(id uuid primary key,user_id uuid unique not null references users(id),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:44 create table leads(id uuid primary key,name varchar(120) not null,phone varchar(16) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:46 assignee_id uuid references users(id),team_id uuid not null references teams(id),customer_id uuid references customers(id),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:49 create index ix_lead_scope on leads(team_id,assignee_id,state,id);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:50 create table opportunities(id uuid primary key,title varchar(120) not null,stage varchar(64) not null,
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:51 outcome varchar(10) not null,loss_reason varchar(64),assignee_id uuid not null references users(id),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:52 team_id uuid not null references teams(id),customer_id uuid references customers(id),lead_id uuid references leads(id),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:59 create index ix_opportunity_scope on opportunities(team_id,assignee_id,outcome,stage,id);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:60 create table opportunity_stage_history(id uuid primary key,opportunity_id uuid not null references opportunities(id),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:62 loss_reason varchar(64),actor_id uuid not null references users(id),occurred_at timestamptz not null,unique(opportunity_id,version));
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:63 create table campaigns(id uuid primary key,name varchar(120) not null,channel varchar(64) not null,status varchar(64) not null,
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:64 starts_on date not null,ends_on date not null,assignee_id uuid not null references users(id),team_id uuid not null references teams(id),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:66 create index ix_campaign_scope on campaigns(team_id,assignee_id,status,channel,id);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:67 create table campaign_leads(id uuid primary key,campaign_id uuid not null references campaigns(id),lead_id uuid not null references leads(id),
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:68 origin varchar(120) not null,attributed_at timestamptz not null,attributed_by uuid not null references users(id),unique(campaign_id,lead_id));
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:69 create index ix_campaign_lead_cursor on campaign_leads(campaign_id,id);
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:70 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:72 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\campaign\CampaignTestDatabase.java:74 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:53 create table users(id uuid primary key,status text not null,authz_version bigint not null,password_hash text);
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:54 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:55 create table user_roles(user_id uuid references users,role_id uuid references roles,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:56 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:57 create table role_permissions(role_id uuid references roles,permission_id uuid references permissions,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:58 create table teams(id uuid primary key,active boolean not null);
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:59 create table team_members(team_id uuid references teams,user_id uuid references users,left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:60 create table seller_profiles(user_id uuid references users,active boolean not null);
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:61 create table channels(id uuid primary key,kind text not null,label varchar(120) not null,mode text not null,
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:62 state text not null,owner_user_id uuid references users,version bigint not null,
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:67 create table channel_teams(channel_id uuid references channels,team_id uuid references teams,primary key(channel_id,team_id));
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:68 create table channel_identities(id uuid primary key,channel_id uuid references channels,external_identity_ref text not null,
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:69 contact_id uuid,normalized_phone text,display_name text,unique(channel_id,external_identity_ref));
+backend\src\test\java\com\atlantic\crm\channel\ChannelPostgresTest.java:71 primary key(principal_id,method,route,idem_key));
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:49 alter table customers add column owner_user_id uuid references users;
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:51 id uuid primary key,conversation_id uuid not null references conversations,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:52 episode_id uuid not null references conversation_episodes,channel_id uuid not null references channels,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:53 sequence bigint not null,direction text not null,actor_type text not null,actor_id uuid references users,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:55 unique(conversation_id,sequence)
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:60 .replace("references routing_test_conversations(id,episode_id,team_id)","references conversation_episodes(conversation_id,id)")
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:61 .replace("foreign key(conversation_id,episode_id,team_id) references conversation_episodes","foreign key(conversation_id,episode_id) references conversation_episodes")
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:62 .replace("references routing_test_sellers(id)","references users(id)");
+backend\src\test\java\com\atlantic\crm\conversation\ConversationRoutingDomainPostgresTest.java:137 j.execute("create table if not exists routing_calendar_settings(singleton boolean primary key,version bigint not null,holidays text not null); truncate routing_calendar_settings; insert into routing_calendar_settings values(true,0,'')");
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:9 create table users(id uuid primary key,status text not null,authz_version bigint not null,password_hash text);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:10 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:11 create table user_roles(user_id uuid references users,role_id uuid references roles,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:12 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:13 create table role_permissions(role_id uuid references roles,permission_id uuid references permissions,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:14 create table teams(id uuid primary key,active boolean not null);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:15 create table team_members(team_id uuid references teams,user_id uuid references users,left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:16 create table seller_profiles(user_id uuid references users,active boolean not null);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:17 create table channels(id uuid primary key,kind text not null,mode text not null,owner_user_id uuid references users);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:18 create table channel_teams(channel_id uuid references channels,team_id uuid references teams,primary key(channel_id,team_id));
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:19 create table customers(id uuid primary key,team_id uuid references teams,active boolean not null);
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:20 create table channel_identities(id uuid primary key,channel_id uuid references channels,contact_id uuid,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:21 external_identity_ref text not null,unique(channel_id,id),unique(channel_id,external_identity_ref));
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:22 create table conversations(id uuid primary key,channel_id uuid not null references channels,channel_identity_id uuid not null,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:23 contact_id uuid references customers,lead_id uuid,team_id uuid not null references teams,assignee_id uuid references users,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:27 foreign key(channel_id,channel_identity_id) references channel_identities(channel_id,id),
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:30 create unique index active_identity on conversations(channel_id,channel_identity_id) where state<>'CLOSED';
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:31 create table conversation_episodes(id uuid primary key,conversation_id uuid not null references conversations,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:33 first_human_response_at timestamptz,waiting_since timestamptz,unique(conversation_id,id));
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:34 alter table conversations add constraint current_episode foreign key(id,episode_id)
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:35 references conversation_episodes(conversation_id,id) deferrable initially deferred;
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:36 create table conversation_events(id uuid primary key,conversation_id uuid not null references conversations,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:37 episode_id uuid not null references conversation_episodes,event_type text not null,aggregate_version bigint not null,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:38 channel_id uuid not null references channels,actor_id uuid not null references users,correlation_id uuid not null,
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:39 occurred_at timestamptz not null,previous_state text,next_state text not null,unique(conversation_id,aggregate_version));
+backend\src\test\java\com\atlantic\crm\conversation\ConversationTestSchema.java:41 status integer,body text,primary key(principal_id,method,route,idem_key));
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:38 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:39 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:40 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:41 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:42 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:44 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\customer\CustomerTestDatabase.java:46 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:38 create table equipment(id uuid primary key, customer_id uuid not null references customers(id), model varchar(120) not null, serial varchar(128), created_at timestamptz not null, check(length(trim(model))>0), check(serial is null or length(trim(serial))>0));
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:39 create index ix_equipment_customer on equipment(customer_id,id);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:40 create index ix_equipment_serial on equipment(serial,id);
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:41 create table equipment_receipts(principal_id uuid not null references users(id), idem_key varchar(128) not null, request_hash varchar(64) not null, equipment_id uuid references equipment(id), primary key(principal_id,idem_key));
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:42 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:43 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:44 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:45 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:46 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:48 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\equipment\EquipmentTestDatabase.java:50 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:24 create table users(id uuid primary key,name varchar(120) not null,email varchar(254) not null,
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:31 create table roles(id uuid primary key,code varchar(255) unique not null,name varchar(255) not null,
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:33 create table permissions(id uuid primary key,code varchar(255) unique not null,description varchar(255) not null);
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:34 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:35 granted_at timestamptz not null,revoked_at timestamptz,granted_by uuid references users(id),revoked_by uuid references users(id));
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:36 create unique index one_active_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:37 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:39 create unique index one_active_permission on role_permissions(role_id,permission_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:40 create table teams(id uuid primary key,name varchar(120) not null,active boolean not null,version bigint not null,
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:42 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:43 joined_at timestamptz not null,left_at timestamptz,joined_by uuid references users(id));
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:44 create unique index one_active_membership on team_members(team_id,user_id) where left_at is null;
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:45 create table seller_profiles(id uuid primary key,user_id uuid unique not null references users(id),type varchar(50) not null,
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:48 create table sessions(id uuid primary key,user_id uuid not null references users(id),authz_version bigint not null,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:49 create table audit_events(id uuid primary key,actor_user_id uuid,action varchar(255) not null,target_type varchar(50) not null,
+backend\src\test\java\com\atlantic\crm\identity\IdentityTestDatabase.java:53 primary key(principal_id,method,route,idem_key));
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:38 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:39 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:40 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:41 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:42 create table seller_profiles(id uuid primary key,user_id uuid unique not null references users(id),
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:44 create table leads(id uuid primary key,name varchar(120) not null,phone varchar(16) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:46 assignee_id uuid references users(id),team_id uuid not null references teams(id),customer_id uuid references customers(id),
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:49 create index ix_lead_scope on leads(team_id,assignee_id,state,id);
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:50 create table importcsv_rows(team_id uuid not null references teams(id),principal_id uuid not null references users(id),
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:51 phone varchar(16) not null,row_hash char(64) not null,lead_id uuid not null unique references leads(id),
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:52 batch_id uuid not null,created_at timestamptz not null,primary key(team_id,principal_id,phone));
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:53 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:55 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\importcsv\ImportTestDatabase.java:57 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:38 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:39 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:40 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:41 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:42 create table seller_profiles(id uuid primary key,user_id uuid unique not null references users(id),
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:44 create table leads(id uuid primary key,name varchar(120) not null,phone varchar(16) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:46 assignee_id uuid references users(id),team_id uuid not null references teams(id),customer_id uuid references customers(id),
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:49 create index ix_lead_scope on leads(team_id,assignee_id,state,id);
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:50 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:52 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\lead\LeadTestDatabase.java:54 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:7 create table users(id uuid primary key,status text not null,authz_version bigint not null,password_hash text);
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:8 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:9 create table user_roles(user_id uuid references users,role_id uuid references roles,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:10 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:11 create table role_permissions(role_id uuid references roles,permission_id uuid references permissions,revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:12 create table teams(id uuid primary key,active boolean not null);
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:13 create table team_members(team_id uuid references teams,user_id uuid references users,left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:14 create table seller_profiles(user_id uuid references users,active boolean not null);
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:15 create table channels(id uuid primary key,kind text not null,mode text not null,owner_user_id uuid references users,state text not null default 'ENABLED');
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:16 create table channel_teams(channel_id uuid references channels,team_id uuid references teams,primary key(channel_id,team_id));
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:17 create table channel_identities(id uuid primary key,channel_id uuid references channels,contact_id uuid,external_identity_ref text not null,
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:18 unique(channel_id,id),unique(channel_id,external_identity_ref));
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:19 create table conversations(id uuid primary key,channel_id uuid not null references channels,channel_identity_id uuid not null,
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:20 contact_id uuid,lead_id uuid,team_id uuid not null references teams,assignee_id uuid references users,state text not null,
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:23 unique(id,channel_id),foreign key(channel_id,channel_identity_id) references channel_identities(channel_id,id));
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:24 create table conversation_episodes(id uuid primary key,conversation_id uuid not null references conversations,unique(conversation_id,id));
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:27 create table messages(id uuid primary key,conversation_id uuid not null,episode_id uuid not null,channel_id uuid not null,
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:31 delivery_updated_at timestamptz,failure_code text,unique(conversation_id,sequence),unique(channel_id,id),
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:32 unique(channel_id,provider_message_id,direction),
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:33 foreign key(conversation_id,channel_id) references conversations(id,channel_id),
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:34 foreign key(conversation_id,episode_id) references conversation_episodes(conversation_id,id),
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:42 primary key(channel_id,source_event_id),foreign key(channel_id,message_id) references messages(channel_id,id));
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:43 create table message_events(id uuid primary key,message_id uuid not null references messages,conversation_id uuid not null,
+backend\src\test\java\com\atlantic\crm\message\MessageTestSchema.java:46 create table message_test_effects(message_id uuid not null references messages,kind text not null);
+backend\src\test\java\com\atlantic\crm\notice\NoticePostgresTest.java:39 id uuid primary key, actor_id uuid not null, command_id uuid not null,
+backend\src\test\java\com\atlantic\crm\notice\NoticePostgresTest.java:42 unique(actor_id,command_id),check(valid_until>valid_from)
+backend\src\test\java\com\atlantic\crm\notice\NoticePostgresTest.java:45 notice_id uuid not null references internal_notices(id),team_id uuid not null,
+backend\src\test\java\com\atlantic\crm\notice\NoticePostgresTest.java:46 primary key(notice_id,team_id)
+backend\src\test\java\com\atlantic\crm\notice\NoticePostgresTest.java:48 create index ix_notice_team on internal_notice_teams(team_id,notice_id);
+backend\src\test\java\com\atlantic\crm\notice\NoticePostgresTest.java:49 create index ix_notice_validity on internal_notices(valid_from,valid_until,id);
+backend\src\test\java\com\atlantic\crm\notice\NoticePostgresTest.java:50 create table notice_test_audit(id uuid primary key, actor_id uuid,target_id uuid,outcome text not null);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:38 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:39 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:40 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:41 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:42 create table seller_profiles(id uuid primary key,user_id uuid unique not null references users(id),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:44 create table leads(id uuid primary key,name varchar(120) not null,phone varchar(16) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:46 assignee_id uuid references users(id),team_id uuid not null references teams(id),customer_id uuid references customers(id),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:49 create index ix_lead_scope on leads(team_id,assignee_id,state,id);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:50 create table opportunities(id uuid primary key,title varchar(120) not null,stage varchar(64) not null,
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:51 outcome varchar(10) not null,loss_reason varchar(64),assignee_id uuid not null references users(id),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:52 team_id uuid not null references teams(id),customer_id uuid references customers(id),lead_id uuid references leads(id),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:59 create index ix_opportunity_scope on opportunities(team_id,assignee_id,outcome,stage,id);
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:60 create table opportunity_stage_history(id uuid primary key,opportunity_id uuid not null references opportunities(id),
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:62 loss_reason varchar(64),actor_id uuid not null references users(id),occurred_at timestamptz not null,unique(opportunity_id,version));
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:63 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:65 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\opportunity\OpportunityTestDatabase.java:67 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:38 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:39 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:40 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:41 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:42 create table seller_profiles(id uuid primary key,user_id uuid unique not null references users(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:44 create table leads(id uuid primary key,name varchar(120) not null,phone varchar(16) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:46 assignee_id uuid references users(id),team_id uuid not null references teams(id),customer_id uuid references customers(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:49 create index ix_lead_scope on leads(team_id,assignee_id,state,id);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:50 create table opportunities(id uuid primary key,title varchar(120) not null,stage varchar(64) not null,
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:51 outcome varchar(10) not null,loss_reason varchar(64),assignee_id uuid not null references users(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:52 team_id uuid not null references teams(id),customer_id uuid references customers(id),lead_id uuid references leads(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:59 create index ix_opportunity_scope on opportunities(team_id,assignee_id,outcome,stage,id);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:60 create table opportunity_stage_history(id uuid primary key,opportunity_id uuid not null references opportunities(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:62 loss_reason varchar(64),actor_id uuid not null references users(id),occurred_at timestamptz not null,unique(opportunity_id,version));
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:63 create table proposals(id uuid primary key,assignee_id uuid not null references users(id),team_id uuid not null references teams(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:64 customer_id uuid references customers(id),opportunity_id uuid references opportunities(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:67 sent_revision integer,sent_at timestamptz,accepted_revision integer,accepted_at timestamptz,accepted_by uuid references users(id),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:73 create index ix_proposal_scope on proposals(team_id,assignee_id,state,id);
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:74 create table proposal_revisions(proposal_id uuid not null references proposals(id),revision integer not null check(revision>=1),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:78 created_by uuid not null references users(id),primary key(proposal_id,revision));
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:79 alter table proposals add foreign key(id,revision) references proposal_revisions(proposal_id,revision) deferrable initially deferred;
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:83 primary key(proposal_id,revision,position),foreign key(proposal_id,revision) references proposal_revisions(proposal_id,revision));
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:84 create table proposal_history(id uuid primary key,proposal_id uuid not null references proposals(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:86 actor_id uuid not null references users(id),occurred_at timestamptz not null,unique(proposal_id,version),
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:87 foreign key(proposal_id,revision) references proposal_revisions(proposal_id,revision));
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:88 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:90 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\proposal\ProposalTestDatabase.java:92 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\routing\RoutingCoordinatorPostgresTest.java:132 @Test void concurrentInitialAssignmentIsUnique()throws Exception{
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:11 create table users(id uuid primary key,name varchar(120) not null,email varchar(254) not null,
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:14 create table roles(id uuid primary key,code varchar(255) unique not null,name varchar(255) not null,
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:16 create table permissions(id uuid primary key,code varchar(255) unique not null,description varchar(255) not null);
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:17 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:18 granted_at timestamptz not null,revoked_at timestamptz,granted_by uuid references users(id),revoked_by uuid references users(id));
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:19 create unique index one_active_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:20 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:22 create unique index one_active_permission on role_permissions(role_id,permission_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:23 create table teams(id uuid primary key,name varchar(120) not null,active boolean not null,version bigint not null,
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:25 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:26 joined_at timestamptz not null,left_at timestamptz,joined_by uuid references users(id));
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:27 create unique index one_active_membership on team_members(team_id,user_id) where left_at is null;
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:28 create table seller_profiles(id uuid primary key,user_id uuid unique not null references users(id),type varchar(50) not null,
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:31 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:36 create table audit_events(id uuid primary key,actor_user_id uuid,actor_type varchar(50) not null,action varchar(255) not null,
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:39 create table idempotency_records(principal_id uuid not null references users(id),method varchar(20) not null,
+backend\src\test\java\com\atlantic\crm\security\A108TestSchema.java:42 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\java\com\atlantic\crm\security\CommercialBrowserIT.java:19 create table customer_favorites(user_id uuid not null,customer_id uuid not null,created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:48 create table customers(id uuid primary key,owner_user_id uuid not null references users,team_id uuid not null references teams,active boolean not null,phone varchar(16),name varchar(120) not null default 'Synthetic');
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:49 create table synthetic_confirmed_sales(id uuid primary key,customer_id uuid not null references customers,owner_id uuid not null references users,team_id uuid not null references teams,confirmed boolean not null,order_reference varchar(120));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:50 create table aftersales_cases(id uuid primary key,sale_id uuid not null references synthetic_confirmed_sales,customer_id uuid not null references customers,owner_id uuid not null references users,team_id uuid not null references teams,responsible_id uuid not null references users,order_reference varchar(120),title varchar(120) not null,state text not null check(state in ('PENDING','IN_PROGRESS','COMPLETED')),carrier varchar(120),tracking_code varchar(120),tracking_status varchar(64),version bigint not null check(version>=0),created_at timestamptz not null,updated_at timestamptz not null,check(order_reference is not null or (carrier is null and tracking_code is null and tracking_status is null)));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:51 create table aftersales_history(id uuid primary key,case_id uuid not null references aftersales_cases,version bigint not null,action text not null,from_state text,to_state text not null,responsible_id uuid not null references users,tracking_status varchar(64),actor_id uuid not null references users,occurred_at timestamptz not null,unique(case_id,version));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:52 create table routing_calendar_settings(singleton boolean primary key check(singleton),version bigint not null check(version>=0),holidays text not null);
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:53 create table routing_cycles(conversation_id uuid not null,episode_id uuid not null,team_id uuid not null references teams,state text not null,next_check_at timestamptz,primary key(conversation_id,episode_id),unique(conversation_id,episode_id,team_id));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:54 create table routing_alerts(conversation_id uuid not null,episode_id uuid not null,team_id uuid not null,created_at timestamptz not null,primary key(conversation_id,episode_id),foreign key(conversation_id,episode_id,team_id) references routing_cycles(conversation_id,episode_id,team_id));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:56 create table commercial_visits(id uuid primary key,customer_id uuid not null references customers,assignee_id uuid not null references users,team_id uuid not null references teams,starts_at timestamptz not null,ends_at timestamptz not null,duration_minutes integer not null check(duration_minutes between 1 and 1440),notes varchar(4000),state text not null check(state in ('SCHEDULED','COMPLETED','CANCELLED','NO_SHOW')),version bigint not null check(version>=0),created_at timestamptz not null,updated_at timestamptz not null,check(ends_at=starts_at+duration_minutes*interval '1 minute'),exclude using gist(assignee_id with =,tstzrange(starts_at,ends_at,'[)') with &&) where(state='SCHEDULED'));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:57 create table commercial_visit_history(id uuid primary key,visit_id uuid not null references commercial_visits,version bigint not null,action text not null,old_start timestamptz,new_start timestamptz not null,old_duration integer,new_duration integer not null,old_state text,new_state text not null,actor_id uuid not null references users,occurred_at timestamptz not null,unique(visit_id,version));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:58 create table internal_notices(id uuid primary key,actor_id uuid not null references users,command_id uuid not null,title text not null,content text not null,audience text not null check(audience in ('GLOBAL','TEAMS')),valid_from timestamptz not null,valid_until timestamptz not null,created_at timestamptz not null,unique(actor_id,command_id),check(valid_until>valid_from));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:59 create table internal_notice_teams(notice_id uuid not null references internal_notices,team_id uuid not null references teams,primary key(notice_id,team_id));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:60 create table leads(id uuid primary key,team_id uuid not null references teams,assignee_id uuid references users,customer_id uuid references customers,name varchar(120) not null,phone varchar(16) not null,email varchar(254),interest varchar(120),origin varchar(120),state text not null check(state in ('WAITING','IN_PROGRESS','FINISHED')),version bigint not null,created_at timestamptz not null,updated_at timestamptz not null);
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:61 create table importcsv_portfolio_rows(team_id uuid not null references teams,owner_user_id uuid not null references users,principal_id uuid not null references users,phone varchar(16) not null,row_hash char(64) not null,lead_id uuid not null unique references leads,batch_id uuid not null,created_at timestamptz not null,primary key(team_id,owner_user_id,phone));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:62 create table opportunities(id uuid primary key,title varchar(120) not null,stage varchar(64) not null check(stage in ('QUALIFICATION','NEEDS_ASSESSMENT','PROPOSAL_SENT','NEGOTIATION')),outcome text not null,loss_reason varchar(64),assignee_id uuid not null references users,team_id uuid not null references teams,customer_id uuid references customers,lead_id uuid references leads,estimated_value numeric(18,2),expected_close_date date,next_action varchar(240),next_action_date date,version bigint not null check(version>=0),created_at timestamptz not null,updated_at timestamptz not null,closed_at timestamptz,
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:64 create table opportunity_stage_history(id uuid primary key,opportunity_id uuid not null references opportunities,version bigint not null,from_stage varchar(64),to_stage varchar(64) not null,from_outcome text,to_outcome text not null,loss_reason varchar(64),actor_id uuid not null references users,occurred_at timestamptz not null,unique(opportunity_id,version));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:65 create table commercial_campaigns(id uuid primary key,title varchar(120) not null,description varchar(4000),starts_on date not null,ends_on date not null,audience text not null check(audience in ('GLOBAL','TEAMS')),version bigint not null check(version>=0),created_by uuid not null references users,created_at timestamptz not null,updated_at timestamptz not null,check(ends_on>=starts_on));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:66 create table commercial_campaign_teams(campaign_id uuid not null references commercial_campaigns,team_id uuid not null references teams,primary key(campaign_id,team_id));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:67 create table commercial_campaign_opportunities(campaign_id uuid not null references commercial_campaigns,opportunity_id uuid not null references opportunities,actor_id uuid not null references users,linked_at timestamptz not null,primary key(campaign_id,opportunity_id));
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:68 create table tasks(id uuid primary key,title varchar(120) not null,description varchar(4000),assignee_id uuid not null references users,team_id uuid not null references teams,priority text not null check(priority in ('NORMAL','URGENT')),due_at timestamptz not null,status text not null check(status in ('OPEN','COMPLETED','CANCELLED')),customer_id uuid references customers,version bigint not null check(version>=0),created_at timestamptz not null,updated_at timestamptz not null);
+backend\src\test\java\com\atlantic\crm\security\CommercialHttpPostgresTest.java:69 create table task_history(id uuid primary key,task_id uuid not null references tasks,version bigint not null,changed_fields text not null,actor_id uuid not null references users,occurred_at timestamptz not null,action text not null,unique(task_id,version));
+backend\src\test\java\com\atlantic\crm\security\LocalCommercialDemo.java:60 create table customer_favorites(user_id uuid not null,customer_id uuid not null,created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:16 create table users(id uuid primary key,name text not null,email text not null,email_normalized text unique not null,
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:18 create table roles(id uuid primary key,code text unique not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:19 create table permissions(id uuid primary key,code text unique not null);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:20 create table user_roles(id uuid primary key,user_id uuid not null references users(id),role_id uuid not null references roles(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:21 create unique index one_role on user_roles(user_id) where revoked_at is null;
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:22 create table role_permissions(id uuid primary key,role_id uuid not null references roles(id),permission_id uuid not null references permissions(id),revoked_at timestamptz);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:23 create table teams(id uuid primary key,name text not null,active boolean not null);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:24 create table team_members(id uuid primary key,team_id uuid not null references teams(id),user_id uuid not null references users(id),left_at timestamptz);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:25 create table sessions(id uuid primary key,user_id uuid not null references users(id),token_hash bytea unique not null,
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:29 create table customers(id uuid primary key,kind varchar(20) not null,name varchar(120) not null,email varchar(254),
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:31 owner_user_id uuid not null references users(id),team_id uuid not null references teams(id),version bigint not null check(version>=0),
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:34 create unique index uq_customer_email on customers(team_id,owner_user_id,email) where active and email is not null;
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:35 create unique index uq_customer_phone on customers(team_id,owner_user_id,phone) where active and phone is not null;
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:36 create unique index uq_customer_document on customers(team_id,owner_user_id,document) where active and document is not null;
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:37 create index ix_customer_scope on customers(team_id,owner_user_id,active,id);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:38 create table customer_favorites(user_id uuid not null references users(id),customer_id uuid not null references customers(id),
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:39 created_at timestamptz not null,primary key(user_id,customer_id));
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:40 create table customer_history(id uuid primary key,customer_id uuid not null references customers(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:41 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,action text not null,unique(customer_id,version));
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:42 create table tasks(id uuid primary key,title varchar(120) not null,description varchar(4000),
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:43 assignee_id uuid not null references users(id),team_id uuid not null references teams(id),
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:45 status text not null check(status in ('OPEN','COMPLETED','CANCELLED')),customer_id uuid references customers(id),
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:47 create index ix_task_scope on tasks(team_id,assignee_id,id);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:48 create index ix_task_due on tasks(team_id,status,due_at);
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:49 create table task_history(id uuid primary key,task_id uuid not null references tasks(id),version bigint not null,
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:50 changed_fields text not null,actor_id uuid not null references users(id),occurred_at timestamptz not null,
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:51 action text not null,unique(task_id,version));
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:52 create table audit_events(id uuid primary key,actor_user_id uuid,action text not null,target_type text not null,target_id uuid,
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:54 create table idempotency_records(principal_id uuid not null references users(id),method text not null,canonical_route text not null,
+backend\src\test\java\com\atlantic\crm\task\TaskTestDatabase.java:56 primary key(principal_id,method,canonical_route,idem_key));
+backend\src\test\resources\routing\routing-test-schema.sql:2 id uuid primary key, episode_id uuid not null unique, team_id uuid not null,
+backend\src\test\resources\routing\routing-test-schema.sql:7 unique(id,episode_id,team_id)
+backend\src\test\resources\routing\routing-test-schema.sql:10 id uuid primary key, team_id uuid not null, status text not null,
+backend\src\test\resources\routing\routing-test-schema.sql:14 id uuid primary key, conversation_id uuid not null references routing_test_conversations(id),
+backend\src\test\resources\routing\routing-test-schema.sql:16 unique(conversation_id,version)
+backend\src\test\resources\routing\routing-test-schema.sql:19 team_id uuid primary key, last_seller_id uuid
+backend\src\test\resources\routing\routing-test-schema.sql:26 primary key(conversation_id,episode_id), unique(conversation_id,episode_id,team_id),
+backend\src\test\resources\routing\routing-test-schema.sql:27 foreign key(conversation_id,episode_id,team_id) references routing_test_conversations(id,episode_id,team_id),
+backend\src\test\resources\routing\routing-test-schema.sql:32 create index ix_routing_due on routing_cycles(next_check_at,conversation_id,episode_id,team_id)
+backend\src\test\resources\routing\routing-test-schema.sql:35 id uuid primary key, conversation_id uuid not null, episode_id uuid not null, team_id uuid not null,
+backend\src\test\resources\routing\routing-test-schema.sql:37 seller_id uuid not null references routing_test_sellers(id),
+backend\src\test\resources\routing\routing-test-schema.sql:43 unique(conversation_id,episode_id,number),
+backend\src\test\resources\routing\routing-test-schema.sql:44 foreign key(conversation_id,episode_id,team_id) references routing_cycles(conversation_id,episode_id,team_id)
+backend\src\test\resources\routing\routing-test-schema.sql:46 create unique index uq_routing_active_attempt on routing_attempts(conversation_id,episode_id) where state='OFFERED';
+backend\src\test\resources\routing\routing-test-schema.sql:48 attempt_id uuid primary key references routing_attempts(id),
+backend\src\test\resources\routing\routing-test-schema.sql:54 primary key(conversation_id,episode_id),
+backend\src\test\resources\routing\routing-test-schema.sql:55 foreign key(conversation_id,episode_id,team_id) references routing_cycles(conversation_id,episode_id,team_id)
+backend\src\test\resources\routing\routing-test-schema.sql:57 create index ix_routing_alert_team on routing_alerts(team_id,created_at);

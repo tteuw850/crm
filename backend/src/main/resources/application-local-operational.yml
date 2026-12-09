@@ -1,0 +1,43 @@
+# PREPARATION ONLY: guarded datasource, no automatic startup/migrations.
+# Activate only after official schema and bootstrap are formally approved.
+spring:
+  datasource:
+    url: ${CRM_LOCAL_DB_URL}
+    username: ${CRM_LOCAL_DB_USER}
+    password: ${CRM_LOCAL_DB_PASSWORD}
+  flyway:
+    enabled: false
+    clean-disabled: true
+  sql:
+    init:
+      mode: never
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  devtools:
+    restart:
+      enabled: false
+server:
+  address: 127.0.0.1
+  port: 8181
+crm:
+  local-operational:
+    enabled: ${CRM_LOCAL_OPERATIONAL_ENABLED:false}
+  api:
+    enabled: ${CRM_LOCAL_API_ENABLED:false}
+    dev-loopback: true
+    browser-origin: ${CRM_LOCAL_BROWSER_ORIGIN}
+    csrf-key: ${CRM_LOCAL_CSRF_KEY}
+    rate-key: ${CRM_LOCAL_RATE_KEY}
+    cursor-key: ${CRM_LOCAL_CURSOR_KEY}
+  auth:
+    enabled: ${CRM_LOCAL_AUTH_ENABLED:false}
+  identity:
+    enabled: ${CRM_LOCAL_IDENTITY_ENABLED:false}
+  commercial:
+    enabled: false
+  aftersales:
+    synthetic:
+      enabled: false
+

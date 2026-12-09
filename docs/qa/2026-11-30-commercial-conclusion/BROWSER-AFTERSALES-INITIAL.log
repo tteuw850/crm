@@ -1,0 +1,18 @@
+PASS 1 anonymous route denied
+PASS 2 login form -> BFF -> real session
+PASS 3 master customer listing and fake last purchase
+PASS 4 notice form publish and history via real BFF
+PASS 5 external portfolio and notice permissions
+PASS 6 direct forbidden history request
+PASS 7 opportunity create, advance, return, loss and persistent history
+PASS 8 task create, scoped assignee, history and completion
+PASS 9 aftersales synthetic confirmed sale and state
+PASS 10 external import denied
+PASS 11 visit create and reschedule through real BFF
+PASS 12 CSV real file upload, preview and authenticated import
+PASS 13 opportunity assignment, edit and won
+PASS 14 task edit, reassignment and cancellation
+PASS 15 mobile notice layout
+BROWSER E2E 15 PASS
+BROWSER CLEANUP FAILED EBUSY: resource busy or locked, unlink 'D:\DEVCAC~1\Temp\crm-e2e-IhOuXE\CrashpadMetrics-active.pma'
+BROWSER CLEANUP COMPLETE

@@ -1,0 +1,4 @@
+Full backend clean test execution exec_6c8c5afc0a484d856cda4d8f718c5109; 157 main and 57 test sources compiled. AfterSalesPostgresTest failed during container startup (readiness timeout); AfterSalesUnitTest 6 passed; AttachmentPostgresTest container started; targeted cancellation confirmed. No complete regression. Initial compilation exec_6224a377a9227d2d0a0da08597f9a097 failed because IdentityException.bad() package-private; corrected in new controllers. Frontend oversized write timed out; verified no files applied.
+No operational schema or data touched.
+com.atlantic.crm.aftersales.AfterSalesPostgresTest: 1/0/1/0 SHA256 4C46F6FA38D0802ECD7565A5F7026765E6B9FBBC3DCB227F9726BB48E858197A
+com.atlantic.crm.aftersales.AfterSalesUnitTest: 6/0/0/0 SHA256 B38CBDD4878B5D7B1293F9B7B4E5B2C51DAE2E0A3A3273DD945A2F1A36AF71D6

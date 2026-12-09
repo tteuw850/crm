@@ -1,0 +1,10 @@
+✓ Running next.config.ts took 39ms
+PASS 1 linked creation with exact backend total
+PASS 2 HTTP/BFF concrete FAKE document, replay and duplicate rejection
+PASS 3 intentional resend requires prior terminal result
+PASS 4 counteroffer with evidence, versioned payment and immutable document
+PASS 5 historical revision in UI
+PASS 6 rapid actual HTTP revisions released out of order; exact historic PDF downloaded
+PASS 7 failed revision blocks download and same revision retry restores it
+PASS 8 other team and portfolio cannot read or download
+BROWSER RESOURCES RELEASED

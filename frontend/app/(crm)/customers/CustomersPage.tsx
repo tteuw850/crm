@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,8 @@ import { canUseCustomerAction } from '@/features/customers/customer-permissions'
 import { createCustomerClient, ufs, type Customer, type Draft, type Filters, type History, type Kind, type Page } from '@/features/customers/customer-client';
 import { changes } from '@/features/customers/customer-form';
 import { CustomerForm } from './CustomerForm';
+import { LastPurchase } from '@/features/commercial-live/LastPurchase';
+import { EquipmentPanel } from '@/features/commercial-live/EquipmentPanel';
 
 const client=createCustomerClient();
 const emptyFilters:Filters={limit:20};
@@ -40,6 +42,7 @@ function AuthorizedCustomers(){
  const lock=useRef(false);
  const alive=useRef(true);
  const detailId=useRef<string|null>(null);
+ const createReceipt=useRef<{signature:string;key:string}|null>(null);
  function fail(e:unknown){
    if(!alive.current)return;
    const f=e instanceof AuthFailure?e:new AuthFailure(503);
@@ -66,8 +69,8 @@ function AuthorizedCustomers(){
    finally{lock.current=false;if(alive.current&&!ac.signal.aborted)setBusy(false);}
  }
  function open(id:string){detailId.current=id;setSelected(null);setHistory(null);setHistoryCursor(undefined);void action(signal=>client.get(id,signal),v=>{if(detailId.current===id){setSelected(v);setMode('detail');}});}
- function save(d:Draft){
-   if(mode==='create'&&allow('create'))void action(signal=>client.create(d,crypto.randomUUID(),signal),()=>{setMode('list');setNotice('Cliente cadastrado.');setTrail([undefined]);setRevision(n=>n+1);});
+ function save(d:Draft,destination?:{ownerId:string;teamId:string}){
+   if(mode==='create'&&allow('create')&&destination){const input={...d,...destination};const signature=JSON.stringify(input);if(createReceipt.current?.signature!==signature)createReceipt.current={signature,key:crypto.randomUUID()};const key=createReceipt.current.key;void action(signal=>client.create(input,key,signal),()=>{createReceipt.current=null;setMode('list');setNotice('Cliente cadastrado.');setTrail([undefined]);setRevision(n=>n+1);});}
    else if(mode==='edit'&&selected&&allow('update')){
      const before=selected, patch=changes(before,d);
      if(!Object.keys(patch).length){setMode('detail');setNotice('Nenhuma alteração.');return;}
@@ -91,6 +94,8 @@ function AuthorizedCustomers(){
    <dl className='grid grid-cols-1 gap-3 sm:grid-cols-2'>
     {([['Tipo',selected.kind==='PERSON'?'Pessoa física':'Pessoa jurídica'],['E-mail',selected.email],['Telefone',selected.phone],['Documento',selected.document],['Cidade',selected.city],['UF',selected.uf],['Cadastro',selected.active?'Ativo':'Inativo cadastral'],['Favorito',selected.favorite?'Sim':'Não'],['Criado em',date(selected.createdAt)],['Atualizado em',date(selected.updatedAt)]] as const).map(([label,value])=><div key={label} className='min-w-0'><dt className='text-xs text-text-muted'>{label}</dt><dd className='break-all text-sm'>{value??'Não informado'}</dd></div>)}
    </dl>
+   <CapabilityGate requires={['customer.read','customer.purchase.read']}><LastPurchase key={selected.id} id={selected.id}/></CapabilityGate>
+   <EquipmentPanel key={selected.id} customerId={selected.id}/>
    <div className='flex flex-wrap gap-2'>
     <Button variant='outline' disabled={locked} onClick={()=>{setMode('list');setSelected(null);setHistory(null);}}>Voltar à lista</Button>
     {allow('update')&&<Button disabled={locked} onClick={()=>setMode('edit')}>Editar</Button>}

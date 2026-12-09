@@ -1,0 +1,7 @@
+✓ Running next.config.ts took 1201ms
+PASS 1 equipment creation, edit and persisted before/after history
+PASS 2 manual assignment, classification and transfer with history
+PASS 3 administration user, team, seller and role directories
+PASS 4 external portfolio and administrative denial
+PASS 5 destination seller sees transferred lead and own equipment, no transfer
+BROWSER RESOURCES RELEASED

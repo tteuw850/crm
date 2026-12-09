@@ -48,8 +48,11 @@ public final class AttachmentService {
     private record Context(Principal principal,ChannelAccess.Scope scope,Conversation conversation,ChannelRef channel){}
     private Context context(UUID conversationId,AtomicReference<Principal> actor){
         Principal p=sessions.current();if(p==null||p.userId()==null)throw fail(401,"SESSION_REQUIRED");
-        actor.set(p);var scope=channels.lockAndResolve(p);
-        if(!p.equals(sessions.current()))throw fail(401,"SESSION_REQUIRED");
+        actor.set(p);return context(p,conversationId,true);
+    }
+    private Context context(Principal p,UUID conversationId,boolean requireSession){
+        var scope=channels.lockAndResolve(p);
+        if(requireSession&&!p.equals(sessions.current()))throw fail(401,"SESSION_REQUIRED");
         if(conversationId==null)throw AttachmentValidation.bad();
         Conversation c=repo.conversation(conversationId).orElseThrow(AttachmentService::missing);
         ChannelRef ch=repo.channel(c.channelId()).orElseThrow(AttachmentService::missing);
@@ -120,6 +123,31 @@ public final class AttachmentService {
             return result;
         });
     }
+    /** Internal-only composition. Caller owns idempotency, transaction and audit rollback.
+     * No multipart route, external upload, scanner bypass, or storage outside the transaction. */
+    public Attachment storeInternalPdf(UUID conversationId,String filename,byte[] document,UUID correlation){
+        repo.requireTx();if(document==null||correlation==null)throw AttachmentValidation.bad();
+        Context x=context(conversationId,new AtomicReference<>());createAllowed(x);
+        if(!x.scope().has("attachment.read")||!x.scope().has("message.send"))throw fail(403,"FORBIDDEN");
+        Rules rules=policy.rules(x.principal(),x.conversation()).orElseThrow(()->fail(403,"ATTACHMENT_POLICY_PENDING"));
+        String name=AttachmentValidation.name(filename);
+        byte[] bytes=AttachmentValidation.bytes(new java.io.ByteArrayInputStream(document),rules);
+        String mime=AttachmentValidation.type(bytes,name,"application/pdf",rules,inspector),sha=AttachmentValidation.sha(bytes);
+        if(!"application/pdf".equals(mime))throw fail(415,"ATTACHMENT_TYPE_UNSUPPORTED");
+        Verdict verdict=scanner.inspect(bytes.clone(),mime);
+        if(verdict==null||verdict==Verdict.UNAVAILABLE)throw fail(503,"ATTACHMENT_SCAN_UNAVAILABLE");
+        if(verdict!=Verdict.CLEAN)throw fail(409,"ATTACHMENT_NOT_READY");
+        UUID id=UUID.randomUUID();
+        Attachment pending=new Attachment(id,mime,bytes.length,name,sha,State.PENDING);
+        repo.insert(new Stored(pending,conversationId,x.channel().id(),null,x.principal().userId(),clock.instant()));
+        storage.put(id,bytes.clone());repo.finish(id,State.READY);
+        success(x,"ATTACHMENT_INTERNAL_PDF",id,correlation);
+        return new Attachment(id,mime,bytes.length,name,sha,State.READY);
+    }
+    public void authorizePrivateHistory(UUID conversationId,UUID attachmentId){
+        repo.requireTx();Context x=context(conversationId,new AtomicReference<>());Stored s=find(x,attachmentId);
+        if(!x.scope().has("attachment.read")||!policy.read(x.principal(),x.conversation(),s)||s.messageId()==null||s.attachment().state()!=State.READY)throw fail(403,"FORBIDDEN");
+    }
     public Download download(UUID conversationId,UUID attachmentId){
         UUID correlation=UUID.randomUUID();AtomicReference<Principal> actor=new AtomicReference<>();
         String action="GET /conversations/{id}/attachments/{attachmentId}";
@@ -134,6 +162,19 @@ public final class AttachmentService {
             success(x,action,a.id(),correlation);
             return new Download(a,bytes);
         });
+    }
+    /** A210 internal verification of an already inspected READY PDF; never grants or uploads.
+     * Origin is the captured human identity, not the technical worker's session. */
+    public void verifyOutboxDocument(Principal origin,UUID conversationId,UUID attachmentId,UUID linkedMessage,String digest){
+        repo.requireTx();if(origin==null||digest==null||!digest.matches("[0-9a-f]{64}"))throw fail(403,"FORBIDDEN");
+        Context x=context(origin,conversationId,false);createAllowed(x);Stored s=find(x,attachmentId);
+        if(!s.creatorId().equals(origin.userId())||!x.scope().has("message.send")||!x.scope().has("attachment.read")||!policy.read(origin,x.conversation(),s))throw fail(403,"FORBIDDEN");
+        Attachment a=s.attachment();Rules rules=policy.rules(origin,x.conversation()).orElseThrow(()->fail(403,"ATTACHMENT_POLICY_PENDING"));
+        if(a.state()!=State.READY||!"application/pdf".equals(a.mimeType())||!digest.equals(a.sha256())||
+           !rules.extensions().getOrDefault("application/pdf",Set.of()).contains("pdf")||a.sizeBytes()>rules.maxBytes())throw fail(409,"DOCUMENT_REFERENCE_CONFLICT");
+        if(linkedMessage!=null&&(!linkedMessage.equals(s.messageId())||!policy.link(origin,x.conversation(),s,linkedMessage)))throw fail(403,"FORBIDDEN");
+        byte[] bytes=storage.get(a.id(),checkedSize(a)).orElseThrow(()->fail(503,"ATTACHMENT_STORAGE_UNAVAILABLE"));
+        if(bytes.length!=a.sizeBytes()||!AttachmentValidation.sha(bytes).equals(digest))throw fail(503,"ATTACHMENT_INTEGRITY_ERROR");
     }
     /** A210 invokes within the same transaction as its authorized queued message/outbox.
      * No independent commit. Caller audits denied/failure after rollback. */

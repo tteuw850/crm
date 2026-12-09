@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { registerHooks } from 'node:module';
 // Node's native TS transform needs explicit extensions; Next resolves the same
@@ -74,7 +74,9 @@ test('form rejects invalid phone, missing contact and repeated document',()=>{
  assert.ok(validateForm({...blank,name:'Fixture',document:'111.111.111-11'}).errors.document);
  assert.ok(validateForm({...blank,name:'Fixture',phone:'123'}).errors.phone);
 });
-test('candidate actions denied even if supplied by me',()=>{
+test('approved creation requires persisted read and create; other candidate actions denied',()=>{
  const state=fromCapabilities(['customer.read','customer.create','customer.update','customer.favorite.manage','customer.history.read']);
- for(const action of ['create','update','favorite','history'])assert.equal(canUseCustomerAction(state,action),false);
+ assert.equal(canUseCustomerAction(state,'create'),true);
+ assert.equal(canUseCustomerAction(fromCapabilities(['customer.create']),'create'),false);
+ for(const action of ['update','favorite','history'])assert.equal(canUseCustomerAction(state,action),false);
 });

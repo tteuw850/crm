@@ -33,6 +33,10 @@ public final class JdbcProposalRepository {
     }
     private List<UUID> teams(UUID user){return jdbc.queryForList("select t.id from teams t join team_members tm on tm.team_id=t.id"+
         " where tm.user_id=? and tm.left_at is null and t.active=true order by t.id",UUID.class,user);}
+    UUID initialTeam(Access a,UUID owner){
+        if(a.scope()!=Scope.GLOBAL)return a.teamId();
+        var ts=teams(owner);if(ts.size()!=1)throw missing();return ts.getFirst();
+    }
     boolean eligible(UUID user,UUID team){
         tx();if(user==null||team==null)return false;
         var rows=jdbc.queryForList("select r.code from users u join user_roles ur on ur.user_id=u.id and ur.revoked_at is null"+
@@ -72,18 +76,49 @@ public final class JdbcProposalRepository {
             (r,n)->new Item(r.getString(1),r.getBigDecimal(2),r.getBigDecimal(3),r.getBigDecimal(4)),id,revision);
         var rows=jdbc.query("select * from proposal_revisions where proposal_id=? and revision=?",
             (r,n)->new Revision(revision,new Calculated(r.getString("title"),r.getObject("valid_until",java.time.LocalDate.class),items,
-                r.getBigDecimal("subtotal"),r.getBigDecimal("discount"),r.getBigDecimal("total")),instant(r,"created_at"),r.getObject("created_by",UUID.class)),id,revision);
+                r.getBigDecimal("subtotal"),r.getBigDecimal("discount"),r.getBigDecimal("total"),payment(r)),instant(r,"created_at"),r.getObject("created_by",UUID.class),commercialNumber(id)),id,revision);
         if(rows.size()!=1)throw missing();if(items.isEmpty())throw unavailable();return rows.getFirst();
     }
-    UUID insert(Access a,UUID owner,Create c,Calculated d,Instant now){
+    private static Payment payment(ResultSet r)throws SQLException{
+        String kind=r.getString("payment_kind");
+        return kind==null?null:new Payment(PaymentKind.valueOf(kind),r.getObject("payment_installments",Integer.class),r.getString("payment_details"));
+    }
+    private Long commercialNumber(UUID id){return jdbc.queryForObject("select commercial_number from proposals where id=?",Long.class,id);}
+    byte[] document(UUID id,Revision snapshot){
+        tx();int revision=snapshot.revision();
+        var formats=jdbc.queryForList("select document_format from proposal_revisions where proposal_id=? and revision=? for update",String.class,id,revision);
+        if(formats.size()!=1)throw missing();
+        var rows=jdbc.query("select format,sha256,pdf_bytes from proposal_documents where proposal_id=? and revision=?",
+            (r,n)->new Document(r.getString(1),r.getString(2),r.getBytes(3)),id,revision);
+        if(rows.size()>1)throw unavailable();
+        byte[] bytes;
+        String format=formats.getFirst();
+        if(rows.isEmpty()){
+            bytes=ProposalPdf.render(id,snapshot,format);String digest=ProposalPdf.digest(bytes);
+            // An existing legacy simulation is evidence of the exact historic bytes.
+            verifyDispatchDigests(id,revision,digest);
+            jdbc.update("insert into proposal_documents(proposal_id,revision,format,sha256,pdf_bytes) values(?,?,?,?,?)",id,revision,format,digest,bytes);
+        }else{
+            var d=rows.getFirst();bytes=d.bytes();
+            if(bytes==null||bytes.length<5||bytes.length>4_000_000||!format.equals(d.format())||!ProposalPdf.digest(bytes).equals(d.sha256()))throw unavailable();
+            verifyDispatchDigests(id,revision,d.sha256());
+        }
+        return bytes.clone();
+    }
+    private record Document(String format,String sha256,byte[] bytes){}
+    private void verifyDispatchDigests(UUID id,int revision,String digest){
+        var mismatch=jdbc.queryForObject("select count(*) from proposal_fake_dispatches where proposal_id=? and revision=? and document_sha256<>?",Long.class,id,revision,digest);
+        if(mismatch==null||mismatch!=0L)throw unavailable();
+    }
+    UUID insert(Access a,UUID owner,UUID team,Create c,Calculated d,Instant now){
         tx();UUID id=UUID.randomUUID();
         jdbc.update("insert into proposals(id,assignee_id,team_id,customer_id,opportunity_id,state,version,revision,created_at,updated_at) values(?,?,?,?,?,'DRAFT',0,1,?,?)",
-            id,owner,a.teamId(),c.customerId(),c.opportunityId(),Timestamp.from(now),Timestamp.from(now));
+            id,owner,team,c.customerId(),c.opportunityId(),Timestamp.from(now),Timestamp.from(now));
         snapshot(id,1,d,a.userId(),now);history(id,0,1,"CREATE",null,State.DRAFT,a.userId(),now);return id;
     }
     private void snapshot(UUID id,int revision,Calculated d,UUID actor,Instant now){
-        tx();jdbc.update("insert into proposal_revisions(proposal_id,revision,title,valid_until,subtotal,discount,total,created_at,created_by) values(?,?,?,?,?,?,?,?,?)",
-            id,revision,d.title(),d.validUntil(),d.subtotal(),d.discount(),d.total(),Timestamp.from(now),actor);
+        tx();jdbc.update("insert into proposal_revisions(proposal_id,revision,title,valid_until,subtotal,discount,total,created_at,created_by,document_format,payment_kind,payment_installments,payment_details) values(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            id,revision,d.title(),d.validUntil(),d.subtotal(),d.discount(),d.total(),Timestamp.from(now),actor,d.payment()==null?ProposalPdf.FORMAT:ProposalPdf.COMMERCIAL,d.payment()==null?null:d.payment().kind().name(),d.payment()==null?null:d.payment().installments(),d.payment()==null?null:d.payment().details());
         int position=0;for(Item item:d.items())jdbc.update("insert into proposal_items(proposal_id,revision,position,description,quantity,unit_value,subtotal) values(?,?,?,?,?,?,?)",
             id,revision,++position,item.description(),item.quantity(),item.unitValue(),item.subtotal());
     }
@@ -96,26 +131,81 @@ public final class JdbcProposalRepository {
         update(h,now,"revision=?,state='DRAFT',sent_revision=null,sent_at=null",next);
         history(h.id(),h.version()+1,next,"REVISE",h.state(),State.DRAFT,actor,now);
     }
-    void state(Header h,State to,UUID actor,Instant now){
+    void state(Header h,State to,UUID actor,Instant now,String evidence,boolean synthetic){
         if(to==State.WAITING)update(h,now,"state=?,sent_revision=?,sent_at=?",to.name(),h.revision(),Timestamp.from(now));
         else update(h,now,"state=?",to.name());
-        history(h.id(),h.version()+1,h.revision(),"STATE",h.state(),to,actor,now);
+        history(h.id(),h.version()+1,h.revision(),"STATE",h.state(),to,actor,now,evidence,synthetic);
     }
-    void accept(Header h,UUID actor,Instant now){
-        update(h,now,"state='ACCEPTED',accepted_revision=?,accepted_at=?,accepted_by=?",h.revision(),Timestamp.from(now),actor);
-        history(h.id(),h.version()+1,h.revision(),"ACCEPT",h.state(),State.ACCEPTED,actor,now);
+    void accept(Header h,UUID actor,Instant now,String evidence,boolean synthetic){
+        update(h,now,"state='ACCEPTED',accepted_revision=?,accepted_at=?,accepted_by=?,acceptance_evidence=?",h.revision(),Timestamp.from(now),actor,evidence);
+        history(h.id(),h.version()+1,h.revision(),"ACCEPT",h.state(),State.ACCEPTED,actor,now,evidence,synthetic);
     }
     void history(UUID id,long version,int revision,String action,State from,State to,UUID actor,Instant now){
-        tx();jdbc.update("insert into proposal_history(id,proposal_id,version,revision,action,from_state,to_state,actor_id,occurred_at) values(?,?,?,?,?,?,?,?,?)",
-            UUID.randomUUID(),id,version,revision,action,from==null?null:from.name(),to.name(),actor,Timestamp.from(now));
+        history(id,version,revision,action,from,to,actor,now,null,false);
+    }
+    void history(UUID id,long version,int revision,String action,State from,State to,UUID actor,Instant now,String evidence,boolean synthetic){
+        tx();jdbc.update("insert into proposal_history(id,proposal_id,version,revision,action,from_state,to_state,actor_id,occurred_at,evidence,synthetic) values(?,?,?,?,?,?,?,?,?,?,?)",
+            UUID.randomUUID(),id,version,revision,action,from==null?null:from.name(),to.name(),actor,Timestamp.from(now),evidence,synthetic);
     }
     List<History> history(UUID id,UUID after,int limit){
         tx();long boundary=-1;
         if(after!=null){var rows=jdbc.queryForList("select version from proposal_history where proposal_id=? and id=?",Long.class,id,after);if(rows.size()!=1)throw bad();boundary=rows.getFirst();}
         return jdbc.query("select * from proposal_history where proposal_id=? and version>? order by version limit ?",
             (r,n)->new History(r.getObject("id",UUID.class),r.getLong("version"),r.getInt("revision"),r.getString("action"),
-                r.getString("from_state")==null?null:State.valueOf(r.getString("from_state")),State.valueOf(r.getString("to_state")),r.getObject("actor_id",UUID.class),instant(r,"occurred_at")),id,boundary,limit+1);
+                r.getString("from_state")==null?null:State.valueOf(r.getString("from_state")),State.valueOf(r.getString("to_state")),r.getObject("actor_id",UUID.class),instant(r,"occurred_at"),r.getString("evidence"),r.getBoolean("synthetic")),id,boundary,limit+1);
     }
+    Simulation simulate(Header h,UUID actor,String digest,Instant now){
+        tx();UUID id=UUID.randomUUID();
+        jdbc.update("insert into proposal_fake_dispatches(id,proposal_id,revision,document_sha256,actor_id,occurred_at,status) values(?,?,?,?,?,?,'SIMULATED')",id,h.id(),h.revision(),digest,actor,Timestamp.from(now));
+        return new Simulation(id,h.id(),h.revision(),digest,actor,now,"SIMULATED");
+    }
+    List<Simulation> simulations(UUID id,UUID after,int limit){
+        tx();return jdbc.query("select * from proposal_fake_dispatches where proposal_id=? and (?::uuid is null or id>?) order by id limit ?",
+            (r,n)->new Simulation(r.getObject("id",UUID.class),r.getObject("proposal_id",UUID.class),r.getInt("revision"),r.getString("document_sha256"),r.getObject("actor_id",UUID.class),instant(r,"occurred_at"),r.getString("status")),id,after,after,limit+1);
+    }
+
+    List<Destination> destinationCandidates(Header h,UUID actor,UUID after){
+        tx();return jdbc.query("""
+            select c.id,c.episode_id,c.channel_id from conversations c
+            join channels ch on ch.id=c.channel_id
+            where c.team_id=? and c.contact_id=? and c.assignee_id=? and c.state='IN_PROGRESS'
+              and ch.mode='FAKE' and (?::uuid is null or c.id>?)
+            order by c.id limit 101
+            """,(r,n)->new Destination(r.getObject(1,UUID.class),r.getObject(2,UUID.class),r.getObject(3,UUID.class)),
+            h.teamId(),h.customerId(),actor,after,after);
+    }
+    private static Dispatch dispatchRow(ResultSet r,int n)throws SQLException{
+        return new Dispatch(r.getObject("id",UUID.class),r.getObject("proposal_id",UUID.class),r.getInt("revision"),
+            r.getObject("conversation_id",UUID.class),r.getObject("episode_id",UUID.class),r.getObject("message_id",UUID.class),
+            r.getString("document_sha256"),r.getObject("actor_id",UUID.class),instant(r,"occurred_at"),
+            r.getString("state"),r.getInt("attempts"),r.getString("failure_code"),r.getObject("previous_send_id",UUID.class));
+    }
+    private static final String DISPATCH_SELECT="select d.*,o.state,o.attempts,o.failure_code from proposal_dispatches d join message_outbox o on o.message_id=d.message_id";
+    Optional<Dispatch> dispatchByKey(UUID id,UUID actor,String key,String hash){
+        tx();var hashes=jdbc.queryForList("select request_hash from proposal_dispatches where proposal_id=? and actor_id=? and idem_key=?",String.class,id,actor,key);
+        if(hashes.isEmpty())return Optional.empty();
+        if(hashes.size()!=1||!hashes.getFirst().equals(hash))throw conflict("IDEMPOTENCY_CONFLICT");
+        var rows=jdbc.query(DISPATCH_SELECT+" where d.proposal_id=? and d.actor_id=? and d.idem_key=?",JdbcProposalRepository::dispatchRow,id,actor,key);
+        if(rows.size()!=1)throw unavailable();return Optional.of(rows.getFirst());
+    }
+    UUID dispatchAttachment(UUID id){tx();return jdbc.queryForObject("select attachment_id from proposal_dispatches where id=?",UUID.class,id);}
+    Optional<Dispatch> latestDispatch(UUID id,int revision){
+        tx();return jdbc.query(DISPATCH_SELECT+" where d.proposal_id=? and d.revision=? order by d.dispatch_order desc limit 1",JdbcProposalRepository::dispatchRow,id,revision).stream().findFirst();
+    }
+    void addDispatch(UUID id,Header h,Send send,UUID message,UUID attachment,String digest,UUID actor,String key,String hash,Instant now){
+        tx();if(jdbc.update("""
+            insert into proposal_dispatches(id,proposal_id,revision,proposal_version,conversation_id,episode_id,message_id,attachment_id,document_sha256,actor_id,idem_key,request_hash,occurred_at,previous_send_id)
+            values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """,id,h.id(),h.revision(),h.version(),send.conversationId(),send.episodeId(),message,attachment,digest,actor,key,hash,Timestamp.from(now),send.previousSendId())!=1)throw unavailable();
+    }
+    List<Dispatch> dispatches(UUID id,UUID after,int limit){
+        tx();long boundary=0;if(after!=null){
+            var rows=jdbc.queryForList("select dispatch_order from proposal_dispatches where proposal_id=? and id=?",Long.class,id,after);
+            if(rows.size()!=1)throw bad();boundary=rows.getFirst();
+        }
+        return jdbc.query(DISPATCH_SELECT+" where d.proposal_id=? and d.dispatch_order>? order by d.dispatch_order limit ?",JdbcProposalRepository::dispatchRow,id,boundary,limit+1);
+    }
+
     boolean customerVisible(Access a,UUID team,UUID owner,UUID id,boolean lock){
         tx();if(id==null||owner==null||team==null)return false;
         List<Object> args=new ArrayList<>(List.of(id,team,owner));String sql="select id from customers where id=? and active=true and team_id=? and owner_user_id=?";

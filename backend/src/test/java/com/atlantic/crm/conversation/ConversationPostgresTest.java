@@ -124,6 +124,115 @@ class ConversationPostgresTest {
     Change claim(long v){return new Change(v,null,null,null);}
     Change reason(long v){return new Change(v,null,null,"fixture: reason");}
     Change transfer(long v,UUID team,UUID target){return new Change(v,team,target,"fixture: transfer");}
+    @Test void approvedPolicyGlobalCorporatePersonalByChannelAndQueueMetadata(){
+        jdbc.execute("alter table users add column name text; alter table teams add column name text; alter table customers add column name text; alter table customers add column city text; alter table customers add column uf text");
+        UUID master=id(75),extraPersonal=id(76),extraIdentity=id(77),extraConversation=id(78);
+        jdbc.update("insert into users(id,status,authz_version,password_hash) values (?,'ACTIVE',0,?)",master,"$argon2id$fixture-only");
+        jdbc.update("insert into user_roles values (?,?,null)",master,MASTER_ROLE);
+        for(String cap:CAPS)jdbc.update("insert into role_permissions select ?,id,null from permissions where code=?",MASTER_ROLE,cap);
+        jdbc.execute("alter table customers add column owner_user_id uuid references users");
+        UUID contact=id(70),customerPermission=id(71);
+        jdbc.update("insert into permissions values (?,?)",customerPermission,"customer.read");
+        for(UUID role:List.of(MASTER_ROLE,SELLER_ROLE,MANAGER_ROLE))jdbc.update("insert into role_permissions values (?,?,null)",role,customerPermission);
+        jdbc.update("insert into customers(id,team_id,active,owner_user_id) values (?,?,true,?)",contact,A,OWNER);
+        jdbc.update("update customers set name='Synthetic customer',city='Fixture city',uf='MG' where id=?",contact);
+        jdbc.update("update users set name='Synthetic seller' where id=?",OWNER);
+        jdbc.update("update teams set name='Synthetic team' where id=?",A);
+        jdbc.update("update channel_identities set contact_id=? where id=?",contact,I1);
+        jdbc.update("insert into channels values (?,'WHATSAPP_PERSONAL','FAKE',?)",extraPersonal,OWNER);
+        jdbc.update("insert into channel_teams values (?,?)",extraPersonal,A);
+        jdbc.update("insert into channel_identities values (?,?,null,?)",extraIdentity,extraPersonal,"synthetic-private-two");
+        var queue=new Conversation(CONV,OFFICIAL,I1,contact,id(72),A,OWNER,State.WAITING,0,id(90),NOW,NOW,NOW,NOW,null,null);
+        var personalConversation=new Conversation(id(43),PERSONAL,IP,null,null,A,OWNER,State.IN_PROGRESS,0,id(92),NOW,NOW,NOW,null,null,null);
+        var foreign=new Conversation(id(44),INSTAGRAM,I2,null,null,B,OTHER,State.IN_PROGRESS,0,id(93),NOW,NOW,NOW,null,null,null);
+        var secondPersonal=new Conversation(extraConversation,extraPersonal,extraIdentity,null,null,A,OWNER,State.IN_PROGRESS,0,id(94),NOW,NOW,NOW,null,null,null);
+        new TransactionTemplate(tm).executeWithoutResult(t->{repo.insert(queue);repo.insert(personalConversation);repo.insert(foreign);repo.insert(secondPersonal);});
+        var grants=new java.util.concurrent.atomic.AtomicReference<Set<UUID>>(Set.of());
+        var sessions=new Sessions(){public Principal current(){return principal.get();}public void revokeAll(UUID u,String r,Instant n){throw new UnsupportedOperationException();}};
+        var audit=new Audit(){public void success(Event e){writeAudit(e);}public void deniedOrFailed(Event e){writeAudit(e);}};
+        var storage=new com.atlantic.crm.attachment.AttachmentPorts.PrivateStorage(){public void put(UUID i,byte[] b){throw new AssertionError();}public Optional<byte[]> get(UUID i,long max){throw new AssertionError();}};
+        var composed=AttendanceReadServices.approved(jdbc,p->grants.get(),sessions,audit,new IdentityCursor(new byte[32]),storage,CLOCK,JSON,tm);
+        var access=AttendanceReadAccess.approved(jdbc,p->grants.get());
+        as(master);
+        assertThat(composed.list(filter(50,null)).items()).extracting(v->v.conversation().id()).containsExactlyInAnyOrder(CONV,foreign.id());
+        assertThat(composed.detail(CONV).conversation().contactId()).isEqualTo(contact);
+        assertThat(composed.customer(CONV).orElseThrow().name()).isEqualTo("Synthetic customer");
+        status(404,()->composed.detail(personalConversation.id()));
+        grants.set(Set.of(PERSONAL));
+        assertThat(composed.detail(personalConversation.id()).conversation().id()).isEqualTo(personalConversation.id());
+        status(404,()->composed.detail(secondPersonal.id()));
+        assertThat(new TransactionTemplate(tm).<Boolean>execute(t->access.eligible(principal.get(),master,A,new ChannelRef(OFFICIAL,"WHATSAPP_OFFICIAL","FAKE",null,List.of(A))))).isFalse();
+        grants.set(Set.of());as(OWNER);
+        var redacted=composed.detail(CONV).conversation();
+        assertThat(redacted.channelIdentityId()).isNull();assertThat(redacted.contactId()).isNull();assertThat(redacted.leadId()).isNull();
+        status(403,()->composed.customer(CONV));
+        jdbc.update("update conversations set state='CLOSED',closed_at=?,version=1 where id=?",java.sql.Timestamp.from(NOW),CONV);
+        assertThat(composed.detail(CONV).conversation().contactId()).isNull();
+        status(403,()->composed.customer(CONV));
+        jdbc.update("update conversations set state='WAITING',closed_at=null,version=0 where id=?",CONV);
+        assertThat(composed.detail(CONV).allowedActions()).isEmpty();
+        status(404,()->composed.detail(foreign.id()));
+        jdbc.update("update conversations set state='IN_PROGRESS' where id=?",CONV);
+        assertThat(composed.detail(CONV).conversation().contactId()).isEqualTo(contact);
+        var summary=composed.customer(CONV).orElseThrow();
+        assertThat(summary.name()).isEqualTo("Synthetic customer");
+        assertThat(summary.portfolioOwner()).isEqualTo("Synthetic seller");
+        assertThat(summary.teamLabel()).isEqualTo("Synthetic team");
+        new TransactionTemplate(tm).executeWithoutResult(t->{
+            var old=repo.get(CONV,true).orElseThrow();
+            var closed=ConversationTransitions.apply(old,Action.CLOSE,OWNER,new Change(0,null,null,"fixture"),NOW);
+            repo.update(old,closed);repo.event(old,closed,"conversation.closed",OWNER,UUID.randomUUID());
+        });
+        assertThat(composed.customer(CONV).orElseThrow().name()).isEqualTo("Synthetic customer");
+        jdbc.update("update customers set owner_user_id=? where id=?",AGENT2,contact);
+        status(404,()->composed.detail(CONV));status(404,()->composed.customer(CONV));
+        as(MANAGER);
+        assertThat(composed.detail(CONV).conversation().contactId()).isEqualTo(contact);
+        assertThat(new TransactionTemplate(tm).<Boolean>execute(t->access.eligible(principal.get(),MANAGER,A,new ChannelRef(OFFICIAL,"WHATSAPP_OFFICIAL","FAKE",null,List.of(A))))).isTrue();
+        status(404,()->composed.detail(foreign.id()));
+        jdbc.update("update role_permissions set revoked_at=? where role_id=? and permission_id=(select id from permissions where code='conversation.read')",java.sql.Timestamp.from(NOW),MANAGER_ROLE);
+        status(403,()->composed.list(filter(50,null)));
+    }
+
+    @Test void explicitReadServicesListAndDetailRespectPortfolioPersonalAndTeam(){
+        jdbc.execute("alter table customers add column owner_user_id uuid references users");
+        UUID contact=id(70);
+        jdbc.update("insert into customers(id,team_id,active,owner_user_id) values (?,?,true,?)",contact,A,AGENT2);
+        jdbc.update("insert into channel_identities values (?,?,?,?)",id(34),OFFICIAL,contact,"synthetic-other-portfolio");
+        var own=seed(State.IN_PROGRESS,OWNER,0);
+        var otherPortfolio=new Conversation(id(42),OFFICIAL,id(34),contact,null,A,AGENT2,State.IN_PROGRESS,0,id(91),NOW,NOW,NOW,null,null,null);
+        var personalConversation=new Conversation(id(43),PERSONAL,IP,null,null,A,OWNER,State.IN_PROGRESS,0,id(92),NOW,NOW,NOW,null,null,null);
+        var foreign=new Conversation(id(44),INSTAGRAM,I2,null,null,B,OTHER,State.IN_PROGRESS,0,id(93),NOW,NOW,NOW,null,null,null);
+        new TransactionTemplate(tm).executeWithoutResult(t->{repo.insert(otherPortfolio);repo.insert(personalConversation);repo.insert(foreign);});
+        UUID customerPermission=UUID.randomUUID();
+        jdbc.update("insert into permissions values (?,?)",customerPermission,"customer.read");
+        jdbc.update("insert into role_permissions values (?,?,null),(?,?,null)",SELLER_ROLE,customerPermission,MANAGER_ROLE,customerPermission);
+        var approval=new java.util.concurrent.atomic.AtomicReference<AttendanceReadAccess.Decision>();
+        var sessions=new Sessions(){public Principal current(){return principal.get();}public void revokeAll(UUID u,String r,Instant n){throw new UnsupportedOperationException();}};
+        var audit=new Audit(){public void success(Event e){writeAudit(e);}public void deniedOrFailed(Event e){writeAudit(e);}};
+        var storage=new com.atlantic.crm.attachment.AttachmentPorts.PrivateStorage(){public void put(UUID i,byte[] b){throw new AssertionError("read only");}public Optional<byte[]> get(UUID i,long max){return Optional.empty();}};
+        var composed=new AttendanceReadServices(jdbc,p->Optional.ofNullable(approval.get()),sessions,audit,new IdentityCursor(new byte[32]),storage,CLOCK,JSON,tm);
+        Set<String> caps=Set.of("channel.read","channel.personal.access","conversation.read");
+        status(403,()->composed.list(filter(50,null)));
+        approval.set(new AttendanceReadAccess.Decision(new Principal(OWNER,0),A,ConversationPolicy.ReadScope.OWN,caps,Set.of()));
+        assertThat(composed.list(filter(50,null)).items()).extracting(v->v.conversation().id()).containsExactly(own.id());
+        assertThat(composed.detail(own.id()).allowedActions()).isEmpty();
+        status(404,()->composed.detail(otherPortfolio.id()));status(404,()->composed.detail(personalConversation.id()));status(404,()->composed.detail(foreign.id()));
+        approval.set(new AttendanceReadAccess.Decision(new Principal(OWNER,0),A,ConversationPolicy.ReadScope.OWN,caps,Set.of(OWNER)));
+        var first=composed.list(filter(1,null));assertThat(first.nextCursor()).isNotNull();
+        assertThat(composed.list(filter(1,first.nextCursor())).items()).hasSize(1);
+        assertThat(composed.detail(personalConversation.id()).conversation().id()).isEqualTo(personalConversation.id());
+        approval.set(new AttendanceReadAccess.Decision(new Principal(OWNER,0),A,ConversationPolicy.ReadScope.OWN,caps,Set.of()));
+        status(400,()->composed.list(filter(1,first.nextCursor())));
+        as(MANAGER);approval.set(new AttendanceReadAccess.Decision(new Principal(MANAGER,0),A,ConversationPolicy.ReadScope.TEAM,caps,Set.of()));
+        assertThat(composed.list(filter(50,null)).items()).extracting(v->v.conversation().id()).containsExactlyInAnyOrder(own.id(),otherPortfolio.id());
+        status(404,()->composed.detail(personalConversation.id()));status(404,()->composed.detail(foreign.id()));
+        as(AGENT2);approval.set(new AttendanceReadAccess.Decision(new Principal(AGENT2,0),A,ConversationPolicy.ReadScope.OWN,caps,Set.of(OWNER)));
+        assertThat(composed.list(filter(50,null)).items()).extracting(v->v.conversation().id()).containsExactly(otherPortfolio.id());
+        jdbc.update("update customers set owner_user_id=? where id=?",OWNER,contact);
+        assertThat(composed.list(filter(50,null)).items()).isEmpty();status(404,()->composed.detail(otherPortfolio.id()));
+        assertThat(count("conversation_events")).isEqualTo(0);
+    }
     @Test void creationReplayAndActiveConstraint(){
         var in=new Create(OFFICIAL,I1,null);
         Receipt first=service.create(in,"create");var v=mutation(first);

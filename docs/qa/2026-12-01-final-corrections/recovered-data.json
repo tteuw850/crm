@@ -1,0 +1,19 @@
+﻿{
+    "tag":  "9694b9d2202d",
+    "recoveryClone":  "crm-atlantic-recovery-0270377b9ddf",
+    "sha256":  "2C3863E096015D1EF19CE781EE982A4C1DE1F5A79C5DC4DE374EBD4B789DE31D",
+    "capturedAt":  "2026-12-01T08:01:15.3046960-03:00",
+    "sourceVolume":  "1a2786fa6a5312e81c2768b4734072cc09ead6ef157daccf19c03b3da5907e19",
+    "sourceCreatedAt":  "2026-11-30T20:13:27Z",
+    "counts":  {
+                   "customers":  2,
+                   "leads":  1,
+                   "opportunities":  6,
+                   "tasks":  3,
+                   "commercial_visits":  2,
+                   "aftersales_cases":  2,
+                   "commercial_campaigns":  2,
+                   "internal_notices":  2,
+                   "audit_events":  64
+               }
+}

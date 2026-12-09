@@ -1,0 +1,10 @@
+﻿MASTER|customer.read
+MASTER|opportunity.assign
+MASTER|opportunity.read
+SELLER_EXTERNAL|customer.read
+SELLER_EXTERNAL|opportunity.read
+SELLER_INTERNAL|customer.read
+SELLER_INTERNAL|opportunity.read
+SUPERVISOR|customer.read
+SUPERVISOR|opportunity.assign
+SUPERVISOR|opportunity.read

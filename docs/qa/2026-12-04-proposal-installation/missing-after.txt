@@ -1,0 +1,10 @@
+﻿attachments
+channel_identities
+channel_teams
+channels
+conversation_episodes
+conversations
+message_outbox
+message_outbox_events
+messages
+proposal_dispatches

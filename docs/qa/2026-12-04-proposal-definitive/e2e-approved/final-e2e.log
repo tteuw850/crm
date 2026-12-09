@@ -1,0 +1,165 @@
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 35ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 10.3s
+  Running TypeScript ...
+  Finished TypeScript in 4.7s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/18) ...
+  Generating static pages using 11 workers (4/18) 
+  Generating static pages using 11 workers (8/18) 
+  Generating static pages using 11 workers (13/18) 
+✓ Generating static pages using 11 workers (18/18) in 886ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /aftersales
+├ ○ /alerts
+├ ƒ /api/v1/[...segments]
+├ ○ /campaigns
+├ ○ /customers
+├ ○ /icon.svg
+├ ○ /lead-imports
+├ ○ /leads
+├ ○ /login
+├ ○ /notices
+├ ○ /opportunities
+├ ○ /permissions
+├ ○ /proposals
+├ ○ /routing
+├ ○ /sellers
+├ ○ /tasks
+└ ○ /visits
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.atlantic:crm >--------------------------
+[INFO] Building Atlantic CRM 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 200 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/main/java/com/atlantic/crm/aftersales/AfterSalesService.java: Some input files use or override a deprecated API.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/main/java/com/atlantic/crm/aftersales/AfterSalesService.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ crm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 71 source files with javac [debug parameters release 21] to target\test-classes
+[WARNING] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java:[92,81] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to com.atlantic.crm.identity.IdentityPorts.Principal for a varargs call
+  cast to com.atlantic.crm.identity.IdentityPorts.Principal[] for a non-varargs call and to suppress this warning
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/aftersales/AfterSalesPostgresTest.java: Some input files use or override a deprecated API.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/aftersales/AfterSalesPostgresTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java: D:\CRM-Atlantic-Dev-20261130\backend\target\qa-proposal-definitive-20261204\backend\src\test\java\com\atlantic\crm\equipment\EquipmentServiceTest.java uses unchecked or unsafe operations.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atlantic.crm.proposal.ProposalOutboxPostgresIT
+17:08:20.255 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+17:08:20.262 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+17:08:20.491 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+17:08:20.911 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+17:08:21.522 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+17:08:21.522 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+17:08:21.547 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop (containerized)
+  Total Memory: 3810 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+17:08:21.694 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+17:08:21.867 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+17:08:23.103 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 1f127c4011c3fc026b886e3aeb97288decf908b3703de89ccb0c1951f631be06
+17:08:25.424 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT3.7292682S
+17:08:25.439 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+17:08:25.440 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+17:08:25.440 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+17:08:25.442 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+17:08:26.975 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: 4f68a61245cdb0b1e6101f4382b392ea651f78e770b21ce8d8b76837d51a5e49
+17:08:31.926 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT6.4843842S
+17:08:31.926 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:62094/proposal_a119_test?loggerLevel=OFF)
+CONCRETE_PROPOSAL_A119_A206_A210_PASS revisions=2 dispatches=2 real_messages=0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 27.13 s -- in com.atlantic.crm.proposal.ProposalOutboxPostgresIT
+[INFO] Running com.atlantic.crm.security.ProposalBrowserIT
+17:08:47.490 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+17:08:48.733 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: edb5f4945a25ba7b38e29d2e6967c46e5de73521559515bfdf4fd15a8f84ca27
+17:08:53.741 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT6.2513992S
+17:08:53.741 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:58529/commercial_http_test?loggerLevel=OFF)
+17:08:54.149 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-04T17:08:54.588-03:00  INFO 9064 --- [atlantic-crm] [           main] c.a.crm.security.ProposalBrowserIT       : Starting ProposalBrowserIT using Java 21.0.12.1 with PID 9064 (started by Administrador in D:\CRM-Atlantic-Dev-20261130\backend\target\qa-proposal-definitive-20261204\backend)
+2026-12-04T17:08:54.590-03:00  INFO 9064 --- [atlantic-crm] [           main] c.a.crm.security.ProposalBrowserIT       : No active profile set, falling back to 1 default profile: "default"
+2026-12-04T17:08:56.162-03:00  INFO 9064 --- [atlantic-crm] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-04T17:08:56.218-03:00  INFO 9064 --- [atlantic-crm] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 44 ms. Found 0 JPA repository interfaces.
+2026-12-04T17:08:56.984-03:00  INFO 9064 --- [atlantic-crm] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-04T17:08:57.014-03:00  INFO 9064 --- [atlantic-crm] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-04T17:08:57.014-03:00  INFO 9064 --- [atlantic-crm] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-04T17:08:57.096-03:00  INFO 9064 --- [atlantic-crm] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2475 ms
+2026-12-04T17:08:57.903-03:00  INFO 9064 --- [atlantic-crm] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-04T17:08:58.001-03:00  INFO 9064 --- [atlantic-crm] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-04T17:08:58.653-03:00  INFO 9064 --- [atlantic-crm] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-04T17:08:59.006-03:00  INFO 9064 --- [atlantic-crm] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:58529/commercial_http_test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: commercial_http_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-04T17:09:00.319-03:00  INFO 9064 --- [atlantic-crm] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-04T17:09:00.473-03:00  INFO 9064 --- [atlantic-crm] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-04T17:09:02.460-03:00  INFO 9064 --- [atlantic-crm] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-04T17:09:02.541-03:00  INFO 9064 --- [atlantic-crm] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 55129 (http) with context path '/'
+2026-12-04T17:09:02.550-03:00  INFO 9064 --- [atlantic-crm] [           main] c.a.crm.security.ProposalBrowserIT       : Started ProposalBrowserIT in 8.417 seconds (process running for 43.189)
+2026-12-04T17:09:09.434-03:00  INFO 9064 --- [atlantic-crm] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-04T17:09:09.435-03:00  INFO 9064 --- [atlantic-crm] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-04T17:09:09.437-03:00  INFO 9064 --- [atlantic-crm] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+PROPOSAL_BROWSER_DATABASE_ASSERTIONS_PASS
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 51.75 s -- in com.atlantic.crm.security.ProposalBrowserIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:36 min
+[INFO] Finished at: 2026-12-04T17:09:39-03:00
+[INFO] ------------------------------------------------------------------------

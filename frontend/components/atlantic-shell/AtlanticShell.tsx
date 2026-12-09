@@ -8,6 +8,8 @@ import { CaretDoubleLeft, CaretDoubleRight, CaretDown, List, Lock, Sun, Moon, Mo
 import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 import { homeItem, navGroups, type NavItem } from '@/features/shell/navigation';
+import {usePermissions} from '@/features/permissions/PermissionProvider';
+import {canAccess} from '@/features/permissions/permissions';
 
 function NavigationItem({ item, compact, onNavigate }: {
   item: NavItem; compact: boolean; onNavigate?: () => void;
@@ -37,6 +39,8 @@ function NavigationItem({ item, compact, onNavigate }: {
 
 function Navigation({ compact = false, onNavigate }: { compact?: boolean; onNavigate?: () => void }) {
   const [closed, setClosed] = useState<string[]>([]);
+  const {state}=usePermissions();
+  const live=(item:NavItem):NavItem=>item.id==='proposals'&&canAccess(state,['proposal.read'])?{...item,href:'/proposals'}:item.id==='leads'&&canAccess(state,['lead.queue.read'])?{...item,href:'/leads'}:item.id==='sellers'&&canAccess(state,['identity.seller.read'])?{...item,href:'/sellers'}:item.id==='customers'&&canAccess(state,['customer.read'])?{...item,href:'/customers'}:item.id==='notices'&&canAccess(state,['notice.read'])?{...item,href:'/notices'}:item.id==='opportunities'&&canAccess(state,['opportunity.read'])?{...item,href:'/opportunities'}:item.id==='tasks'&&canAccess(state,['task.read'])?{...item,href:'/tasks'}:item.id==='imports'&&canAccess(state,['importcsv.preview','lead.create','lead.queue.read'])?{...item,href:'/lead-imports'}:item.id==='visits'&&canAccess(state,['visit.read','customer.read'])?{...item,href:'/visits'}:item.id==='aftersales'&&canAccess(state,['aftersales.read','sale.read','customer.read'])?{...item,href:'/aftersales'}:item.id==='campaigns'&&canAccess(state,['campaign.read'])?{...item,href:'/campaigns'}:item.id==='routing'&&canAccess(state,['routing.calendar.manage'])?{...item,href:'/routing'}:item.id==='alerts'&&canAccess(state,['alert.read'])?{...item,href:'/alerts'}:item;
   return (
     <nav aria-label='Menu principal' className='flex-1 space-y-4 overflow-y-auto px-3 py-4'>
       <NavigationItem item={homeItem} compact={compact} onNavigate={onNavigate} />
@@ -51,7 +55,7 @@ function Navigation({ compact = false, onNavigate }: { compact?: boolean; onNavi
               </Button>
             )}
             {expanded && <div className='space-y-1 pt-1'>{group.items.map(item =>
-              <NavigationItem key={item.id} item={item} compact={compact} onNavigate={onNavigate} />)}</div>}
+              <NavigationItem key={item.id} item={live(item)} compact={compact} onNavigate={onNavigate} />)}</div>}
           </section>
         );
       })}

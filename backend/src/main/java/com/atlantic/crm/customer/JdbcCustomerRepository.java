@@ -73,6 +73,30 @@ public final class JdbcCustomerRepository {
         if(after!=null){sql+=" and c.id>?";args.add(after);}
         args.add(f.limit()+1);return jdbc.query(sql+" order by c.id limit ?",JdbcCustomerRepository::row,args.toArray());
     }
+    Access portfolio(Access actor,UUID owner,UUID team){
+        requireTx();if(owner==null||team==null||actor.scope()!=Scope.GLOBAL||!"MASTER".equals(actor.role()))throw forbidden();
+        var eligible=jdbc.queryForList("""
+            select t.id from users u join user_roles ur on ur.user_id=u.id and ur.revoked_at is null
+            join roles r on r.id=ur.role_id and r.active join seller_profiles sp on sp.user_id=u.id and sp.active
+            join team_members tm on tm.user_id=u.id and tm.left_at is null join teams t on t.id=tm.team_id and t.active
+            where u.id=? and u.status='ACTIVE' and ((r.code='SELLER_INTERNAL' and sp.type='INTERNAL') or (r.code='SELLER_EXTERNAL' and sp.type='EXTERNAL'))
+            and (select count(*) from user_roles x where x.user_id=u.id and x.revoked_at is null)=1
+            and (select count(*) from team_members x join teams y on y.id=x.team_id and y.active where x.user_id=u.id and x.left_at is null)=1
+            for update of u,sp,t
+            """,UUID.class,owner);
+        if(eligible.size()!=1||!team.equals(eligible.getFirst()))throw missing();
+        return new Access(owner,actor.authzVersion(),actor.role(),Scope.GLOBAL,team,actor.capabilities());
+    }
+    void verifyPortfolioUnique(Access destination,Create c){
+        requireTx();
+        if(Boolean.TRUE.equals(jdbc.queryForObject("""
+            select exists(select 1 from customers where active and team_id=? and owner_user_id=? and
+            ((?::text is not null and email=?) or (?::text is not null and phone=?) or (?::text is not null and document=?))
+            union all select 1 from leads where team_id=? and assignee_id=? and
+            ((?::text is not null and phone=?) or (?::text is not null and email=?)))
+            """,Boolean.class,destination.teamId(),destination.userId(),c.email(),c.email(),c.phone(),c.phone(),c.document(),c.document(),
+            destination.teamId(),destination.userId(),c.phone(),c.phone(),c.email(),c.email())))throw conflict("DUPLICATE_OR_CONFLICT");
+    }
     CustomerEntity insert(Access a,Create c,Instant now){
         requireTx();if(a.teamId()==null)throw forbidden();UUID id=UUID.randomUUID();
         jdbc.update("insert into customers(id,kind,name,email,phone,document,city,uf,active,owner_user_id,team_id,version,created_at,updated_at)"+

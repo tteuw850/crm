@@ -1,4 +1,4 @@
-﻿// Capability names are copied from the reviewed PERMISSIONS.md v0.2 catalog.
+// Capability names are copied from the reviewed PERMISSIONS.md v0.2 catalog.
 // This list is recognition only, never a role-to-grant matrix.
 export const catalog = [
   'identity.user.read', 'identity.user.manage', 'identity.role.read', 'identity.role.assign',
@@ -7,9 +7,10 @@ export const catalog = [
   'customer.read', 'customer.inactive.read', 'conversation.read', 'conversation.create',
   'conversation.claim', 'conversation.assign', 'conversation.transfer', 'conversation.close',
   'conversation.reopen', 'message.read', 'message.send', 'attachment.read', 'attachment.create',
-  'conversation.mark_read', 'proposal.create', 'proposal.read', 'channel.read', 'channel.manage',
+  'conversation.mark_read', 'proposal.create', 'proposal.read', 'proposal.assign', 'proposal.revise', 'proposal.state.change', 'proposal.accept', 'proposal.history.read', 'proposal.document.read', 'proposal.send.fake', 'channel.read', 'channel.manage',
   'channel.personal.access', 'realtime.subscribe', 'alert.resolve', 'session.self.read',
   'session.self.revoke', 'session.other.revoke', 'audit.read', 'external.real.enable', 'broadcast.send',
+  'customer.create', 'customer.purchase.read', 'sale.read', 'opportunity.read', 'opportunity.create', 'opportunity.update', 'opportunity.link', 'opportunity.stage.change', 'opportunity.outcome.change', 'opportunity.history.read', 'opportunity.assign', 'notice.read', 'notice.publish', 'notice.publish.global', 'notice.publish.team', 'notice.history.read', 'task.read', 'task.create', 'task.update', 'task.complete', 'task.cancel', 'task.history.read', 'task.customer.link', 'task.assign', 'importcsv.preview', 'importcsv.commit', 'lead.create', 'lead.queue.read', 'equipment.create', 'equipment.update', 'equipment.history.read', 'lead.read', 'lead.classify', 'lead.history.read', 'lead.assign', 'lead.transfer', 'lead.claim', 'visit.read', 'visit.create', 'visit.update', 'visit.cancel', 'visit.assign', 'aftersales.read', 'aftersales.create', 'aftersales.update', 'aftersales.state.change', 'aftersales.tracking.update', 'aftersales.history.read', 'aftersales.assign', 'campaign.read', 'campaign.create', 'campaign.update', 'campaign.assign', 'campaign.lead.link', 'campaign.lead.read', 'campaign.opportunity.link', 'campaign.publish.global', 'campaign.conversion.read', 'alert.read', 'routing.calendar.manage', 'routing.participate',
 ] as const;
 export type Capability = typeof catalog[number];
 const known = new Set<string>(catalog);
@@ -38,6 +39,16 @@ export function failureState(status: number, retryAt: number | null = null): Per
 // No capability = no menu entry. No routes are created or inferred here.
 export const moduleRequirements: Readonly<Record<string, readonly Capability[] | undefined>> = Object.freeze({
   customers: ['customer.read'],
+  notices: ['notice.read'],
+  opportunities: ['opportunity.read'],
+  tasks: ['task.read'],
+  imports: ['importcsv.preview','lead.create','lead.queue.read'],
+  leads: ['lead.queue.read'],
+  visits: ['visit.read','customer.read'],
+  aftersales: ['aftersales.read','sale.read','customer.read'],
+  campaigns: ['campaign.read'],
+  routing: ['routing.calendar.manage'],
+  alerts: ['alert.read'],
   attendance: ['conversation.read', 'message.read'],
   inactive: ['customer.read', 'customer.inactive.read'],
   proposals: ['proposal.read'],

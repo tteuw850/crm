@@ -1,0 +1,77 @@
+{
+    "validationVolume":  "crm-atlantic-demo-data-03e45eb7de01",
+    "backupSha":  "CD18036B90C360BD71FC93F64ACA8FAA24A8800544802920A33520F5581D4D46",
+    "counts":  {
+                   "customers":  2,
+                   "leads":  1,
+                   "opportunities":  6,
+                   "tasks":  3,
+                   "commercial_visits":  2,
+                   "aftersales_cases":  2,
+                   "commercial_campaigns":  2,
+                   "internal_notices":  2,
+                   "equipment":  0,
+                   "equipment_history":  0,
+                   "lead_change_history":  0
+               },
+    "persistedGrantStatus":  [
+                                 "MASTER:identity.role.read:ACTIVE",
+                                 "MASTER:identity.seller.read:ACTIVE",
+                                 "MASTER:identity.team.read:ACTIVE",
+                                 "MASTER:identity.user.read:ACTIVE",
+                                 "MASTER:lead.create:ACTIVE",
+                                 "MASTER:lead.queue.read:ACTIVE",
+                                 "SUPERVISOR:lead.create:ACTIVE",
+                                 "SUPERVISOR:lead.queue.read:ACTIVE"
+                             ],
+    "http":  [
+                 {
+                     "role":  "MASTER",
+                     "status":  {
+                                    "customers/399b5dc2-3e17-4d47-8a53-fb89340d35dc/equipment":  200,
+                                    "leads/queue":  200,
+                                    "leads":  403,
+                                    "sellers":  200,
+                                    "users":  200,
+                                    "roles":  200,
+                                    "teams":  200
+                                }
+                 },
+                 {
+                     "role":  "SUPERVISOR",
+                     "status":  {
+                                    "customers/a64e4c84-0055-42db-96e7-83c8afce5c02/equipment":  200,
+                                    "leads/queue":  200,
+                                    "leads":  403,
+                                    "sellers":  403,
+                                    "users":  403,
+                                    "roles":  403,
+                                    "teams":  403
+                                }
+                 },
+                 {
+                     "role":  "SELLER_INTERNAL",
+                     "status":  {
+                                    "customers/a64e4c84-0055-42db-96e7-83c8afce5c02/equipment":  200,
+                                    "leads/queue":  403,
+                                    "leads":  403,
+                                    "sellers":  403,
+                                    "users":  403,
+                                    "roles":  403,
+                                    "teams":  403
+                                }
+                 },
+                 {
+                     "role":  "SELLER_EXTERNAL",
+                     "status":  {
+                                    "customers/399b5dc2-3e17-4d47-8a53-fb89340d35dc/equipment":  200,
+                                    "leads/queue":  403,
+                                    "leads":  403,
+                                    "sellers":  403,
+                                    "users":  403,
+                                    "roles":  403,
+                                    "teams":  403
+                                }
+                 }
+             ]
+}

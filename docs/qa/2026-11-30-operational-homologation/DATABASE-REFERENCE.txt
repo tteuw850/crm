@@ -1,0 +1,2 @@
+﻿# Banco
+Container atlantic-crm-postgres, pgvector/pgvector:pg17, host 127.0.0.1:5434, DB crm_atlantic_drones, conta restrita crm_atlantic_app. 26/11: saudável, pg_isready OK, sem tabelas de negócio na consulta, vector 0.8.7 e extensões citext/pgcrypto/pg_trgm/uuid-ossp. Credenciais locais ignoradas; nunca imprimir. Conta de migration separada ainda pendente; validar propriedade e grants antes de usar. Flyway desativado até aprovação; ddl-auto=validate após schema. Testcontainers isolado; sem clean/drop/truncate/update. Reservar versões SQL e testar antes de aplicar.

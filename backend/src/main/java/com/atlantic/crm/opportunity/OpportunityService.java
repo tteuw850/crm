@@ -127,12 +127,13 @@ public final class OpportunityService {
             Access a=access(at);require(a,READ);require(a,CREATE);Create c=OpportunityInput.create(input);
             UUID owner=c.assigneeId()==null?a.userId():c.assigneeId();
             if(!a.userId().equals(owner))require(a,ASSIGN);
-            destination(a,a.teamId(),owner);
+            UUID team=a.scope()==Scope.GLOBAL?repo.destinationTeam(owner):a.teamId();
+            destination(a,team,owner);
             if(!policy.initialApproved(a.role(),c.stage(),c.data())||!policy.stageApproved(a.role(),c.stage())||!policy.dataApproved(a.role(),c.stage(),c.data()))throw forbidden();
-            if(c.customerId()!=null||c.leadId()!=null){require(a,LINK);references(a,a.teamId(),owner,c.customerId(),c.leadId());}
+            if(c.customerId()!=null||c.leadId()!=null){require(a,LINK);references(a,team,owner,c.customerId(),c.leadId());}
             Create normalized=new Create(c.data(),c.stage(),owner,c.customerId(),c.leadId());
             Receipt result=execute(a,"POST","/api/v1/opportunities",key,normalized,()->{
-                Instant now=clock.instant();UUID id=repo.insert(a,normalized,owner,now);
+                Instant now=clock.instant();UUID id=repo.insert(new Access(a.userId(),a.authzVersion(),a.role(),a.scope(),team,a.capabilities()),normalized,owner,now);
                 repo.history(id,0,null,c.stage(),null,Outcome.OPEN,null,a.userId(),now);at.success(id);return receipt(201,id,0);
             });
             UUID id=UUID.fromString(json.readTree(result.json()).get("id").asText());

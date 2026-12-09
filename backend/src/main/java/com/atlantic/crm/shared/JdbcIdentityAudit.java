@@ -25,7 +25,7 @@ public final class JdbcIdentityAudit implements IdentityPorts.Audit {
     private void write(IdentityPorts.Event e) {
         TransactionGuard.require(jdbc);
         if(e.action()==null||e.action().length()>255||e.targetType()==null||e.targetType().length()>50||
-            !Set.of("USER","ROLE","TEAM","SELLER","SESSION","API").contains(e.targetType()) ||
+            !Set.of("USER","ROLE","TEAM","SELLER","SESSION","API","CUSTOMER","NOTICE","OPPORTUNITY","TASK","IMPORTCSV","LEAD","VISIT","AFTERSALES","CAMPAIGN","ROUTING_CALENDAR","CONVERSATION","ATTACHMENT","MESSAGE","EQUIPMENT","PROPOSAL").contains(e.targetType()) ||
             e.correlationId()==null||e.at()==null||!e.protectedMetadata().keySet().stream().allMatch("reason"::equals) ||
             e.protectedMetadata().values().stream().anyMatch(v->v.length()>500))
             throw new IllegalArgumentException("Invalid audit event");

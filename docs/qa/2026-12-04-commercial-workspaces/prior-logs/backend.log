@@ -1,0 +1,235 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.atlantic:crm >--------------------------
+[INFO] Building Atlantic CRM 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 191 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-commercial-workspaces-20261201/backend/src/main/java/com/atlantic/crm/aftersales/AfterSalesService.java: Some input files use or override a deprecated API.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-commercial-workspaces-20261201/backend/src/main/java/com/atlantic/crm/aftersales/AfterSalesService.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 4 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ crm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 66 source files with javac [debug parameters release 21] to target\test-classes
+[WARNING] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-commercial-workspaces-20261201/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java:[92,81] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to com.atlantic.crm.identity.IdentityPorts.Principal for a varargs call
+  cast to com.atlantic.crm.identity.IdentityPorts.Principal[] for a non-varargs call and to suppress this warning
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-commercial-workspaces-20261201/backend/src/test/java/com/atlantic/crm/aftersales/AfterSalesPostgresTest.java: Some input files use or override a deprecated API.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-commercial-workspaces-20261201/backend/src/test/java/com/atlantic/crm/aftersales/AfterSalesPostgresTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-commercial-workspaces-20261201/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java: D:\CRM-Atlantic-Dev-20261130\backend\target\qa-commercial-workspaces-20261201\backend\src\test\java\com\atlantic\crm\equipment\EquipmentServiceTest.java uses unchecked or unsafe operations.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-commercial-workspaces-20261201/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atlantic.crm.equipment.EquipmentPostgresTest
+16:37:02.315 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+16:37:02.318 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+16:37:02.371 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+16:37:03.612 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+16:37:08.388 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+16:37:08.388 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+16:37:08.463 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop (containerized)
+  Total Memory: 3810 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+16:37:10.624 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+16:37:11.185 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+16:37:19.837 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 89c0c728311b32e0c269514ab57efe295d4c7fe2b488cf102710d9a542d9004b
+16:37:46.365 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT35.7411734S
+16:37:46.529 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+16:37:46.529 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+16:37:46.530 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+16:37:46.531 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+16:37:50.246 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: 92a20931e0109991532168b76e9ea44af26f763e56763f2d1b9e8447db7d689b
+16:38:27.712 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT41.1815946S
+16:38:27.713 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:64153/equipment_a112_test?loggerLevel=OFF)
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 124.9 s -- in com.atlantic.crm.equipment.EquipmentPostgresTest
+[INFO] Running com.atlantic.crm.identity.IdentityPostgresTest
+16:39:06.655 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+16:39:09.377 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: 443c32a4189892dd015e944b65663ce7202fc4e8facde3eed58faa1cfdf8dc41
+16:39:41.035 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT34.3798708S
+16:39:41.035 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:55388/identity_a103_test?loggerLevel=OFF)
+16:39:41.699 [main] INFO org.hibernate.orm.jpa -- HHH008540: Processing PersistenceUnitInfo [name: default]
+16:39:41.810 [main] INFO org.hibernate.orm.core -- HHH000001: Hibernate ORM core version 7.4.15.Final
+16:39:43.201 [main] INFO org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo -- No LoadTimeWeaver setup: ignoring JPA class transformer
+16:39:43.827 [main] INFO org.hibernate.orm.connections.pooling -- HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:55388/identity_a103_test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: identity_a103_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+16:39:45.736 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.1.6.Final
+16:39:48.946 [main] INFO org.hibernate.orm.core -- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+16:39:49.803 [main] INFO org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean -- Initialized JPA EntityManagerFactory for persistence unit 'default'
+16:40:09.881 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:40:09.881 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:40:09.885 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 3 ms
+16:40:16.405 [main] INFO org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean -- Closing JPA EntityManagerFactory for persistence unit 'default'
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 75.24 s -- in com.atlantic.crm.identity.IdentityPostgresTest
+[INFO] Running com.atlantic.crm.lead.LeadPostgresTest
+16:40:22.211 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+16:40:25.628 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: 3fca43c0fc486853c8f116134fcfa07c1013a95ea99ff06a88307a9c9f3abe70
+16:40:43.300 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT21.0890208S
+16:40:43.300 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:60841/lead_a113_test?loggerLevel=OFF)
+16:40:58.877 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:40:58.877 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:40:58.877 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 54.69 s -- in com.atlantic.crm.lead.LeadPostgresTest
+[INFO] Running com.atlantic.crm.operational.LocalOperationalGateTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.atlantic.crm.operational.LocalOperationalGateTest
+[INFO] Running com.atlantic.crm.security.A108HttpPostgresTest
+16:41:17.327 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+16:41:19.367 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: 4f7bf6123db3896cf232df180b701b2b8352a0516e57fad6b38ae0c97c0568e7
+16:41:27.931 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT10.6045345S
+16:41:27.931 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:56760/security_a108_test?loggerLevel=OFF)
+16:41:29.745 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-01T16:41:30.292-03:00  INFO 17920 --- [atlantic-crm] [           main] c.a.crm.security.A108HttpPostgresTest    : Starting A108HttpPostgresTest using Java 21.0.12.1 with PID 17920 (started by Administrador in D:\CRM-Atlantic-Dev-20261130\backend\target\qa-commercial-workspaces-20261201\backend)
+2026-12-01T16:41:30.292-03:00  INFO 17920 --- [atlantic-crm] [           main] c.a.crm.security.A108HttpPostgresTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T16:41:32.328-03:00  INFO 17920 --- [atlantic-crm] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T16:41:32.391-03:00  INFO 17920 --- [atlantic-crm] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 39 ms. Found 0 JPA repository interfaces.
+2026-12-01T16:41:33.342-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-01T16:41:33.382-03:00  INFO 17920 --- [atlantic-crm] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T16:41:33.382-03:00  INFO 17920 --- [atlantic-crm] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-01T16:41:33.586-03:00  INFO 17920 --- [atlantic-crm] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3268 ms
+2026-12-01T16:41:33.938-03:00  INFO 17920 --- [atlantic-crm] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-01T16:41:33.974-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T16:41:33.990-03:00  INFO 17920 --- [atlantic-crm] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:56760/security_a108_test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: security_a108_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T16:41:34.094-03:00  INFO 17920 --- [atlantic-crm] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T16:41:34.141-03:00  INFO 17920 --- [atlantic-crm] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T16:41:35.579-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T16:41:35.649-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 52176 (http) with context path '/'
+2026-12-01T16:41:35.655-03:00  INFO 17920 --- [atlantic-crm] [           main] c.a.crm.security.A108HttpPostgresTest    : Started A108HttpPostgresTest in 5.931 seconds (process running for 275.562)
+2026-12-01T16:41:37.436-03:00  INFO 17920 --- [atlantic-crm] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T16:41:37.436-03:00  INFO 17920 --- [atlantic-crm] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T16:41:37.437-03:00  INFO 17920 --- [atlantic-crm] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-01T16:42:00.724-03:00 ERROR 17920 --- [atlantic-crm] [1-auto-1-exec-6] c.a.crm.security.filter.ApiDenials       : API audit unavailable; correlation=acdaddb9-e61f-4c56-9b70-80003e21ef87
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.79 s -- in com.atlantic.crm.security.A108HttpPostgresTest
+[INFO] Running com.atlantic.crm.security.CommercialHttpPostgresTest
+2026-12-01T16:42:06.758-03:00  INFO 17920 --- [atlantic-crm] [           main] tc.postgres:17-alpine                    : Creating container for image: postgres:17-alpine
+2026-12-01T16:42:08.885-03:00  INFO 17920 --- [atlantic-crm] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine is starting: cf3e6d2e6c30ea08ab009611ab8bc6007226fe45cfa80b72aae5a786b81b7aa0
+2026-12-01T16:42:17.430-03:00  INFO 17920 --- [atlantic-crm] [           main] tc.postgres:17-alpine                    : Container postgres:17-alpine started in PT10.6725007S
+2026-12-01T16:42:17.431-03:00  INFO 17920 --- [atlantic-crm] [           main] tc.postgres:17-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:54865/commercial_http_test?loggerLevel=OFF)
+2026-12-01T16:42:17.443-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.3)
+
+2026-12-01T16:42:17.467-03:00  INFO 17920 --- [atlantic-crm] [           main] c.a.c.s.CommercialHttpPostgresTest       : Starting CommercialHttpPostgresTest using Java 21.0.12.1 with PID 17920 (started by Administrador in D:\CRM-Atlantic-Dev-20261130\backend\target\qa-commercial-workspaces-20261201\backend)
+2026-12-01T16:42:17.467-03:00  INFO 17920 --- [atlantic-crm] [           main] c.a.c.s.CommercialHttpPostgresTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-01T16:42:17.858-03:00  INFO 17920 --- [atlantic-crm] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-01T16:42:17.884-03:00  INFO 17920 --- [atlantic-crm] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 26 ms. Found 0 JPA repository interfaces.
+2026-12-01T16:42:17.977-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-01T16:42:17.978-03:00  INFO 17920 --- [atlantic-crm] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-01T16:42:17.979-03:00  INFO 17920 --- [atlantic-crm] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-01T16:42:18.018-03:00  INFO 17920 --- [atlantic-crm] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 550 ms
+2026-12-01T16:42:19.113-03:00  INFO 17920 --- [atlantic-crm] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-01T16:42:19.125-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-01T16:42:19.138-03:00  INFO 17920 --- [atlantic-crm] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:54865/commercial_http_test?loggerLevel=OFF]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.12
+	Default catalog/schema: commercial_http_test/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-01T16:42:19.218-03:00  INFO 17920 --- [atlantic-crm] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-01T16:42:19.290-03:00  INFO 17920 --- [atlantic-crm] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-01T16:42:19.926-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-01T16:42:19.942-03:00  INFO 17920 --- [atlantic-crm] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 62705 (http) with context path '/'
+2026-12-01T16:42:19.946-03:00  INFO 17920 --- [atlantic-crm] [           main] c.a.c.s.CommercialHttpPostgresTest       : Started CommercialHttpPostgresTest in 2.503 seconds (process running for 319.847)
+2026-12-01T16:42:21.609-03:00  INFO 17920 --- [atlantic-crm] [1-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-01T16:42:21.610-03:00  INFO 17920 --- [atlantic-crm] [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-01T16:42:21.611-03:00  INFO 17920 --- [atlantic-crm] [1-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[ERROR] Tests run: 16, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 78.70 s <<< FAILURE! -- in com.atlantic.crm.security.CommercialHttpPostgresTest
+[ERROR] com.atlantic.crm.security.CommercialHttpPostgresTest.workspaceAdministrativeReadAndDeniedAccess -- Time elapsed: 4.016 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <403> but was: <404>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:201)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:152)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:147)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:558)
+	at com.atlantic.crm.security.CommercialHttpPostgresTest.workspaceAdministrativeReadAndDeniedAccess(CommercialHttpPostgresTest.java:406)
+
+[INFO] Running com.atlantic.crm.security.InitialGrantMatrixTest
+V7_MATRIX_ROWS 402 HUMAN_CODES 100
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.atlantic.crm.security.InitialGrantMatrixTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CommercialHttpPostgresTest.workspaceAdministrativeReadAndDeniedAccess:406 expected: <403> but was: <404>
+[INFO] 
+[ERROR] Tests run: 77, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  07:20 min
+[INFO] Finished at: 2026-12-01T16:43:26-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project crm: There are test failures.
+[ERROR] 
+[ERROR] See D:\CRM-Atlantic-Dev-20261130\backend\target\qa-commercial-workspaces-20261201\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

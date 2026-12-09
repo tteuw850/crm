@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.atlantic.crm.lead.LeadPostgresTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.59 s -- in com.atlantic.crm.lead.LeadPostgresTest

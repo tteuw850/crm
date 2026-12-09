@@ -1,0 +1,101 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.atlantic:crm >--------------------------
+[INFO] Building Atlantic CRM 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 198 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/backend/src/main/java/com/atlantic/crm/aftersales/AfterSalesService.java: Some input files use or override a deprecated API.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/backend/src/main/java/com/atlantic/crm/aftersales/AfterSalesService.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 4 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ crm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 69 source files with javac [debug parameters release 21] to target\test-classes
+[WARNING] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java:[92,81] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to com.atlantic.crm.identity.IdentityPorts.Principal for a varargs call
+  cast to com.atlantic.crm.identity.IdentityPorts.Principal[] for a non-varargs call and to suppress this warning
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/backend/src/test/java/com/atlantic/crm/aftersales/AfterSalesPostgresTest.java: Some input files use or override a deprecated API.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/backend/src/test/java/com/atlantic/crm/aftersales/AfterSalesPostgresTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java: D:\CRM-Atlantic-Dev-20261130\backend\target\qa-proposal-final-20261204\backend\src\test\java\com\atlantic\crm\equipment\EquipmentServiceTest.java uses unchecked or unsafe operations.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atlantic.crm.message.MessagePostgresTest
+14:01:30.602 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+14:01:30.608 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+14:01:30.815 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+14:01:31.110 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+14:01:31.561 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+14:01:31.562 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+14:01:31.584 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop (containerized)
+  Total Memory: 3810 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+14:01:31.730 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+14:01:31.813 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+14:01:32.942 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: cd869de1988adebdb5f81321125e810bbdf74f524891f6a8eb19c1581eabe136
+14:01:35.026 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT3.2963278S
+14:01:35.036 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+14:01:35.036 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+14:01:35.037 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+14:01:35.038 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+14:01:36.721 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: 083673bfbcbf47a1c076fee411f5c1f9af171b0d68853ae3fc2988647db78470
+14:01:41.967 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT6.9296023S
+14:01:41.968 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:62548/message_a205_test?loggerLevel=OFF)
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 14.19 s <<< FAILURE! -- in com.atlantic.crm.message.MessagePostgresTest
+[ERROR] com.atlantic.crm.message.MessagePostgresTest -- Time elapsed: 14.19 s <<< ERROR!
+java.nio.file.NoSuchFileException: ..\docs\qa\ATTENDANCE-FIXTURES.json
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+	at java.base/sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:234)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.Files.readAllBytes(Files.java:3281)
+	at java.base/java.nio.file.Files.readString(Files.java:3359)
+	at java.base/java.nio.file.Files.readString(Files.java:3318)
+	at com.atlantic.crm.message.MessagePostgresTest.loadFixture(MessagePostgresTest.java:47)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   MessagePostgresTest.loadFixture:47 » NoSuchFile ..\docs\qa\ATTENDANCE-FIXTURES.json
+[INFO] 
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  31.352 s
+[INFO] Finished at: 2026-12-04T14:01:45-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project crm: 
+[ERROR] 
+[ERROR] See D:\CRM-Atlantic-Dev-20261130\backend\target\qa-proposal-final-20261204\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

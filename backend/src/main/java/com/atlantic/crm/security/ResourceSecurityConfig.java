@@ -36,7 +36,7 @@ import tools.jackson.databind.json.JsonMapper;
 @ConditionalOnProperty(name="crm.api.enabled",havingValue="true")
 public class ResourceSecurityConfig {
     private final URI origin;
-    private final boolean dev;
+    private final boolean dev,commercial,customers,opportunities,tasks,imports,visits,aftersales,campaigns,routingAdmin,readWorkspaces,proposalLab;
     private final byte[] csrfKey, rateKey, cursorKey;
     public ResourceSecurityConfig(Environment env) {
         if(!env.getProperty("crm.auth.enabled",Boolean.class,false)||!env.getProperty("crm.identity.enabled",Boolean.class,false))
@@ -47,6 +47,18 @@ public class ResourceSecurityConfig {
         try { origin=URI.create(env.getRequiredProperty("crm.api.browser-origin")); }
         catch(RuntimeException ex) { throw new IllegalStateException("Explicit browser origin required"); }
         dev=env.getProperty("crm.api.dev-loopback",Boolean.class,false);
+        commercial=env.getProperty("crm.commercial.enabled",Boolean.class,false);
+        customers=commercial&&env.getProperty("crm.customer.enabled",Boolean.class,false);
+        opportunities=commercial&&env.getProperty("crm.opportunity.enabled",Boolean.class,false);
+        tasks=commercial&&env.getProperty("crm.task.enabled",Boolean.class,false);
+        imports=commercial&&env.getProperty("crm.importcsv.enabled",Boolean.class,false);
+        visits=commercial&&env.getProperty("crm.visit.enabled",Boolean.class,false);
+        aftersales=commercial&&env.getProperty("crm.aftersales.enabled",Boolean.class,false);
+        campaigns=commercial&&env.getProperty("crm.campaign.audience.enabled",Boolean.class,false);
+        routingAdmin=commercial&&env.getProperty("crm.routing.admin.enabled",Boolean.class,false);
+        readWorkspaces=commercial&&env.getProperty("crm.commercial.read-workspaces.enabled",Boolean.class,false);
+        proposalLab=env.getProperty("crm.proposal.enabled",Boolean.class,false);
+        if(proposalLab&&(!dev||!commercial||env.getProperty("crm.local-operational.enabled",Boolean.class,false)||Arrays.asList(env.getActiveProfiles()).contains("local-operational")))throw new IllegalStateException("Proposal laboratory only");
         csrfKey=secret(env,"crm.api.csrf-key"); rateKey=secret(env,"crm.api.rate-key"); cursorKey=secret(env,"crm.api.cursor-key");
         if(Arrays.equals(csrfKey,rateKey)||Arrays.equals(csrfKey,cursorKey)||Arrays.equals(rateKey,cursorKey))
             throw new IllegalStateException("Separate keys required");
@@ -59,6 +71,7 @@ public class ResourceSecurityConfig {
         } catch(RuntimeException ex) { throw new IllegalStateException("Missing or invalid API secret"); }
     }
     @Bean @ConditionalOnMissingBean(Clock.class) Clock crmClock() { return Clock.systemUTC(); }
+    @Bean IdentityCursor commercialCursor(){return new IdentityCursor(cursorKey);}
     @Bean("crmApiJson") ObjectMapper crmApiJson() { return JsonMapper.builder().build(); }
     @Bean LocalContainerEntityManagerFactoryBean entityManagerFactory(DataSource ds) {
         var f=new LocalContainerEntityManagerFactoryBean(); f.setDataSource(ds);
@@ -75,7 +88,10 @@ public class ResourceSecurityConfig {
         return new JdbcIdentityAudit(jdbc,json);
     }
     @Bean JdbcIdempotency identityIdempotency(JdbcTemplate jdbc) { return new JdbcIdempotency(jdbc); }
-    @Bean JdbcAuthRepository authRepository(JdbcTemplate jdbc) { return new JdbcAuthRepository(jdbc); }
+    @Bean JdbcAuthRepository authRepository(JdbcTemplate jdbc,org.springframework.beans.factory.ObjectProvider<com.atlantic.crm.proposal.ProposalPolicy> provider) {
+        if(!proposalLab)return new JdbcAuthRepository(jdbc);
+        var policy=provider.getObject();return new JdbcAuthRepository(jdbc,(role,cap,teams)->com.atlantic.crm.proposal.ProposalLabConfig.projected(policy,role,cap,teams));
+    }
     @Bean AuthTransactions authTransactions(JpaTransactionManager tm,IdentityPorts.Audit audit,Clock clock) {
         return new AuthTransactions(tm,audit,clock);
     }
@@ -131,8 +147,57 @@ public class ResourceSecurityConfig {
             .addFilterBefore(new ApiOriginFilter(cors,denials),CorsFilter.class)
             .addFilterBefore(new ApiSessionFilter(sessions,verifier,denials),AnonymousAuthenticationFilter.class)
             .addFilterAfter(new ApiBodyLimitFilter(denials),ApiSessionFilter.class)
-            .authorizeHttpRequests(a->a
-                .requestMatchers(HttpMethod.GET,"/api/v1/auth/csrf").permitAll()
+            .authorizeHttpRequests(a->{
+                if(commercial){
+                    a.requestMatchers(HttpMethod.GET,"/api/v1/notices","/api/v1/notices/history","/api/v1/customers/{id}/last-purchase").authenticated();
+                    a.requestMatchers(HttpMethod.POST,"/api/v1/notices").authenticated();
+                }
+                if(imports)a.requestMatchers(HttpMethod.POST,"/api/v1/lead-imports/preview","/api/v1/lead-imports").authenticated();
+                if(readWorkspaces){
+ a.requestMatchers(HttpMethod.GET,"/api/v1/customers/{id}/equipment","/api/v1/customers/{id}/equipment/{equipment}/history","/api/v1/leads","/api/v1/leads/queue","/api/v1/leads/assignees","/api/v1/leads/{id}","/api/v1/leads/{id}/history").authenticated();
+ a.requestMatchers(HttpMethod.POST,"/api/v1/customers/{id}/equipment").authenticated();
+ a.requestMatchers(HttpMethod.PUT,"/api/v1/customers/{id}/equipment/{equipment}","/api/v1/leads/{id}/classification","/api/v1/leads/{id}/assignee","/api/v1/leads/{id}/claim","/api/v1/leads/{id}/transfer").authenticated();
+}
+                  if(routingAdmin){
+                    a.requestMatchers(HttpMethod.GET,"/api/v1/routing/calendar","/api/v1/routing/alerts").authenticated();
+                    a.requestMatchers(HttpMethod.PUT,"/api/v1/routing/calendar").authenticated();
+                }
+                if(campaigns){
+                    a.requestMatchers(HttpMethod.GET,"/api/v1/campaigns","/api/v1/campaigns/teams","/api/v1/campaigns/{id}","/api/v1/campaigns/{id}/opportunities","/api/v1/campaigns/{id}/conversions").authenticated();
+                    a.requestMatchers(HttpMethod.POST,"/api/v1/campaigns").authenticated();
+                    a.requestMatchers(HttpMethod.PATCH,"/api/v1/campaigns/{id}").authenticated();
+                    a.requestMatchers(HttpMethod.PUT,"/api/v1/campaigns/{id}/opportunities/{opportunity}").authenticated();
+                }
+                if(aftersales){
+                    a.requestMatchers(HttpMethod.GET,"/api/v1/aftersales","/api/v1/aftersales/{id}","/api/v1/aftersales/{id}/history","/api/v1/commercial/synthetic-sales").authenticated();
+                    a.requestMatchers(HttpMethod.POST,"/api/v1/aftersales").authenticated();
+                    a.requestMatchers(HttpMethod.PATCH,"/api/v1/aftersales/{id}").authenticated();
+                    a.requestMatchers(HttpMethod.PUT,"/api/v1/aftersales/{id}/state","/api/v1/aftersales/{id}/responsible","/api/v1/aftersales/{id}/tracking").authenticated();
+                }
+                if(visits){
+                    a.requestMatchers(HttpMethod.GET,"/api/v1/visits","/api/v1/visits/{id}","/api/v1/visits/{id}/history","/api/v1/commercial/visit-customers").authenticated();
+                    a.requestMatchers(HttpMethod.POST,"/api/v1/visits").authenticated();
+                    a.requestMatchers(HttpMethod.PUT,"/api/v1/visits/{id}","/api/v1/visits/{id}/state").authenticated();
+                }
+                if(opportunities||tasks||imports||visits||aftersales)a.requestMatchers(HttpMethod.GET,"/api/v1/commercial/assignees").authenticated();
+                if(proposalLab){
+                    a.requestMatchers(HttpMethod.GET,"/api/v1/proposals","/api/v1/proposals/{id}","/api/v1/proposals/{id}/history","/api/v1/proposals/{id}/revisions/{revision}","/api/v1/proposals/{id}/revisions/{revision}/document","/api/v1/proposals/{id}/simulations","/api/v1/proposals/{id}/destinations","/api/v1/proposals/{id}/dispatches").authenticated();
+                    a.requestMatchers(HttpMethod.POST,"/api/v1/proposals","/api/v1/proposals/{id}/revisions","/api/v1/proposals/{id}/simulations","/api/v1/proposals/{id}/dispatches").authenticated();
+                    a.requestMatchers(HttpMethod.PUT,"/api/v1/proposals/{id}/state","/api/v1/proposals/{id}/acceptance").authenticated();
+                }
+                if(opportunities){
+                    a.requestMatchers(HttpMethod.GET,"/api/v1/opportunities","/api/v1/opportunities/{id}","/api/v1/opportunities/{id}/history").authenticated();
+                    a.requestMatchers(HttpMethod.POST,"/api/v1/opportunities").authenticated();
+                    a.requestMatchers(HttpMethod.PATCH,"/api/v1/opportunities/{id}").authenticated();
+                    a.requestMatchers(HttpMethod.PUT,"/api/v1/opportunities/{id}/stage","/api/v1/opportunities/{id}/outcome","/api/v1/opportunities/{id}/assignee","/api/v1/opportunities/{id}/links").authenticated();
+                }
+                if(tasks){
+                    a.requestMatchers(HttpMethod.GET,"/api/v1/tasks","/api/v1/tasks/{id}","/api/v1/tasks/{id}/history").authenticated();
+                    a.requestMatchers(HttpMethod.POST,"/api/v1/tasks","/api/v1/tasks/{id}/complete","/api/v1/tasks/{id}/cancel").authenticated();
+                    a.requestMatchers(HttpMethod.PUT,"/api/v1/tasks/{id}").authenticated();
+                }
+                if(customers){a.requestMatchers(HttpMethod.GET,"/api/v1/customers","/api/v1/customers/{id}","/api/v1/commercial/assignees").authenticated();a.requestMatchers(HttpMethod.POST,"/api/v1/customers").authenticated();}
+                a.requestMatchers(HttpMethod.GET,"/api/v1/auth/csrf").permitAll()
                 .requestMatchers(HttpMethod.POST,"/api/v1/auth/login","/api/v1/auth/logout").permitAll()
                 .requestMatchers(HttpMethod.GET,"/api/v1/auth/me","/api/v1/auth/sessions","/api/v1/users","/api/v1/users/{id}",
                     "/api/v1/roles","/api/v1/teams","/api/v1/sellers").authenticated()
@@ -141,6 +206,6 @@ public class ResourceSecurityConfig {
                 .requestMatchers(HttpMethod.PATCH,"/api/v1/users/{id}","/api/v1/teams/{id}","/api/v1/sellers/{id}").authenticated()
                 .requestMatchers(HttpMethod.PUT,"/api/v1/users/{id}/role","/api/v1/teams/{id}/members").authenticated()
                 .requestMatchers(HttpMethod.DELETE,"/api/v1/auth/sessions/{id}").authenticated()
-                .anyRequest().denyAll()).build();
+                .anyRequest().denyAll();}).build();
     }
 }

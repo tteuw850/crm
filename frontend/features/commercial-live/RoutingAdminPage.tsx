@@ -1,0 +1,17 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {work,Gate,field,button,panel,fmt,errorText,useCommands} from './work-ui';
+import {type RoutingCalendar,type RoutingAlert} from './work-client';
+function Calendar(){
+ const [value,setValue]=useState<RoutingCalendar|null>(null),[date,setDate]=useState(''),[error,setError]=useState(''),[loading,setLoading]=useState(true),[rev,refresh]=useState(0);
+ const cmd=useCommands(()=>refresh(n=>n+1));
+ useEffect(()=>{const ac=new AbortController();setLoading(true);setError('');work.routingCalendar(ac.signal).then(v=>{if(!ac.signal.aborted)setValue(v)}).catch(e=>{if(!ac.signal.aborted)setError(errorText(e))}).finally(()=>{if(!ac.signal.aborted)setLoading(false)});return()=>ac.abort()},[rev]);
+ return <section className="space-y-3 p-4"><h1 className="text-2xl font-semibold">Calendário de distribuição</h1><p>Segunda a sexta, 08h–18h, horário de São Paulo. O tempo útil consumido é preservado no recálculo.</p><p>Scheduler operacional desativado.</p>{loading&&<p>Carregando calendário...</p>}{[error,cmd.error].filter(Boolean).map((e,i)=><p key={i} role="alert">{e}</p>)}{cmd.message&&<p role="status">{cmd.message}</p>}{value&&!loading&&<div className={panel+' space-y-3'}><p>Versão {value.version}</p><label>Feriado<input type="date" className={field} min="2000-01-01" max="2099-12-31" value={date} onChange={e=>setDate(e.target.value)}/></label><button className={button} disabled={!date||value.holidays.includes(date)||value.holidays.length>=500||cmd.busy} onClick={()=>{setValue({...value,holidays:[...value.holidays,date].sort()});setDate('')}}>Adicionar feriado</button>{value.holidays.map(d=><div key={d} className="flex gap-2 items-center"><span>{d}</span><button className={button} disabled={cmd.busy} onClick={()=>setValue({...value,holidays:value.holidays.filter(x=>x!==d)})}>Remover</button></div>)}<button className={button} disabled={cmd.busy} onClick={()=>void cmd.run(JSON.stringify(value),(k,s)=>work.saveRoutingCalendar(value,k,s))}>Salvar e recalcular</button></div>}<button className={button} disabled={cmd.busy} onClick={()=>refresh(n=>n+1)}>Atualizar</button></section>
+}
+function Alerts(){
+ const [rows,setRows]=useState<RoutingAlert[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(''),[rev,refresh]=useState(0);
+ useEffect(()=>{const ac=new AbortController();setRows([]);setError('');setLoading(true);work.routingAlerts(ac.signal).then(v=>{if(!ac.signal.aborted)setRows(v)}).catch(e=>{if(!ac.signal.aborted)setError(errorText(e))}).finally(()=>{if(!ac.signal.aborted)setLoading(false)});return()=>ac.abort()},[rev]);
+ return <section className="space-y-3 p-4"><h1 className="text-2xl font-semibold">Alertas de escalonamento</h1><p>Últimos 100 alertas autorizados. Três tentativas expiradas.</p><button className={button} onClick={()=>refresh(n=>n+1)}>Atualizar</button>{loading&&<p>Carregando...</p>}{error&&<p role="alert">{error}</p>}{!loading&&!error&&!rows.length&&<p>Nenhum alerta disponível.</p>}{rows.map(a=><article className={panel} key={a.key.conversationId+a.key.episodeId}><strong>Atendimento escalonado</strong><p>{fmt(a.createdAt)}</p><p className="break-all">Conversa: {a.key.conversationId}</p><p className="break-all">Equipe: {a.key.teamId}</p></article>)}</section>
+}
+export function RoutingCalendarPage(){return <Gate cap="routing.calendar.manage" title="Calendário de distribuição"><Calendar/></Gate>}
+export function RoutingAlertsPage(){return <Gate cap="alert.read" title="Alertas de escalonamento"><Alerts/></Gate>}

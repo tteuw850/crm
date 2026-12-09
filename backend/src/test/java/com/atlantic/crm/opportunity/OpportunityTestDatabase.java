@@ -55,7 +55,7 @@ final class OpportunityTestDatabase {
                 check(next_action is not null or next_action_date is null),
                 check((outcome='OPEN' and closed_at is null and loss_reason is null) or
                 (outcome='WON' and closed_at is not null and loss_reason is null) or
-                (outcome='LOST' and closed_at is not null and loss_reason is not null)));
+                (outcome='LOST' and closed_at is not null)));
             create index ix_opportunity_scope on opportunities(team_id,assignee_id,outcome,stage,id);
             create table opportunity_stage_history(id uuid primary key,opportunity_id uuid not null references opportunities(id),
                 version bigint not null,from_stage varchar(64),to_stage varchar(64) not null,from_outcome varchar(10),to_outcome varchar(10) not null,

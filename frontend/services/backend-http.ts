@@ -1,6 +1,9 @@
-﻿// Read-only transport for the development backend. Authentication and mutations
+// Read-only transport for the development backend. Authentication and mutations
 // require an approved identity/API contract; no browser credentials are forwarded.
-const backendOrigin = 'http://127.0.0.1:8081';
+function origin(value:string|undefined){
+ if(!value)throw new Error('Backend não configurado');
+ const u=new URL(value);if(u.protocol!=='http:'||!['127.0.0.1','localhost'].includes(u.hostname)||!u.port||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw new Error('Origem inválida');return u.origin;
+}
 export type BackendPath = '/actuator/health' | `/api/v1/${string}`;
 
 export class HttpError extends Error {
@@ -11,6 +14,7 @@ export class HttpError extends Error {
 }
 
 export async function requestJson(path: BackendPath, fetcher: typeof fetch = fetch): Promise<unknown> {
+  const backendOrigin=origin(process.env.CRM_BFF_BACKEND);
   const url = new URL(path, backendOrigin);
   if (url.origin !== backendOrigin ||
       (url.pathname !== '/actuator/health' && !url.pathname.startsWith('/api/v1/'))) {

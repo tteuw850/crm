@@ -33,7 +33,7 @@ final class ConversationInput {
     }
     static Filter filter(Filter f){
         if(f==null||f.limit()<1||f.limit()>100||f.q()!=null&&(f.q().isBlank()||f.q().length()>100))throw bad();
-        if(f.q()!=null)throw new IdentityException(409,"SEARCH_POLICY_PENDING");
+        if(f.q()!=null&&f.q().chars().anyMatch(Character::isISOControl))throw bad();
         return f;
     }
 }

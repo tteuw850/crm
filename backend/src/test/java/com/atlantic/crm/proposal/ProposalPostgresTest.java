@@ -32,7 +32,7 @@ class ProposalPostgresTest {
     static final JsonMapper JSON=JsonMapper.builder().build();
     static final Clock CLOCK=Clock.fixed(Instant.parse("2026-11-26T15:00:00Z"),ZoneOffset.UTC);
     static final String PASSWORD="Synthetic-A119-Password",ORIGIN="https://crm.example.test";
-    static final Set<String> CAPABILITIES=Set.of(READ,CREATE,ASSIGN,REVISE,STATE,ACCEPT,HISTORY,CUSTOMER,OPPORTUNITY);
+    static final Set<String> CAPABILITIES=Set.of(READ,CREATE,ASSIGN,REVISE,STATE,ACCEPT,HISTORY,CUSTOMER,OPPORTUNITY,DOCUMENT,SIMULATE);
     static JdbcTemplate j;
     static JdbcTransactionManager manager;
     static Argon2idPasswords passwords;
@@ -44,7 +44,7 @@ class ProposalPostgresTest {
     AuthHttpSecurity http;
     ProposalTestDatabase.Audit audit;
     Set<String> approved;
-    boolean creationAllowed,priceAllowed,destinationAllowed,revisionAllowed,transitionAllowed,acceptanceAllowed;
+    boolean creationAllowed,priceAllowed,destinationAllowed,revisionAllowed,transitionAllowed,acceptanceAllowed,documentAllowed,simulationAllowed;
     Set<String> referencesAllowed;
     UUID teamA,teamB,master,supervisor,seller,peer,outsider,external;
     record Session(UUID user,String token){@Override public String toString(){return "Session[redacted]";}}
@@ -56,7 +56,7 @@ class ProposalPostgresTest {
         passwords=new Argon2idPasswords();hash=passwords.encode(PASSWORD);
     }
     @BeforeEach void reset(){
-        j.execute("truncate proposal_history,proposal_items,proposal_revisions,proposals,opportunity_stage_history,opportunities,leads,seller_profiles,customer_history,customer_favorites,customers,audit_events,idempotency_records,sessions,team_members,user_roles,role_permissions,permissions,teams,roles,users");
+        j.execute("truncate proposal_documents,proposal_fake_dispatches,proposal_history,proposal_items,proposal_revisions,proposals,opportunity_stage_history,opportunities,leads,seller_profiles,customer_history,customer_favorites,customers,audit_events,idempotency_records,sessions,team_members,user_roles,role_permissions,permissions,teams,roles,users");
         for(String role:List.of("MASTER","SUPERVISOR","SELLER_INTERNAL","SELLER_EXTERNAL"))
             j.update("insert into roles values(?,?,true)",UUID.randomUUID(),role);
         for(String cap:CAPABILITIES){
@@ -71,7 +71,7 @@ class ProposalPostgresTest {
         auth=new AuthSessionService(repo,tx,CLOCK);login=new AuthLoginService(repo,tx,passwords,new AuthRateLimiter(CLOCK,key()),CLOCK);
         http=new AuthHttpSecurity(URI.create(ORIGIN),false,key(),CLOCK);sessions=new AuthIdentitySessions(auth,http);
         // Explicit synthetic policy grants. Production has no approved adapter.
-        approved=ConcurrentHashMap.newKeySet();approved.addAll(CAPABILITIES);creationAllowed=true;priceAllowed=true;destinationAllowed=true;revisionAllowed=false;transitionAllowed=false;acceptanceAllowed=false;referencesAllowed=new HashSet<>();
+        approved=ConcurrentHashMap.newKeySet();approved.addAll(CAPABILITIES);creationAllowed=true;priceAllowed=true;destinationAllowed=true;revisionAllowed=false;transitionAllowed=false;acceptanceAllowed=false;documentAllowed=false;simulationAllowed=false;referencesAllowed=new HashSet<>();
         service=new ProposalService(new JdbcProposalRepository(j),sessions,policy(),
             new ProposalTestDatabase.Receipts(j),audit,new IdentityCursor(key()),JSON,CLOCK,manager);
     }
@@ -93,6 +93,8 @@ class ProposalPostgresTest {
     }
     ProposalPolicy policy(){return new ProposalPolicy(){
         public boolean approved(String r,String c,Scope s){return approved.contains(c);}
+        public boolean downloadApproved(String r,Scope s,Revision v){return documentAllowed;}
+        public boolean simulationApproved(String r,Scope s,State state,Revision v,Instant now){return simulationAllowed;}
         public boolean assigneeEligible(UUID a,UUID d,UUID t){return destinationAllowed;}
         public boolean referenceReadApproved(String r,String c,Scope s){return referencesAllowed.contains(c);}
         public boolean creationApproved(String r,UUID c,UUID o,Calculated d,Instant now){return creationAllowed;}
@@ -292,5 +294,84 @@ class ProposalPostgresTest {
             .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
         mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/v1/proposals/"+id+"/history").cookie(cookie))
             .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk());
+    }
+
+    @Test void pdfImmutableAuthorizedAndRevoked(){
+        Session s=signIn(seller),p=signIn(peer),o=signIn(outsider);UUID id=create(s,"Versão original","create");
+        status(403,()->as(s,()->service.document(id,1)));documentAllowed=true;
+        byte[] before=as(s,()->service.document(id,1));
+        assertThat(new String(before,java.nio.charset.StandardCharsets.ISO_8859_1)).startsWith("%PDF-1.4");
+        assertThat(as(s,()->service.document(id,1))).isEqualTo(before);
+        status(404,()->as(p,()->service.document(id,1)));status(404,()->as(o,()->service.document(id,1)));
+        revisionAllowed=true;as(s,()->service.revise(id,new Revise(0,1,State.DRAFT,terms("Versão alterada")),"revise"));
+        assertThat(as(s,()->service.document(id,1))).isEqualTo(before);assertThat(as(s,()->service.document(id,2))).isNotEqualTo(before);
+        j.update("update role_permissions set revoked_at=now() where role_id=(select id from roles where code='SELLER_INTERNAL') and permission_id=(select id from permissions where code=?)",DOCUMENT);
+        status(403,()->as(s,()->service.document(id,1)));
+        assertThat(count("select count(*) from proposal_revisions")).isEqualTo(2);
+    }
+    @Test void fakeDispatchIdempotencyRollbackAndNoStateChange()throws Exception{
+        Session s=signIn(seller),p=signIn(peer);UUID id=create(s,"Simulation","create");Simulate input=new Simulate(0,1);
+        documentAllowed=true;status(403,()->as(s,()->service.simulate(id,input,"denied")));simulationAllowed=true;
+        status(404,()->as(p,()->service.simulate(id,input,"other")));
+        audit.fail.set(true);status(503,()->as(s,()->service.simulate(id,input,"rollback")));
+        assertThat(count("select count(*) from proposal_fake_dispatches")).isZero();assertThat(count("select count(*) from idempotency_records")).isEqualTo(1);
+        var receipt=as(s,()->service.simulate(id,input,"simulation"));assertThat(receipt.status()).isEqualTo(201);
+        assertThat(as(s,()->service.simulate(id,input,"simulation"))).isEqualTo(receipt);
+        var result=as(s,()->service.simulations(id,10,null)).items().getFirst();
+        assertThat(result.status()).isEqualTo("SIMULATED");assertThat(result.documentSha256()).matches("[0-9a-f]{64}");
+        assertThat(result.documentSha256()).isEqualTo(java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(as(s,()->service.document(id,1)))));
+        assertThat(count("select count(*) from proposal_fake_dispatches")).isEqualTo(1);
+        assertThat(as(s,()->service.get(id)).state()).isEqualTo(State.DRAFT);assertThat(as(s,()->service.get(id)).sentRevision()).isNull();
+        assertThat(as(s,()->service.get(id)).version()).isZero();
+        revisionAllowed=true;as(s,()->service.revise(id,new Revise(0,1,State.DRAFT,terms("New")),"new-revision"));
+        status(409,()->as(s,()->service.simulate(id,input,"stale")));
+        j.update("update role_permissions set revoked_at=now() where role_id=(select id from roles where code='SELLER_INTERNAL') and permission_id=(select id from permissions where code=?)",SIMULATE);
+        status(403,()->as(s,()->service.simulate(id,input,"simulation")));
+        assertThat(count("select count(*) from proposal_fake_dispatches")).isEqualTo(1);
+    }
+    @Test void pdfHttpRealSessionAndCsrf()throws Exception{
+        Session s=signIn(seller),p=signIn(peer);UUID id=create(s,"Documento HTTP","create");documentAllowed=true;simulationAllowed=true;
+        var denials=new ApiDenials(audit,new ApiProblems(JSON),manager,CLOCK);
+        var mvc=MockMvcBuilders.standaloneSetup(new ProposalController(service)).addFilters(new ApiSessionFilter(sessions,http::validateSessionMutation,denials)).build();
+        var cookie=new Cookie(http.sessionCookieName(),s.token());
+        String path="/api/v1/proposals/"+id+"/revisions/1/document";
+        var result=mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(path).cookie(cookie))
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk())
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content().contentType("application/pdf"))
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header().string("Cache-Control","no-store")).andReturn();
+        assertThat(result.getResponse().getContentAsByteArray()).isEqualTo(as(s,()->service.document(id,1)));
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(path).cookie(new Cookie(http.sessionCookieName(),p.token())))
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isNotFound());
+        var req=new MockHttpServletRequest();req.setCookies(cookie);
+        var ac=new AuthController(login,auth,http,new AuthTransactions(manager,audit,CLOCK),new AuthRateLimiter(CLOCK,key()));
+        String csrf=ac.csrf(req).getBody().csrfToken();
+        String body="{\"expectedVersion\":0,\"expectedRevision\":1}";
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/v1/proposals/"+id+"/simulations").cookie(cookie).header("Origin",ORIGIN).header("Idempotency-Key","fake").contentType("application/json").content(body))
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isForbidden());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post("/api/v1/proposals/"+id+"/simulations").cookie(cookie).header("Origin",ORIGIN).header("X-CSRF-Token",csrf).header("Idempotency-Key","fake").contentType("application/json").content(body))
+            .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isCreated());
+    }
+
+    @Test void legacyDocumentRemainsIdenticalAndPersistedBytesAreVerified(){
+        Session s=signIn(seller);UUID id=create(s,"Legacy revision","create");
+        // Model an existing pre-V2 revision, with an original simulation hash.
+        j.update("update proposal_revisions set document_format='LEGACY_V1' where proposal_id=? and revision=1",id);
+        var snapshot=as(s,()->service.revision(id,1));
+        byte[] original=ProposalPdfLegacy.render(id,snapshot);
+        j.update("insert into proposal_fake_dispatches(id,proposal_id,revision,document_sha256,actor_id,occurred_at,status) values(?,?,?,?,?,?,'SIMULATED')",UUID.randomUUID(),id,1,ProposalPdf.digest(original),seller,java.sql.Timestamp.from(CLOCK.instant()));
+        documentAllowed=true;assertThat(as(s,()->service.document(id,1))).isEqualTo(original);
+        revisionAllowed=true;as(s,()->service.revise(id,new Revise(0,1,State.DRAFT,terms("Versão Ω atual")),"revise"));
+        assertThat(as(s,()->service.document(id,1))).isEqualTo(original);
+        assertThat(as(s,()->service.document(id,2))).isNotEqualTo(original);
+        assertThat(count("select count(*) from proposal_documents where proposal_id=?",id)).isEqualTo(2);
+        j.update("update proposal_documents set pdf_bytes=? where proposal_id=? and revision=1",new byte[]{1,2,3,4,5},id);
+        status(503,()->as(s,()->service.document(id,1)));
+    }
+    @Test void auditFailureRollsBackDocumentMaterialization(){
+        Session s=signIn(seller);UUID id=create(s,"Audit PDF","create");documentAllowed=true;
+        audit.fail.set(true);status(503,()->as(s,()->service.document(id,1)));
+        assertThat(count("select count(*) from proposal_documents where proposal_id=?",id)).isZero();
+        assertThat(as(s,()->service.document(id,1))).isNotEmpty();
+        assertThat(count("select count(*) from proposal_documents where proposal_id=?",id)).isEqualTo(1);
     }
 }

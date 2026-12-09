@@ -105,10 +105,43 @@ public final class ConversationService {
                 &&eligible(c,c.p.userId(),v.teamId(),ch)))out.add(a);
         return out;
     }
-    private View view(Context c,Conversation v,ChannelRef ch){return new View(v,actions(c,v,ch));}
+    private View view(Context c,Conversation v,ChannelRef ch){
+        var permitted=actions(c,v,ch);
+        if(policy.metadataOnly(c.p,v)){
+            v=new Conversation(v.id(),v.channelId(),null,null,null,v.teamId(),v.assigneeId(),v.state(),v.version(),
+                v.episodeId(),v.createdAt(),v.updatedAt(),v.lastActivityAt(),v.waitingSince(),null,v.closedAt());
+        }
+        return new View(v,permitted);
+    }
     public View get(UUID id){return boundary("GET /conversations/{id}",c->{
         Conversation v=existing(c,id,false);return view(c,v,channel(c,v.channelId()));
     });}
+    public record RoutingSummary(com.atlantic.crm.routing.RoutingLifecycle.CycleState state,int expiredAttempts,
+                                 Instant deadlineAt,Instant nextCheckAt,Instant escalatedAt){}
+    public Optional<RoutingSummary> routingSummary(UUID conversation){
+        return boundary("GET /conversations/{id}/routing",c->{
+            if(!policy.remoteSearchApproved())throw forbidden();
+            Conversation v=existing(c,conversation,true);
+            var projection=repo.routingSummary(v);
+            if(!c.p.equals(sessions.current())||!visible(c,v,channel(c,v.channelId())))throw missing();
+            success(c,"GET /conversations/{id}/routing",v,null);
+            return projection;
+        });
+    }
+    public record CustomerSummary(UUID id,String name,String city,String uf,UUID portfolioOwnerId,
+                                  String portfolioOwner,UUID teamId,String teamLabel){}
+    public Optional<CustomerSummary> customerSummary(UUID conversation){
+        return boundary("GET /conversations/{id}/customer",c->{
+            Conversation v=existing(c,conversation,true);
+            if(policy.metadataOnly(c.p,v))throw forbidden();
+            if(v.contactId()==null)return Optional.empty();
+            var summary=repo.customerSummary(v.contactId(),v.teamId()).orElseThrow(ConversationService::missing);
+            if(!policy.contactVisible(c.p,v.contactId(),v.teamId()))throw missing();
+            if(!c.p.equals(sessions.current()))throw fail(401,"SESSION_REQUIRED");
+            success(c,"GET /conversations/{id}/customer",v,null);
+            return Optional.of(summary);
+        });
+    }
     private String hash(Object input){
         try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(json.writeValueAsString(input).getBytes(StandardCharsets.UTF_8)));}
         catch(java.security.NoSuchAlgorithmException e){throw new IllegalStateException(e);}
@@ -117,7 +150,7 @@ public final class ConversationService {
     private String scopeKey(Context c,Filter f){
         return c.p.userId()+"|"+c.p.authzVersion()+"|conversations|"+c.read+"|"+new TreeSet<>(c.scope.capabilities())
             +"|"+new TreeSet<>(c.scope.teamIds())+"|"+new TreeSet<>(c.scope.personalReadOwners())+"|"+
-            hash(new Filter(f.state(),f.channelId(),f.teamId(),f.assigneeId(),f.waiting(),f.q(),f.limit(),null));
+            policy.authorizationBinding(c.p)+"|"+hash(new Filter(f.state(),f.channelId(),f.teamId(),f.assigneeId(),f.waiting(),f.q(),f.limit(),null));
     }
     private Position decode(String scope,String token){
         if(token==null)return new Position(null,null);
@@ -128,15 +161,32 @@ public final class ConversationService {
             return new Position(at,cursor.decode(scope+"|"+at,token.substring(sep+1)));
         }catch(java.time.format.DateTimeParseException e){throw ConversationInput.bad();}
     }
-    public Page list(Filter raw){return boundary("GET /conversations",c->{
+    private static String normalized(String s){
+        return java.text.Normalizer.normalize(s,java.text.Normalizer.Form.NFD).replaceAll("\\p{M}+","").toLowerCase(Locale.ROOT);
+    }
+    private boolean matchesSearch(Context c,Conversation v,ChannelRef ch,String q){
+        if(q==null)return true;
+        String term=normalized(q.strip());
+        if(term.isEmpty())return false;
+        String metadata=v.id()+" "+v.channelId()+" "+v.teamId()+" "+Objects.toString(v.assigneeId(),"")+" "+v.state()+" "+ch.kind();
+        if(normalized(metadata).contains(term))return true;
+        var labels=repo.inboxLabels(v);
+        if(normalized(labels.channel()+" "+labels.team()+" "+Objects.toString(labels.assignee(),"")).contains(term))return true;
+        if(policy.metadataOnly(c.p,v)||v.contactId()==null||!policy.contactVisible(c.p,v.contactId(),v.teamId()))return false;
+        return repo.customerSummary(v.contactId(),v.teamId()).filter(x->policy.contactVisible(c.p,v.contactId(),v.teamId()))
+            .map(x->normalized(Objects.toString(x.name(),"")).contains(term)).orElse(false);
+    }
+    public Page list(Filter raw){return boundary("GET /conversations",c->listPage(c,raw));}
+    private Page listPage(Context c,Filter raw){
         if(!c.scope.has("channel.read")||!c.scope.has("conversation.read")||c.read==ReadScope.NONE)throw forbidden();
-        Filter f=ConversationInput.filter(raw);String scope=scopeKey(c,f);Position pos=decode(scope,f.cursor());
+        Filter f=ConversationInput.filter(raw);if(f.q()!=null&&!policy.remoteSearchApproved())throw fail(409,"SEARCH_POLICY_PENDING");
+        String scope=scopeKey(c,f);Position pos=decode(scope,f.cursor());
         List<View> items=new ArrayList<>();
         while(items.size()<=f.limit()){
             List<Conversation> rows=repo.scan(c.scope,c.read,c.p.userId(),f,pos.at(),pos.id(),100);
             for(Conversation v:rows){
                 ChannelRef ch=repo.channel(v.channelId()).orElse(null);
-                if(ch!=null&&visible(c,v,ch))items.add(view(c,v,ch));
+                if(ch!=null&&visible(c,v,ch)&&matchesSearch(c,v,ch,f.q()))items.add(view(c,v,ch));
                 if(items.size()>f.limit())break;
             }
             if(items.size()>f.limit()||rows.size()<100)break;
@@ -148,7 +198,38 @@ public final class ConversationService {
             next=last.updatedAt()+"|"+cursor.encode(scope+"|"+last.updatedAt(),last.id());
         }
         return new Page(List.copyOf(items),next);
+    }
+    /** Internal UI projection, deliberately not registered as a controller. */
+    public record InboxRow(UUID id,long version,State state,String channelLabel,String teamLabel,String assigneeLabel,
+        String customerLabel,Instant updatedAt,boolean metadataOnly,Instant deadlineAt,Integer expiredAttempts,
+        Instant escalatedAt,com.atlantic.crm.routing.RoutingLifecycle.CycleState routingState){}
+    public record InboxPage(List<InboxRow> items,String nextCursor){public InboxPage{items=List.copyOf(items);}}
+    private InboxRow project(Context ctx,View view){
+        Conversation c=view.conversation();
+        var labels=repo.inboxLabels(c);
+        boolean metadata=c.channelIdentityId()==null||policy.metadataOnly(ctx.p,c)||!ctx.scope.has("message.read");
+        String customer=null;
+        if(!metadata&&c.contactId()!=null&&policy.contactVisible(ctx.p,c.contactId(),c.teamId())){
+            var summary=repo.customerSummary(c.contactId(),c.teamId());
+            if(!policy.contactVisible(ctx.p,c.contactId(),c.teamId()))throw missing();
+            customer=summary.map(CustomerSummary::name).orElse(null);
+        }
+        var routing=repo.routingSummary(c).orElse(null);
+        if(!ctx.p.equals(sessions.current()))throw fail(401,"SESSION_REQUIRED");
+        return new InboxRow(c.id(),c.version(),c.state(),labels.channel(),labels.team(),labels.assignee(),customer,c.updatedAt(),metadata,
+            routing==null?null:routing.deadlineAt(),routing==null?null:routing.expiredAttempts(),routing==null?null:routing.escalatedAt(),
+            routing==null?null:routing.state());
+    }
+    public InboxPage listInbox(Filter raw){return boundary("GET /conversations",c->{
+        if(!policy.remoteSearchApproved())throw forbidden();
+        var page=listPage(c,raw);
+        return new InboxPage(page.items().stream().map(v->project(c,v)).toList(),page.nextCursor());
     });}
+    public InboxRow getInbox(UUID id){return boundary("GET /conversations/{id}",c->{
+        if(!policy.remoteSearchApproved())throw forbidden();
+        var v=existing(c,id,true);return project(c,view(c,v,channel(c,v.channelId())));
+    });}
+
     public record Mutation(UUID id,UUID channelId,UUID teamId,UUID assigneeId,State state,long version,UUID episodeId){}
     private Mutation mutation(Conversation v){
         return new Mutation(v.id(),v.channelId(),v.teamId(),v.assigneeId(),v.state(),v.version(),v.episodeId());

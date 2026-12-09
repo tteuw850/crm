@@ -1,4 +1,4 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { catalog, canAccess, failureState, fromCapabilities, filterNavigation } from './permissions.ts';
 const groups = [
@@ -7,8 +7,8 @@ const groups = [
   { id:'analysis',items:[{id:'reports'},{id:'proposals'}] },
 ];
 const visible = state => filterNavigation(state,groups).flatMap(group => group.items.map(i=>i.id));
-test('catalog has 39 unique contract capabilities',()=> {
-  assert.equal(catalog.length,39); assert.equal(new Set(catalog).size,39);
+test('catalog retains original and approved commercial capabilities',()=> {
+  assert.equal(catalog.length,107); assert.equal(new Set(catalog).size,107); assert.ok(catalog.includes('notice.read'));
 });
 test('deny by default during loading and failures',()=> {
   for(const state of [{status:'loading'},failureState(401),failureState(403),failureState(429),failureState(503)]) {
@@ -39,7 +39,7 @@ test('read and manage not interchangeable',()=> {
 test('unknown modules never visible and empty groups removed',()=> {
   const result=filterNavigation(fromCapabilities(catalog),groups);
   assert.ok(result.every(group=>group.items.length));
-  assert.ok(!visible(fromCapabilities(catalog)).includes('leads'));
+  assert.ok(visible(fromCapabilities(catalog)).includes('leads'));
   assert.ok(!visible(fromCapabilities(catalog)).includes('toString'));
   assert.deepEqual(filterNavigation(fromCapabilities(['customer.read']),groups).map(g=>g.id),['commercial']);
   assert.equal(groups[0].items.length,4);

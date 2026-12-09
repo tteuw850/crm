@@ -36,3 +36,9 @@ Review D:/CRM-Atlantic-A322-review, base 5c626276, PostgreSQL 17.12 descartável
 - Janela Maven liberação agente2 #280, início #282, correção #283, reteste #284, devolução #285. Zero processos Maven/Surefire de teste na rechecagem; supervisor PID16944 preservado.
 - Uma tentativa de gravação de testes rejeitada pela ferramenta; arquivo conferido; testes efetivamente escritos, compilados e executados. Resultado real consta nos XML.
 - Sem alteração global PERMISSIONS, frontend, POM, segurança, shared, migrations oficiais ou banco principal, sem push/merge/deploy. Aguardar revisão independente; não iniciar A323.
+
+## Commercial approval 2026-11-30
+Owner-approved commercial matrix and rules: see docs/contracts/commercial-approved-20261130.md. Earlier conflicting candidate scopes are superseded; no automatic grants or production activation.
+
+## Approved local composition
+Commercial scope matrix applied with persisted grants and existing task policy ports. GLOBAL create derives team from verified assignee; same-team reassignment only. Customer link requires active customer owned by assigned responsible, matching team, customer.read and task.customer.link. Past due accepted and server derives overdue. HTTP opt-in crm.api.enabled + crm.commercial.enabled + crm.task.enabled. Shared audit/receipt allowlists exact routes.

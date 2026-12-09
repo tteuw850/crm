@@ -1,0 +1,3 @@
+﻿"capability","profile","scope","dependency","approval","initial_proposal"
+"routing.due.process","routing-worker","AUTHORIZED_TEAMS","A215-A217; team and eligible internal seller; scheduler OFF","TECHNICAL_ARCHITECTURE_APPROVED_PERSISTENCE_PENDING","NO"
+"routing.due.read","routing-worker","AUTHORIZED_TEAMS","A215-A217; team and eligible internal seller; scheduler OFF","TECHNICAL_ARCHITECTURE_APPROVED_PERSISTENCE_PENDING","NO"

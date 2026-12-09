@@ -1,0 +1,15 @@
+﻿{
+    "tag":  "dddc4da21986",
+    "volume":  "crm-atlantic-demo-data-dddc4da21986",
+    "containerId":  "bd1883988ca03e05b2d66f6485fa786424f60257348d0f5fc6be6954dc18c993",
+    "artifacts":  "D:\\CRM-Atlantic-Dev-20261130\\.local-demo\\runtime",
+    "loginStatus":  200,
+    "backendHealth":  "UP",
+    "originalTables":  35,
+    "changedTables":  [
+                          "audit_events"
+                      ],
+    "priorAuditPreserved":  true,
+    "missingModuleTables":  16,
+    "proposalAndAttendanceActiveGrants":  0
+}

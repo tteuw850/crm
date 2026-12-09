@@ -99,7 +99,7 @@ class OpportunityPostgresTest {
         public boolean stageApproved(String r,String s){return stagesAllowed&&Set.of("A","B","C").contains(s);}
         public boolean dataApproved(String r,String s,Data d){return stagesAllowed&&(!"B".equals(s)||d.estimatedValue()!=null);}
         public boolean transitionApproved(String r,String f,String t,Data d){return transitionAllowed&&(("A".equals(f)&&"B".equals(t))||("B".equals(f)&&"C".equals(t)));}
-        public boolean outcomeApproved(String r,String f,Outcome o,String reason,Data d){return closeAllowed&&"B".equals(f)&&(o==Outcome.WON&&reason==null||o==Outcome.LOST&&"TEST_LOSS".equals(reason));}
+        public boolean outcomeApproved(String r,String f,Outcome o,String reason,Data d){return closeAllowed&&"B".equals(f)&&(o==Outcome.WON&&reason==null||o==Outcome.LOST&&(reason==null||"TEST_LOSS".equals(reason)));}
     };}
     static Create data(String name){return new Create(new Data(name,new BigDecimal("1250.50"),LocalDate.parse("2027-01-15"),"Synthetic next action",LocalDate.parse("2026-12-01")),"A",null,null,null);}
     static UUID id(IdentityPorts.Receipt r){return UUID.fromString(JSON.readTree(r.json()).get("id").asText());}
@@ -173,7 +173,7 @@ class OpportunityPostgresTest {
         var moved=as(s,()->service.move(id,new Move(0,"A","B"),"move"));
         assertThat(as(s,()->service.move(id,new Move(0,"A","B"),"move"))).isEqualTo(moved);
         status(403,()->as(s,()->service.close(id,new Close(1,"B",Outcome.LOST,"TEST_LOSS"),"close")));
-        closeAllowed=true;status(400,()->as(s,()->service.close(id,new Close(1,"B",Outcome.LOST,null),"missing")));
+        closeAllowed=true;
         status(403,()->as(s,()->service.close(id,new Close(1,"B",Outcome.LOST,"UNKNOWN"),"unknown")));
         var closed=as(s,()->service.close(id,new Close(1,"B",Outcome.LOST,"TEST_LOSS"),"close"));
         assertThat(as(s,()->service.close(id,new Close(1,"B",Outcome.LOST,"TEST_LOSS"),"close"))).isEqualTo(closed);
@@ -182,6 +182,7 @@ class OpportunityPostgresTest {
         status(409,()->as(s,()->service.close(id,new Close(2,"B",Outcome.WON,null),"reclose")));
         var h=as(s,()->service.history(id,50,null)).items();assertThat(h).extracting(Movement::version).containsExactly(0L,1L,2L);
         assertThat(h.getLast().toOutcome()).isEqualTo(Outcome.LOST);
+        UUID lost=create(s,"Without reason","no-reason");as(s,()->service.move(lost,new Move(0,"A","B"),"move"));as(s,()->service.close(lost,new Close(1,"B",Outcome.LOST,null),"lost"));var optional=as(s,()->service.get(lost));assertThat(optional.lossReason()).isNull();assertThat(optional.stage()).isEqualTo("B");assertThat(optional.outcome()).isEqualTo(Outcome.LOST);assertThat(as(s,()->service.history(lost,50,null)).items().getLast().lossReason()).isNull();
         UUID won=create(s,"Won","won");as(s,()->service.move(won,new Move(0,"A","B"),"move"));as(s,()->service.close(won,new Close(1,"B",Outcome.WON,null),"won"));
         assertThat(as(s,()->service.list(new Filter(null,"B",Outcome.WON,50,null))).items()).extracting(View::id).containsExactly(won);
     }

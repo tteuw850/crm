@@ -104,18 +104,24 @@ public final class CustomerService {
     public View get(UUID id){
         return run("GET /api/v1/customers/{id}",attempt->JdbcCustomerRepository.view(visible(access(attempt),id,false)));
     }
-    public Receipt create(Create input,String key){
+    public Receipt create(Create input,String key){return create(input,null,null,key);}
+    public Receipt create(Create input,UUID ownerId,UUID teamId,String key){
         return run("POST /api/v1/customers",attempt->{
-            Access a=access(attempt);require(a,READ);require(a,CREATE);if(a.teamId()==null)throw forbidden();
+            Access a=access(attempt);require(a,READ);require(a,CREATE);
+            boolean portfolio=policy.requiresPortfolio();
+            if(!portfolio&&(ownerId!=null||teamId!=null))throw forbidden();
+            Access destination=portfolio?repo.portfolio(a,ownerId,teamId):a;
+            if(destination.teamId()==null)throw forbidden();
             Create n=CustomerInput.create(input);String k=CustomerInput.key(key);Instant now=clock.instant();
-            Receipt r=receipts.execute(new Key(a.userId(),"POST","/api/v1/customers",k),hash(n),now,()->{
-                var e=repo.insert(a,n,now);
+            Receipt r=receipts.execute(new Key(a.userId(),"POST","/api/v1/customers",k),hash(portfolio?new CustomerInput.Destination(n,ownerId,teamId):n),now,()->{
+                if(portfolio)repo.verifyPortfolioUnique(destination,n);
+                var e=repo.insert(destination,n,now);
                 repo.history(e.id,0,List.of("kind","name","email","phone","document","city","uf"),a.userId(),now,"CREATED");
                 attempt.success(e.id);return receipt(201,new Mutation(e.id,0));
             });
             // Even a create replay must reauthorize the resource returned by the receipt.
             UUID id=UUID.fromString(json.readTree(r.json()).get("id").asText());var e=visible(a,id,true).entity();
-            if(!a.userId().equals(e.ownerUserId)||!a.teamId().equals(e.teamId))throw missing();
+            if(!destination.userId().equals(e.ownerUserId)||!destination.teamId().equals(e.teamId))throw missing();
             return r;
         });
     }

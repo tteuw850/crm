@@ -1,0 +1,7 @@
+✓ Running next.config.ts took 39ms
+PASS 1 linked creation with exact backend total
+PASS 2 PDF authorization and FAKE receipt bound to revision without state mutation
+PASS 3 counteroffer and immutable older revision document
+PASS 4 historical revision in UI
+PASS 5 other team and portfolio cannot read or download
+BROWSER RESOURCES RELEASED

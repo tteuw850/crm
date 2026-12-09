@@ -1,0 +1,27 @@
+-------------------------------------------------------------------------------
+Test set: com.atlantic.crm.security.CommercialBrowserIT
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 86.87 s <<< FAILURE! -- in com.atlantic.crm.security.CommercialBrowserIT
+com.atlantic.crm.security.CommercialBrowserIT.browserToDatabase -- Time elapsed: 61.12 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+✓ Running next.config.ts took 223ms
+PASS 1 anonymous route denied
+PASS 2 login form -> BFF -> real session
+PASS 3 master customer listing and fake last purchase
+PASS 4 notice form publish and history via real BFF
+PASS 5 external portfolio and notice permissions
+PASS 6 direct forbidden history request
+PASS 7 opportunity create, advance, return, loss and persistent history
+PASS 8 task create, scoped assignee, history and completion
+PASS 9 aftersales synthetic confirmed sale and state
+PASS 10 external import denied
+BROWSER SCENARIO FAILED timeout: visit POST receipt
+BROWSER RESOURCES RELEASED
+ ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:158)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:139)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:69)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:48)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:204)
+	at com.atlantic.crm.security.CommercialBrowserIT.browserToDatabase(CommercialBrowserIT.java:83)
+

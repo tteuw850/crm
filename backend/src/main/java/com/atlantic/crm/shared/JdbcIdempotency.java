@@ -20,7 +20,7 @@ public final class JdbcIdempotency implements IdentityPorts.Idempotency {
     @Override public IdentityPorts.Receipt execute(IdentityPorts.Key k,String hash,Instant now,Supplier<IdentityPorts.Receipt> effect) {
         TransactionGuard.require(jdbc); Objects.requireNonNull(effect);
         if(k==null||k.principalId()==null||k.method()==null||!Set.of("POST","PATCH","PUT","DELETE").contains(k.method())||
-            k.route()==null||!k.route().matches("/api/v1/(users|teams|sellers)(/[0-9a-f-]{36}(/role|/members|/sessions/revoke)?)?")||
+            k.route()==null||!allowedRoute(k.method(),k.route())||
             k.key()==null||!k.key().matches("[!-~]{1,128}")||hash==null||!hash.matches("[0-9a-f]{64}")||now==null)
             throw new IdentityException(400,"INVALID_IDEMPOTENCY_INPUT");
         long lock=lockKey(k);
@@ -46,6 +46,16 @@ public final class JdbcIdempotency implements IdentityPorts.Idempotency {
         if(jdbc.update("update idempotency_records set response_status=?,response_body=?"+where,
             r.status(),r.json(),k.principalId(),k.method(),k.route(),k.key())!=1) throw new IllegalStateException("Receipt lost");
         return r;
+    }
+    private static boolean allowedRoute(String method,String route){
+        if(route.matches("/api/v1/(users|teams|sellers)(/[0-9a-f-]{36}(/role|/members|/sessions/revoke)?)?"))return true;
+        String id="[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+        return switch(method){
+            case "POST" -> route.equals("/api/v1/proposals")||route.matches("/api/v1/proposals/"+id+"/(revisions|simulations|dispatches)")||route.matches("/api/v1/customers/"+id+"/equipment")||route.matches("/api/v1/conversations/"+id+"/(claim|messages)")||route.equals("/api/v1/customers")||route.equals("/api/v1/campaigns")||route.equals("/api/v1/aftersales")||route.equals("/api/v1/visits")||route.equals("/api/v1/lead-imports")||route.equals("/api/v1/opportunities")||route.equals("/api/v1/tasks")||route.matches("/api/v1/tasks/"+id+"/(complete|cancel)");
+            case "PATCH" -> route.matches("/api/v1/opportunities/"+id)||route.matches("/api/v1/aftersales/"+id)||route.matches("/api/v1/campaigns/"+id);
+            case "PUT" -> route.matches("/api/v1/proposals/"+id+"/(state|acceptance)")||route.matches("/api/v1/customers/"+id+"/equipment/"+id)||route.matches("/api/v1/leads/"+id+"/(classification|assignee|claim|transfer)")||route.equals("/api/v1/routing/calendar")||route.matches("/api/v1/campaigns/"+id+"/opportunities/"+id)||route.matches("/api/v1/aftersales/"+id+"/(state|responsible|tracking)")||route.matches("/api/v1/visits/"+id+"(/state)?")||route.matches("/api/v1/opportunities/"+id+"/(assignee|links|stage|outcome)")||route.matches("/api/v1/tasks/"+id);
+            default -> false;
+        };
     }
     private static long lockKey(IdentityPorts.Key k) {
         try {

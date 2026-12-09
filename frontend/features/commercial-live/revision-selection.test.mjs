@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {registerHooks} from 'node:module';
+registerHooks({resolve(s,c,next){if(s.startsWith('.')&&!/\.[a-z]+$/i.test(s))return next(s+'.ts',c);return next(s,c)}});
+const {RevisionSelection}=await import('./revision-selection.ts');
+const target=revision=>({proposalId:'00000000-0000-4000-8000-000000000001',revision});
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}};
+const noError=e=>assert.fail(String(e));
+test('rapid alternating revisions ignore out-of-order HTTP results even when abort ignored',async()=>{
+ const state=new RevisionSelection(),a=deferred(),b=deferred(),c=deferred();const errors=[];
+ const first=state.select(target(1),()=>a.promise,e=>errors.push(e));
+ const second=state.select(target(2),()=>b.promise,e=>errors.push(e));
+ const third=state.select(target(1),()=>c.promise,e=>errors.push(e));
+ assert.equal(state.canDownload(target(1),true),false);assert.equal(state.getSnapshot().snapshot,null);
+ b.resolve({revision:2});await second;a.resolve({revision:1,old:true});await first;
+ assert.equal(state.getSnapshot().status,'loading');assert.equal(state.getSnapshot().snapshot,null);
+ c.resolve({revision:1,old:false});await third;
+ assert.equal(state.getSnapshot().snapshot.old,false);assert.equal(state.canDownload(target(1),true),true);assert.equal(state.canDownload(target(2),true),false);assert.deepEqual(errors,[]);
+});
+test('download captures exact proposal and revision; stale completion is discarded',async()=>{
+ const state=new RevisionSelection(),transfer=deferred(),saved=[];
+ await state.select(target(1),async()=>({revision:1}),noError);
+ const old=state.download(target(1),true,(t,s)=>{assert.deepEqual(t,target(1));return transfer.promise},(t,b)=>saved.push(t),noError);
+ assert.equal(state.canDownload(target(1),true),false);
+ await state.select(target(2),async()=>({revision:2}),noError);
+ transfer.resolve(new Blob(['old']));assert.equal(await old,false);assert.deepEqual(saved,[]);
+ assert.equal(await state.download(target(2),true,async(t)=>{assert.deepEqual(t,target(2));return new Blob(['new'])},(t,b)=>saved.push(t),noError),true);
+ assert.deepEqual(saved,[target(2)]);
+});
+test('wrong revision, errors and authorization revocation deny download',async()=>{
+ const state=new RevisionSelection(),errors=[],saved=[];
+ await state.select(target(1),async()=>({revision:2}),e=>errors.push(e));assert.equal(state.getSnapshot().status,'error');
+ assert.equal(await state.download(target(1),true,async()=>assert.fail(),()=>assert.fail(),noError),false);
+ await state.select(target(1),async()=>({revision:1}),noError);
+ assert.equal(await state.download(target(1),false,async()=>assert.fail(),()=>assert.fail(),noError),false);
+ assert.equal(await state.download(target(1),true,async()=>{throw {status:403}},()=>assert.fail(),e=>errors.push(e)),false);
+ assert.equal(state.canDownload(target(1),true),false);assert.equal(errors.length,2);
+ await state.select(target(1),async()=>({revision:1}),noError);
+ const pending=deferred();const result=state.download(target(1),true,()=>pending.promise,(t)=>saved.push(t),noError);
+ state.reset();pending.resolve(new Blob(['revoked']));assert.equal(await result,false);assert.deepEqual(saved,[]);
+});

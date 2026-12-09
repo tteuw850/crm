@@ -1,0 +1,19 @@
+﻿{
+    "validatedAt":  "2026-12-01T08:19:37.9876319-03:00",
+    "cleanup":  "PASS",
+    "sha256":  "2EC4FAD445213E1637D181D23D1075179AA8F07C672CC2B1492FF32F06ED97D3",
+    "sessionRows":  0,
+    "containerId":  "fe1f9cf3f4eed73d1bd43396e85bd7b0d31e1335483338bd767c2d87f7b72e05",
+    "sourceTag":  "59935cf24ba9",
+    "counts":  {
+                   "customers":  2,
+                   "leads":  1,
+                   "opportunities":  7,
+                   "tasks":  4,
+                   "commercial_visits":  2,
+                   "aftersales_cases":  2,
+                   "commercial_campaigns":  2,
+                   "internal_notices":  2,
+                   "audit_events":  55
+               }
+}

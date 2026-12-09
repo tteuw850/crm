@@ -9,6 +9,7 @@ public interface AfterSalesPolicy {
     boolean creationApproved(String role,Create normalized);
     boolean editApproved(String role,View current,String title);
     boolean transitionApproved(String role,View current,State next);
+    default boolean transitionEffectApproved(String role,View current,State next){return true;}
     boolean assignmentApproved(String role,View current,UUID next);
     boolean trackingApproved(String role,View current,Tracking next);
 }

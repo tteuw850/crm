@@ -11,4 +11,7 @@ public interface ConversationPolicy {
     boolean personalAction(Principal p,Action action,ChannelRef channel);
     boolean eligible(Principal p,UUID candidate,UUID team,ChannelRef channel);
     boolean contactVisible(Principal p,UUID contactId,UUID team);
+    default boolean metadataOnly(Principal p,Conversation conversation){return false;}
+    default String authorizationBinding(Principal p){return "";}
+    default boolean remoteSearchApproved(){return false;}
 }

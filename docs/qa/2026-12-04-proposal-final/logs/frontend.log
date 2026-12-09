@@ -1,0 +1,606 @@
+TAP version 13
+# (node:19008) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: queue search never uses the customer label
+ok 1 - queue search never uses the customer label
+  ---
+  duration_ms: 12.4464
+  type: 'test'
+  ...
+# Subtest: state and channel filters operate on loaded metadata
+ok 2 - state and channel filters operate on loaded metadata
+  ---
+  duration_ms: 0.3116
+  type: 'test'
+  ...
+# Subtest: metadata only blocks content despite detail payload
+ok 3 - metadata only blocks content despite detail payload
+  ---
+  duration_ms: 0.2212
+  type: 'test'
+  ...
+# Subtest: changed selection, changed version and revoked detail block stale content
+ok 4 - changed selection, changed version and revoked detail block stale content
+  ---
+  duration_ms: 0.3597
+  type: 'test'
+  ...
+# Subtest: missing or invalid deadline is not invented
+ok 5 - missing or invalid deadline is not invented
+  ---
+  duration_ms: 235.6689
+  type: 'test'
+  ...
+# (node:19008) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/features/attendance-components/model.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# (node:18880) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18880) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/lib/api/commercial-bff.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# Subtest: BFF is off without explicit loopback settings and rejects arbitrary routes
+ok 6 - BFF is off without explicit loopback settings and rejects arbitrary routes
+  ---
+  duration_ms: 69.3806
+  type: 'test'
+  ...
+# Subtest: BFF forwards only approved cookies and headers to fixed backend
+ok 7 - BFF forwards only approved cookies and headers to fixed backend
+  ---
+  duration_ms: 3.4567
+  type: 'test'
+  ...
+# Subtest: BFF denies foreign origin and oversized body
+ok 8 - BFF denies foreign origin and oversized body
+  ---
+  duration_ms: 6.3159
+  type: 'test'
+  ...
+# Subtest: purchase client preserves fake status and rejects foreign customer or quality
+ok 9 - purchase client preserves fake status and rejects foreign customer or quality
+  ---
+  duration_ms: 4.321
+  type: 'test'
+  ...
+# Subtest: notice mutation requests csrf and sends exact idempotency key
+ok 10 - notice mutation requests csrf and sends exact idempotency key
+  ---
+  duration_ms: 1.0257
+  type: 'test'
+  ...
+# Subtest: backend unavailable stays unavailable, never falls back to demo
+ok 11 - backend unavailable stays unavailable, never falls back to demo
+  ---
+  duration_ms: 0.4945
+  type: 'test'
+  ...
+# Subtest: approved workspace reads and explicit mutations are forwarded; privilege and state routes remain denied
+ok 12 - approved workspace reads and explicit mutations are forwarded; privilege and state routes remain denied
+  ---
+  duration_ms: 7.8074
+  type: 'test'
+  ...
+# (node:7092) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7092) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/features/commercial-live/proposal-client.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# Subtest: exact decimal strings, never floating point
+ok 13 - exact decimal strings, never floating point
+  ---
+  duration_ms: 4.8607
+  type: 'test'
+  ...
+# Subtest: create submits inputs only and idempotency/CSRF headers
+ok 14 - create submits inputs only and idempotency/CSRF headers
+  ---
+  duration_ms: 45.0933
+  type: 'test'
+  ...
+# Subtest: PDF rejects unauthorized, wrong media and non-PDF; preserves valid bytes
+ok 15 - PDF rejects unauthorized, wrong media and non-PDF; preserves valid bytes
+  ---
+  duration_ms: 6.7704
+  type: 'test'
+  ...
+# Subtest: BFF forwards scoped PDF only, normalizes download headers, rejects other routes
+ok 16 - BFF forwards scoped PDF only, normalizes download headers, rejects other routes
+  ---
+  duration_ms: 8.7651
+  type: 'test'
+  ...
+# Subtest: simulation receipt refuses wrong proposal or real status
+ok 17 - simulation receipt refuses wrong proposal or real status
+  ---
+  duration_ms: 3.8586
+  type: 'test'
+  ...
+# (node:14360) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:14360) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/features/commercial-live/revision-selection.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# Subtest: rapid alternating revisions ignore out-of-order HTTP results even when abort ignored
+ok 18 - rapid alternating revisions ignore out-of-order HTTP results even when abort ignored
+  ---
+  duration_ms: 3.0985
+  type: 'test'
+  ...
+# Subtest: download captures exact proposal and revision; stale completion is discarded
+ok 19 - download captures exact proposal and revision; stale completion is discarded
+  ---
+  duration_ms: 4.3877
+  type: 'test'
+  ...
+# Subtest: wrong revision, errors and authorization revocation deny download
+ok 20 - wrong revision, errors and authorization revocation deny download
+  ---
+  duration_ms: 1.5773
+  type: 'test'
+  ...
+# (node:8824) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:8824) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/features/commercial-live/work-client.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# Subtest: work client rejects unapproved stage and mismatched id
+ok 21 - work client rejects unapproved stage and mismatched id
+  ---
+  duration_ms: 37.8388
+  type: 'test'
+  ...
+# Subtest: move and complete use version, csrf and exact methods
+ok 22 - move and complete use version, csrf and exact methods
+  ---
+  duration_ms: 2.5887
+  type: 'test'
+  ...
+# Subtest: BFF mutation methods have same origin and exact path controls
+ok 23 - BFF mutation methods have same origin and exact path controls
+  ---
+  duration_ms: 8.3906
+  type: 'test'
+  ...
+# Subtest: task client preserves server overdue and refuses malformed payload
+ok 24 - task client preserves server overdue and refuses malformed payload
+  ---
+  duration_ms: 2.6804
+  type: 'test'
+  ...
+# Subtest: CSV preview counts and row sequence are validated
+ok 25 - CSV preview counts and row sequence are validated
+  ---
+  duration_ms: 2.1484
+  type: 'test'
+  ...
+# Subtest: visit client carries expected version and explicit state
+ok 26 - visit client carries expected version and explicit state
+  ---
+  duration_ms: 1.4215
+  type: 'test'
+  ...
+# Subtest: pipeline order and outcomes preserve last stage
+ok 27 - pipeline order and outcomes preserve last stage
+  ---
+  duration_ms: 2.3243
+  type: 'test'
+  ...
+# Subtest: pipeline rejects unknown stages and duplicate ids
+ok 28 - pipeline rejects unknown stages and duplicate ids
+  ---
+  duration_ms: 0.3425
+  type: 'test'
+  ...
+# Subtest: pipeline query and outcome are independent
+ok 29 - pipeline query and outcome are independent
+  ---
+  duration_ms: 0.1786
+  type: 'test'
+  ...
+# Subtest: notice validity boundary and team isolation
+ok 30 - notice validity boundary and team isolation
+  ---
+  duration_ms: 0.4347
+  type: 'test'
+  ...
+# Subtest: notice validates limits audience and chronology
+ok 31 - notice validates limits audience and chronology
+  ---
+  duration_ms: 0.2842
+  type: 'test'
+  ...
+# Subtest: Sao Paulo conversion is independent of browser timezone
+ok 32 - Sao Paulo conversion is independent of browser timezone
+  ---
+  duration_ms: 17.5927
+  type: 'test'
+  ...
+# Subtest: overdue only for open and strictly before clock
+ok 33 - overdue only for open and strictly before clock
+  ---
+  duration_ms: 0.3594
+  type: 'test'
+  ...
+# Subtest: CSV size UTF8 and null guard
+ok 34 - CSV size UTF8 and null guard
+  ---
+  duration_ms: 0.8979
+  type: 'test'
+  ...
+# Subtest: CSV preview must match content and counts
+ok 35 - CSV preview must match content and counts
+  ---
+  duration_ms: 0.5127
+  type: 'test'
+  ...
+# Subtest: post-sale requires sale reference and hides tracking without order
+ok 36 - post-sale requires sale reference and hides tracking without order
+  ---
+  duration_ms: 0.4737
+  type: 'test'
+  ...
+# Subtest: campaign period is inclusive and never changes status
+ok 37 - campaign period is inclusive and never changes status
+  ---
+  duration_ms: 0.2927
+  type: 'test'
+  ...
+# Subtest: PipelinePreview renders synthetic data with no external action
+ok 38 - PipelinePreview renders synthetic data with no external action
+  ---
+  duration_ms: 9.4553
+  type: 'test'
+  ...
+# Subtest: NoticePreview renders synthetic data with no external action
+ok 39 - NoticePreview renders synthetic data with no external action
+  ---
+  duration_ms: 2.5507
+  type: 'test'
+  ...
+# Subtest: TaskPreview renders synthetic data with no external action
+ok 40 - TaskPreview renders synthetic data with no external action
+  ---
+  duration_ms: 1.6236
+  type: 'test'
+  ...
+# Subtest: CsvPreview renders synthetic data with no external action
+ok 41 - CsvPreview renders synthetic data with no external action
+  ---
+  duration_ms: 0.5632
+  type: 'test'
+  ...
+# Subtest: AfterSalesPreview renders synthetic data with no external action
+ok 42 - AfterSalesPreview renders synthetic data with no external action
+  ---
+  duration_ms: 0.9333
+  type: 'test'
+  ...
+# Subtest: CampaignPreview renders synthetic data with no external action
+ok 43 - CampaignPreview renders synthetic data with no external action
+  ---
+  duration_ms: 0.5997
+  type: 'test'
+  ...
+# (node:3420) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:3420) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/features/customers/customer-client.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# Subtest: list uses only contractual query parameters and same-origin no-store
+ok 44 - list uses only contractual query parameters and same-origin no-store
+  ---
+  duration_ms: 34.6204
+  type: 'test'
+  ...
+# Subtest: detail projects fields and rejects mismatched ID
+ok 45 - detail projects fields and rejects mismatched ID
+  ---
+  duration_ms: 2.2551
+  type: 'test'
+  ...
+# Subtest: invalid ID rejects before fetch
+ok 46 - invalid ID rejects before fetch
+  ---
+  duration_ms: 0.3359
+  type: 'test'
+  ...
+# Subtest: mutations obtain fresh csrf and use exact version and idempotency key
+ok 47 - mutations obtain fresh csrf and use exact version and idempotency key
+  ---
+  duration_ms: 5.0582
+  type: 'test'
+  ...
+# Subtest: csrf failure prevents mutation without retry
+ok 48 - csrf failure prevents mutation without retry
+  ---
+  duration_ms: 0.6987
+  type: 'test'
+  ...
+# Subtest: HTTP failures preserve status and retry-after without raw details
+ok 49 - HTTP failures preserve status and retry-after without raw details
+  ---
+  duration_ms: 1.8227
+  type: 'test'
+  ...
+# Subtest: malformed response fails closed
+ok 50 - malformed response fails closed
+  ---
+  duration_ms: 1.239
+  type: 'test'
+  ...
+# Subtest: history pagination projects only contract fields
+ok 51 - history pagination projects only contract fields
+  ---
+  duration_ms: 0.8602
+  type: 'test'
+  ...
+# Subtest: form normalizes contact and supports explicit clears
+ok 52 - form normalizes contact and supports explicit clears
+  ---
+  duration_ms: 1.2641
+  type: 'test'
+  ...
+# Subtest: form rejects invalid phone, missing contact and repeated document
+ok 53 - form rejects invalid phone, missing contact and repeated document
+  ---
+  duration_ms: 0.9237
+  type: 'test'
+  ...
+# Subtest: approved creation requires persisted read and create; other candidate actions denied
+ok 54 - approved creation requires persisted read and create; other candidate actions denied
+  ---
+  duration_ms: 0.6387
+  type: 'test'
+  ...
+# (node:18248) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:18248) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/features/login/auth-client.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# Subtest: login CSRF, exact credentials, same-origin, then me
+ok 55 - login CSRF, exact credentials, same-origin, then me
+  ---
+  duration_ms: 68.5764
+  type: 'test'
+  ...
+# Subtest: login failure 400 stops the flow
+ok 56 - login failure 400 stops the flow
+  ---
+  duration_ms: 2.24
+  type: 'test'
+  ...
+# Subtest: login failure 401 stops the flow
+ok 57 - login failure 401 stops the flow
+  ---
+  duration_ms: 1.1839
+  type: 'test'
+  ...
+# Subtest: login failure 403 stops the flow
+ok 58 - login failure 403 stops the flow
+  ---
+  duration_ms: 1.7658
+  type: 'test'
+  ...
+# Subtest: login failure 429 stops the flow
+ok 59 - login failure 429 stops the flow
+  ---
+  duration_ms: 1.3991
+  type: 'test'
+  ...
+# Subtest: login failure 503 stops the flow
+ok 60 - login failure 503 stops the flow
+  ---
+  duration_ms: 0.7015
+  type: 'test'
+  ...
+# Subtest: missing csrf fails without sending credentials
+ok 61 - missing csrf fails without sending credentials
+  ---
+  duration_ms: 0.957
+  type: 'test'
+  ...
+# Subtest: unconfirmed session after login fails closed
+ok 62 - unconfirmed session after login fails closed
+  ---
+  duration_ms: 1.0074
+  type: 'test'
+  ...
+# Subtest: renew and logout request fresh CSRF and exact status
+ok 63 - renew and logout request fresh CSRF and exact status
+  ---
+  duration_ms: 1.7498
+  type: 'test'
+  ...
+# Subtest: network, absent BFF, HTML and malformed identity fail closed
+ok 64 - network, absent BFF, HTML and malformed identity fail closed
+  ---
+  duration_ms: 1.4236
+  type: 'test'
+  ...
+# Subtest: only documented fields retained
+ok 65 - only documented fields retained
+  ---
+  duration_ms: 0.4932
+  type: 'test'
+  ...
+# Subtest: retry-after seconds, date and invalid
+ok 66 - retry-after seconds, date and invalid
+  ---
+  duration_ms: 0.4271
+  type: 'test'
+  ...
+# (node:7876) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:7876) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/features/permissions/permissions.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# Subtest: catalog retains original and approved commercial capabilities
+ok 67 - catalog retains original and approved commercial capabilities
+  ---
+  duration_ms: 1.8559
+  type: 'test'
+  ...
+# Subtest: deny by default during loading and failures
+ok 68 - deny by default during loading and failures
+  ---
+  duration_ms: 7.6696
+  type: 'test'
+  ...
+# Subtest: only exact granted capabilities; no wildcard, role or unknown grants
+ok 69 - only exact granted capabilities; no wildcard, role or unknown grants
+  ---
+  duration_ms: 0.6864
+  type: 'test'
+  ...
+# Subtest: empty requirements and empty grants deny
+ok 70 - empty requirements and empty grants deny
+  ---
+  duration_ms: 0.2583
+  type: 'test'
+  ...
+# Subtest: explicit denied real integrations and broadcast never exposed
+ok 71 - explicit denied real integrations and broadcast never exposed
+  ---
+  duration_ms: 0.2416
+  type: 'test'
+  ...
+# Subtest: all necessary grants required for composite views
+ok 72 - all necessary grants required for composite views
+  ---
+  duration_ms: 0.3232
+  type: 'test'
+  ...
+# Subtest: read and manage not interchangeable
+ok 73 - read and manage not interchangeable
+  ---
+  duration_ms: 0.3399
+  type: 'test'
+  ...
+# Subtest: unknown modules never visible and empty groups removed
+ok 74 - unknown modules never visible and empty groups removed
+  ---
+  duration_ms: 3.1953
+  type: 'test'
+  ...
+# Subtest: revocation discards old snapshot
+ok 75 - revocation discards old snapshot
+  ---
+  duration_ms: 1.0303
+  type: 'test'
+  ...
+# Subtest: status semantics and rate-limit deadline
+ok 76 - status semantics and rate-limit deadline
+  ---
+  duration_ms: 0.8168
+  type: 'test'
+  ...
+# (node:13784) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:13784) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-final-20261204/frontend/services/backend-http.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to D:\\CRM-Atlantic-Dev-20261130\\backend\\target\\qa-proposal-final-20261204\\frontend\\package.json.
+# Subtest: UP contract, URL, GET, no-cache and timeout signal
+ok 77 - UP contract, URL, GET, no-cache and timeout signal
+  ---
+  duration_ms: 81.8913
+  type: 'test'
+  ...
+# Subtest: DOWN is not connected
+ok 78 - DOWN is not connected
+  ---
+  duration_ms: 1.2702
+  type: 'test'
+  ...
+# Subtest: invalid shape is not connected
+ok 79 - invalid shape is not connected
+  ---
+  duration_ms: 1.276
+  type: 'test'
+  ...
+# Subtest: HTTP failure is not connected even if body says UP
+ok 80 - HTTP failure is not connected even if body says UP
+  ---
+  duration_ms: 0.8051
+  type: 'test'
+  ...
+# Subtest: malformed JSON is not connected
+ok 81 - malformed JSON is not connected
+  ---
+  duration_ms: 1.1492
+  type: 'test'
+  ...
+# Subtest: network failure is not connected
+ok 82 - network failure is not connected
+  ---
+  duration_ms: 0.3987
+  type: 'test'
+  ...
+# Subtest: timeout is not connected
+ok 83 - timeout is not connected
+  ---
+  duration_ms: 3001.1807
+  type: 'test'
+  ...
+# Subtest: typed HTTP error
+ok 84 - typed HTTP error
+  ---
+  duration_ms: 1.0696
+  type: 'test'
+  ...
+# Subtest: reject external or non-API path before requesting
+ok 85 - reject external or non-API path before requesting
+  ---
+  duration_ms: 0.8958
+  type: 'test'
+  ...
+1..85
+# tests 85
+# suites 0
+# pass 85
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3395.5459
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 325ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 37.3s
+  Running TypeScript ...
+  Finished TypeScript in 36.8s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/18) ...
+  Generating static pages using 11 workers (4/18) 
+  Generating static pages using 11 workers (8/18) 
+  Generating static pages using 11 workers (13/18) 
+✓ Generating static pages using 11 workers (18/18) in 876ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /aftersales
+├ ○ /alerts
+├ ƒ /api/v1/[...segments]
+├ ○ /campaigns
+├ ○ /customers
+├ ○ /icon.svg
+├ ○ /lead-imports
+├ ○ /leads
+├ ○ /login
+├ ○ /notices
+├ ○ /opportunities
+├ ○ /permissions
+├ ○ /proposals
+├ ○ /routing
+├ ○ /sellers
+├ ○ /tasks
+└ ○ /visits
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

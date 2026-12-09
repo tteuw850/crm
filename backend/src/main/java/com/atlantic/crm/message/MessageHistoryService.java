@@ -55,7 +55,7 @@ public final class MessageHistoryService {
                    (read==ConversationPolicy.ReadScope.OWN||read==ConversationPolicy.ReadScope.ELIGIBLE_QUEUE)&&p.userId().equals(c.assigneeId())))throw missing();
             if(!scope.has("message.read")||!policy.readContent(p,c))throw fail(403,"FORBIDDEN");
             String binding=p.userId()+"|"+p.authzVersion()+"|messages|"+id+"|"+c.channelId()+"|"+c.teamId()+"|"+c.assigneeId()
-                +"|"+read+"|"+limit+"|"+new TreeSet<>(scope.capabilities())+"|"+new TreeSet<>(scope.teamIds())+"|"+new TreeSet<>(scope.personalReadOwners());
+                +"|"+read+"|"+limit+"|"+new TreeSet<>(scope.capabilities())+"|"+new TreeSet<>(scope.teamIds())+"|"+new TreeSet<>(scope.personalReadOwners())+"|"+conversations.authorizationBinding(p)+"|"+c.episodeId()+"|"+c.version();
             UUID last=cursor.decode(binding,token);long after=0;
             if(last!=null){
                 var m=repo.find(last,false).orElseThrow(MessageHistoryService::bad);

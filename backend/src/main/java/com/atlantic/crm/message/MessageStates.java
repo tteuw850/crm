@@ -17,9 +17,9 @@ final class MessageStates {
             return requested;
         }
         boolean allowed=switch(current){
-            case QUEUED->requested==Status.SENDING;
+            case QUEUED->requested==Status.SENDING||requested==Status.FAILED_FINAL;
             case SENDING->requested==Status.UNKNOWN||requested==Status.FAILED_RETRYABLE||requested==Status.FAILED_FINAL;
-            case FAILED_RETRYABLE->requested==Status.QUEUED;
+            case FAILED_RETRYABLE->requested==Status.QUEUED||requested==Status.FAILED_FINAL;
             default->false;
         };
         if(!allowed)throw conflict();return requested;

@@ -57,6 +57,12 @@ public final class MessageStore {
     private void open(Conversation c,UUID episode){
         if(c.state()==State.CLOSED||!c.episodeId().equals(episode))throw fail(409,"CONVERSATION_EPISODE_CONFLICT");
     }
+    private void requireCurrentHuman(Conversation c,ChannelRef ch,UUID actor,UUID episode){
+        if(actor==null||!actor.equals(c.assigneeId())||
+            "WHATSAPP_PERSONAL".equals(ch.kind())&&!actor.equals(ch.owner()))throw fail(403,"FORBIDDEN");
+        open(c,episode);
+        if(c.state()!=State.IN_PROGRESS)throw fail(409,"CONVERSATION_STATE_CONFLICT");
+    }
     private void success(Stored s,String event,Status previous,UUID actor,UUID correlation,Instant now){
         if(correlation==null)throw bad();
         repo.event(s,event,previous,correlation,now);
@@ -90,18 +96,26 @@ public final class MessageStore {
         return new AppendResult(m,false);
     }
     /** Caller A210 must derive actor, reauthorize before replay and atomically persist outbox in Effects. */
-    public AppendResult appendOutbound(Outbound command,UUID correlation){
+    public AppendResult appendOutbound(Outbound command,UUID correlation){return append(command,correlation,null);}
+    /** Internal A210 document candidate; caller must authorize and link the exact READY attachment in this transaction. */
+    AppendResult appendDocument(Outbound command,UUID correlation,ProposalDocumentRef ref){
+        if(ref==null||command==null||command.type()!=MessageType.DOCUMENT||command.actorType()!=ActorType.HUMAN||command.text()!=null)throw bad();
+        return append(command,correlation,ref);
+    }
+    private AppendResult append(Outbound command,UUID correlation,ProposalDocumentRef ref){
         if(command==null||command.id()==null||command.episodeId()==null||command.actorType()==null||
             command.actorType()==ActorType.CONTACT||correlation==null||
             command.actorType()==ActorType.HUMAN&&command.actorId()==null)throw bad();
-        content(command.type(),command.text(),null,false);
+        if(ref==null)content(command.type(),command.text(),null,false);else token(ref.canonical());
         Conversation c=locked(command.conversationId());ChannelRef ch=fake(c);
         // Conservative human queue rule: assigned seller only; broader grants need review.
         if(command.actorType()==ActorType.HUMAN&&(!command.actorId().equals(c.assigneeId())||
             "WHATSAPP_PERSONAL".equals(ch.kind())&&!command.actorId().equals(ch.owner())))throw fail(403,"FORBIDDEN");
         if(ch.owner()!=null&&command.actorType()!=ActorType.HUMAN)throw fail(403,"PERSONAL_CHANNEL_POLICY_PENDING");
         if(!policy.outbound(c,ch,command))throw fail(403,"FORBIDDEN");
-        String hash=hash(command);var old=repo.find(command.id(),true);
+        // Human replays must not reveal content from a stale offer or episode.
+        if(command.actorType()==ActorType.HUMAN)requireCurrentHuman(c,ch,command.actorId(),command.episodeId());
+        String hash=ref==null?hash(command):hash(List.of(command,ref.canonical()));var old=repo.find(command.id(),true);
         if(old.isPresent()){
             Stored s=old.get();
             if(!s.message().conversationId().equals(c.id())||!s.commandHash().equals(hash))throw collision();
@@ -113,7 +127,7 @@ public final class MessageStore {
         Instant now=clock.instant();
         Message m=new Message(command.id(),c.id(),c.episodeId(),repo.sequence(c.id()),Direction.OUTBOUND,command.actorType(),
             command.actorId(),command.type(),command.text(),List.of(),Status.QUEUED,now,null,now,null,null,null);
-        Stored s=new Stored(m,c.channelId(),null,hash,null);repo.insert(s);
+        Stored s=new Stored(m,c.channelId(),null,hash,ref==null?null:ref.canonical());repo.insert(s);
         effects.queued(c,m);success(s,"message.queued",null,command.actorId(),correlation,now);
         return new AppendResult(m,false);
     }
@@ -134,8 +148,18 @@ public final class MessageStore {
         String provider=old.providerMessageId()==null?in.providerMessageId():old.providerMessageId();
         Instant accepted=m.acceptedAt()==null?in.acceptedAt():m.acceptedAt();
         boolean proven=provider!=null&&accepted!=null&&!accepted.isBefore(m.createdAt())&&!accepted.isAfter(in.occurredAt());
+        // Pre-dispatch failure is a local refusal, never proof of provider rejection.
+        if((m.status()==Status.QUEUED||m.status()==Status.FAILED_RETRYABLE)&&in.status()==Status.FAILED_FINAL&&
+            !"AUTHORIZATION_REVOKED".equals(in.failureCode()))throw fail(409,"INVALID_MESSAGE_TRANSITION");
         Status next=MessageStates.next(m.status(),in.status(),proven);
-        if(next==Status.SENDING&&m.status()!=Status.SENDING&&!repo.fakeSendAvailable(c.channelId()))throw fail(503,"CHANNEL_UNAVAILABLE");
+        // A late provider confirmation is historical evidence, not a new dispatch.
+        // Starting/requeuing an old command requires the current accepted assignment.
+        if(next!=m.status()&&(next==Status.SENDING||next==Status.QUEUED)){
+            open(c,m.episodeId());
+            if(m.actorType()==ActorType.HUMAN)requireCurrentHuman(c,ch,m.actorId(),m.episodeId());
+            else if(ch.owner()!=null)throw fail(403,"PERSONAL_CHANNEL_POLICY_PENDING");
+            if(next==Status.SENDING&&!repo.fakeSendAvailable(c.channelId()))throw fail(503,"CHANNEL_UNAVAILABLE");
+        }
         if(next==m.status())return m;
         if(MessageStates.success(next)&&!proven)throw fail(409,"ACCEPTANCE_EVIDENCE_REQUIRED");
         if(!MessageStates.success(next)&&(in.acceptedAt()!=null||in.providerMessageId()!=null))throw bad();

@@ -1,0 +1,78 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.atlantic:crm >--------------------------
+[INFO] Building Atlantic CRM 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ crm ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ crm ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 200 source files with javac [debug parameters release 21] to target\classes
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/main/java/com/atlantic/crm/aftersales/AfterSalesService.java: Some input files use or override a deprecated API.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/main/java/com/atlantic/crm/aftersales/AfterSalesService.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ crm ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ crm ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 71 source files with javac [debug parameters release 21] to target\test-classes
+[WARNING] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java:[92,81] non-varargs call of varargs method with inexact argument type for last parameter;
+  cast to com.atlantic.crm.identity.IdentityPorts.Principal for a varargs call
+  cast to com.atlantic.crm.identity.IdentityPorts.Principal[] for a non-varargs call and to suppress this warning
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/aftersales/AfterSalesPostgresTest.java: Some input files use or override a deprecated API.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/aftersales/AfterSalesPostgresTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java: D:\CRM-Atlantic-Dev-20261130\backend\target\qa-proposal-definitive-20261204\backend\src\test\java\com\atlantic\crm\equipment\EquipmentServiceTest.java uses unchecked or unsafe operations.
+[INFO] /D:/CRM-Atlantic-Dev-20261130/backend/target/qa-proposal-definitive-20261204/backend/src/test/java/com/atlantic/crm/equipment/EquipmentServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ crm ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.atlantic.crm.proposal.ApprovedProposalPostgresIT
+17:04:35.112 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+17:04:35.118 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+17:04:35.331 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+17:04:35.539 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+17:04:35.989 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+17:04:35.990 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+17:04:36.014 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop (containerized)
+  Total Memory: 3810 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+17:04:36.151 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+17:04:36.226 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+17:04:38.071 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: c5b58580bb64d2832b644a42515f3a8bcb6435a7a6a3cc7e5e69cbb728cced08
+17:04:40.221 [main] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT4.0704579S
+17:04:40.234 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+17:04:40.234 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+17:04:40.235 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+17:04:40.236 [main] INFO tc.postgres:17-alpine -- Creating container for image: postgres:17-alpine
+17:04:42.284 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine is starting: f912266a2abd5d649ab0dbc177a4087734ba52e1aac302d8c36680bd0521858a
+17:04:55.001 [main] INFO tc.postgres:17-alpine -- Container postgres:17-alpine started in PT14.7653589S
+17:04:55.002 [main] INFO tc.postgres:17-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:59509/proposal_a119_test?loggerLevel=OFF)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.97 s -- in com.atlantic.crm.proposal.ApprovedProposalPostgresIT
+[INFO] Running com.atlantic.crm.proposal.ProposalPdfVisualTest
+COMMERCIAL_V3_SHA 2 6f997721f15c8b67af6265fe344fdd5eb2fe219f13efa4effb24efbd5c2b8b9e
+COMMERCIAL_V3_SHA 100 a159c90172ee71520b251acc6d112daa7de18c66703b73f53d63a4cbe81e1fd3
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.003 s -- in com.atlantic.crm.proposal.ProposalPdfVisualTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  50.327 s
+[INFO] Finished at: 2026-12-04T17:05:06-03:00
+[INFO] ------------------------------------------------------------------------

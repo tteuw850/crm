@@ -45,7 +45,7 @@ public final class JdbcLeadRepository {
         return switch(a.scope()){case GLOBAL->"";case TEAM->{args.add(a.teamId());yield " and l.team_id=?";}
             case OWN->{args.add(a.teamId());args.add(a.userId());yield " and l.team_id=? and l.assignee_id=?";}};
     }
-    private static View row(ResultSet r,int n)throws SQLException{
+    static View row(ResultSet r,int n)throws SQLException{
         return new View(r.getObject("id",UUID.class),r.getString("name"),r.getString("phone"),r.getString("email"),
             r.getString("interest"),r.getString("origin"),State.valueOf(r.getString("state")),r.getString("classification"),
             r.getObject("assignee_id",UUID.class),r.getObject("team_id",UUID.class),r.getObject("customer_id",UUID.class),

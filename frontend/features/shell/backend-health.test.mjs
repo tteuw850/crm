@@ -1,13 +1,14 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { backendIsUp, requestJson, HttpError } from '../../services/backend-http.ts';
 
+process.env.CRM_BFF_BACKEND='http://127.0.0.1:8181';
 const reply = (body, status = 200) => async () => new Response(JSON.stringify(body), { status });
 test('UP contract, URL, GET, no-cache and timeout signal', async () => {
   let called = false;
   assert.equal(await backendIsUp(async (url, init) => {
     called = true;
-    assert.equal(url, 'http://127.0.0.1:8081/actuator/health');
+    assert.equal(url, 'http://127.0.0.1:8181/actuator/health');
     assert.equal(init.method, 'GET');
     assert.equal(init.cache, 'no-store');
     assert.equal(init.redirect, 'error');

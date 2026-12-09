@@ -1,0 +1,4 @@
+﻿"url","status"
+"http://127.0.0.1:8181/actuator/health","200"
+"http://localhost:3000/login","200"
+"http://localhost:3000/api/v1/auth/csrf","200"

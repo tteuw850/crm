@@ -1,0 +1,17 @@
+﻿{
+    "sourceVolume":  "crm-atlantic-demo-data-dddc4da21986",
+    "sha256":  "94B83E15C826B335BFA1F152DFDC547987ABC2FB4B8852F43D4361BA68796BF5",
+    "counts":  {
+                   "customers":  2,
+                   "leads":  1,
+                   "opportunities":  6,
+                   "tasks":  3,
+                   "commercial_visits":  2,
+                   "aftersales_cases":  2,
+                   "commercial_campaigns":  2,
+                   "internal_notices":  2,
+                   "audit_events":  84
+               },
+    "tag":  "dddc4da21986",
+    "capturedAt":  "2026-12-04T17:47:11.4711947-03:00"
+}

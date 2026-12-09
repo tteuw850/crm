@@ -1,4 +1,4 @@
-﻿import {
+import {
   House, Gauge, Inbox, Users, ListChecks, Bell, CalendarBlank, MapPin,
   Clock, Megaphone, PaperPlaneTilt, FileText, ChartBar, Kanban,
   ChartLineUp, Warning, FlowArrow, UsersThree, Gear, ChatCircle, Robot, CheckCircle,
@@ -8,7 +8,7 @@ export type NavItem = {
   id: string;
   label: string;
   icon: typeof House;
-  href?: '/';
+  href?: '/'|'/customers'|'/notices'|'/opportunities'|'/tasks'|'/lead-imports'|'/visits'|'/aftersales'|'/campaigns'|'/routing'|'/alerts'|'/leads'|'/sellers'|'/proposals';
 };
 
 export type NavGroup = { id: string; label: string; items: readonly NavItem[] };
@@ -22,6 +22,7 @@ export const navGroups: readonly NavGroup[] = [
   ] },
   { id: 'comercial', label: 'Comercial', items: [
     { id: 'leads', label: 'Fila de leads', icon: Inbox },
+    { id: 'imports', label: 'Importar CSV', icon: FileText },
     { id: 'customers', label: 'Clientes', icon: Users },
     { id: 'attendance', label: 'Atendimento', icon: ChatCircle },
   ] },

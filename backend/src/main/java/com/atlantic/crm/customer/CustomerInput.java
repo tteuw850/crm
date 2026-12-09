@@ -61,6 +61,13 @@ final class CustomerInput {
     static long version(Object v){if(!(v instanceof Integer||v instanceof Long||v instanceof Short||v instanceof Byte))throw bad();long n=((Number)v).longValue();if(n<0)throw bad();return n;}
     static UUID uuid(String s){try{UUID id=UUID.fromString(s);if(!id.toString().equalsIgnoreCase(s))throw bad();return id;}catch(IllegalArgumentException|NullPointerException ex){throw bad();}}
     static String key(String k){if(k==null||!k.matches("[!-~]{1,128}"))throw bad();return k;}
+    record Destination(Create data,UUID ownerId,UUID teamId){}
+    static Destination destination(Map<String,?> m){
+        var fields=new HashSet<>(FIELDS);fields.addAll(Set.of("ownerId","teamId"));keys(m,fields);
+        var copy=new HashMap<String,Object>(m);Object owner=copy.remove("ownerId"),team=copy.remove("teamId");
+        if((owner==null)!=(team==null)||owner!=null&&(!(owner instanceof String)||!(team instanceof String)))throw bad();
+        return new Destination(create(copy),owner==null?null:uuid((String)owner),team==null?null:uuid((String)team));
+    }
     static Create create(Map<String,?> m){
         keys(m,FIELDS);return create(new Create(kind(m.get("kind")),text(m.get("name"),120,true),email(m.get("email")),phone(m.get("phone")),document(m.get("document")),text(m.get("city"),100,false),uf(m.get("uf"))));
     }

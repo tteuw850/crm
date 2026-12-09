@@ -28,7 +28,7 @@ public final class CustomerController {
     public View get(@PathVariable String id){return service.get(parse(()->CustomerInput.uuid(id)));}
     @PostMapping
     public ResponseEntity<String> create(@RequestBody Map<String,Object> body,@RequestHeader(value="Idempotency-Key",required=false) String key){
-        return response(service.create(parse(()->CustomerInput.create(body)),key));
+        var d=parse(()->CustomerInput.destination(body));return response(service.create(d.data(),d.ownerId(),d.teamId(),key));
     }
     @PatchMapping("/{id}")
     public ResponseEntity<String> patch(@PathVariable String id,@RequestBody Map<String,Object> body,@RequestHeader(value="Idempotency-Key",required=false) String key){

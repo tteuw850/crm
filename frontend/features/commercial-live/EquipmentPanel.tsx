@@ -1,0 +1,25 @@
+'use client';
+import {useState,type FormEvent} from 'react';
+import {usePermissions} from '../permissions/PermissionProvider';
+import {canAccess} from '../permissions/permissions';
+import type {Equipment} from './work-client';
+import {work,field,button,panel,fmt,usePage,Pagination,useCommands} from './work-ui';
+function History({customer,id}:{customer:string;id:string}){
+ const [cursor,setCursor]=useState<string|undefined>();const r=usePage(s=>work.equipmentHistory(customer,id,cursor,s),[customer,id,cursor]);
+ return <section className={panel+' space-y-2'} aria-label="Histórico de equipamentos"><h4 className="font-semibold">Histórico de alterações</h4>{r.loading&&<p role="status">Carregando histórico...</p>}{r.error&&<p role="alert">{r.error}</p>}{r.page&&<>{!r.page.items.length&&<p>Nenhuma alteração registrada.</p>}{r.page.items.map(h=><article key={h.id} className="border-b border-border pb-2"><strong>{h.action==='REGISTER'?'Cadastro':'Edição'} · Versão {h.version}</strong><p>Antes: {h.beforeModel??'—'} / {h.beforeSerial??'—'}</p><p>Depois: {h.afterModel} / {h.afterSerial??'—'}</p><p className="break-all text-sm">Autor: {h.actorId} · {fmt(h.occurredAt)}</p></article>)}<Pagination cursor={cursor} next={r.page.nextCursor} onChange={setCursor}/></>}</section>
+}
+export function EquipmentPanel({customerId}:{customerId:string}){
+ const {state}=usePermissions();const [model,setModel]=useState(''),[serial,setSerial]=useState(''),[filters,setFilters]=useState<{model?:string;serial?:string}>({}),[cursor,setCursor]=useState<string|undefined>(),[rev,refresh]=useState(0);
+ const [editing,setEditing]=useState<Equipment|'new'|null>(null),[formModel,setFormModel]=useState(''),[formSerial,setFormSerial]=useState(''),[history,setHistory]=useState<string|null>(null);
+ const result=usePage(s=>work.equipment(customerId,{...filters,cursor},s),[customerId,filters,cursor,rev]);const cmd=useCommands(()=>{setEditing(null);setHistory(null);refresh(n=>n+1)});
+ const canCreate=canAccess(state,['customer.read','equipment.create']),canEdit=canAccess(state,['customer.read','equipment.update']),canHistory=canAccess(state,['customer.read','equipment.history.read']);
+ function open(e:Equipment|'new'){setEditing(e);setFormModel(e==='new'?'':e.model);setFormSerial(e==='new'?'':e.serial??'')}
+ function save(e:FormEvent){e.preventDefault();if(!editing||!(editing==='new'?canCreate:canEdit))return;const d={model:formModel.trim(),serial:formSerial.trim()||null};void cmd.run(JSON.stringify([editing,d]),(k,s)=>editing==='new'?work.createEquipment(customerId,d,k,s):work.editEquipment(customerId,editing,d,k,s))}
+ return <section aria-label="Equipamentos do cliente" className={panel+' space-y-3'}><h3 className="font-semibold">Equipamentos vinculados</h3>
+ <form onSubmit={e=>{e.preventDefault();setCursor(undefined);setFilters({model:model.trim()||undefined,serial:serial.trim()||undefined})}} className="space-y-2"><div className="grid gap-2 sm:grid-cols-2"><label>Modelo<input aria-label="Filtrar modelo de equipamento" className={field} maxLength={120} value={model} onChange={e=>setModel(e.target.value)}/></label><label>Número de série<input aria-label="Filtrar número de série" className={field} maxLength={128} value={serial} onChange={e=>setSerial(e.target.value)}/></label></div><button className={button} disabled={result.loading}>Buscar equipamentos</button></form>
+ {canCreate&&<button className={button} onClick={()=>open('new')}>Novo equipamento</button>}
+ {editing&&(editing==='new'?canCreate:canEdit)&&<form className={panel+' space-y-2'} onSubmit={save}><h4>{editing==='new'?'Cadastrar equipamento':'Editar equipamento'}</h4><label>Modelo do equipamento<input aria-label="Modelo do equipamento" className={field} required maxLength={120} value={formModel} onChange={e=>setFormModel(e.target.value)}/></label><label>Série do equipamento<input aria-label="Série do equipamento" className={field} maxLength={128} value={formSerial} onChange={e=>setFormSerial(e.target.value)}/></label><button className={button} disabled={cmd.busy}>Salvar equipamento</button><button type="button" className={button} onClick={()=>setEditing(null)}>Cancelar</button></form>}
+ {cmd.error&&<p role="alert">{cmd.error}</p>}{cmd.message&&<p role="status">{cmd.message}</p>}{result.loading&&<p role="status">Carregando equipamentos...</p>}{result.error&&<p role="alert">{result.error}</p>}
+ {result.page&&!result.loading&&!result.error&&<>{!result.page.items.length?<p>Nenhum equipamento encontrado.</p>:<ul className="divide-y divide-border">{result.page.items.map(e=><li key={e.id} className="py-3 space-y-1"><strong>{e.model}</strong><p>Série: {e.serial??'Não informada'}</p><p>Registrado em {fmt(e.createdAt)} · Versão {e.version}</p>{canEdit&&<button className={button} onClick={()=>open(e)}>Editar equipamento</button>}{canHistory&&<button className={button} onClick={()=>setHistory(e.id)}>Histórico do equipamento</button>}</li>)}</ul>}<Pagination cursor={cursor} next={result.page.nextCursor} onChange={setCursor}/></>}
+ {canHistory&&history&&<History key={history} customer={customerId} id={history}/>}</section>
+}
